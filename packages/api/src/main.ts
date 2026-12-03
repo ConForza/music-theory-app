@@ -38,7 +38,7 @@ const { backups, erasures } = (() => {
     if (settings && mount && !isInside(settings.dir, mount)) throw new Error(`MTP_BACKUP_DIR (${settings.dir}) is not on the volume ${mount}.`);
     if (mount && !isInside(dbPath, mount)) throw new Error(`MTP_DB (${dbPath}) is not on the volume ${mount}.`);
     const log = erasureLogFromEnv(process.env, dbPath, !!settings);
-    const restored = restoreAtStartup(dbPath, settings, process.env.MTP_RESTORE_FROM, log);
+    const restored = restoreAtStartup(dbPath, settings, process.env.MTP_RESTORE_FROM, log, new Date(), process.env.MTP_RESTORE_COVERAGE);
     if (restored) console.log(restored);
     const line = backupBeforeMigrations(dbPath, settings);
     if (line) console.log(line);

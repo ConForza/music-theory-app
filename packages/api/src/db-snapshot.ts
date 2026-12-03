@@ -7,7 +7,7 @@
  * - verify: integrity, foreign keys, every recorded migration known to this code, and the tables and columns those migrations create.
  * - restore: stage a copy next to the target, verify it, then swap it in (the old database and its WAL are kept aside), and reconcile
  *   what happened since the backup was taken: every sign-in session is ended (the backup may hold sessions revoked since) and erased
- *   accounts are erased again (erasures.ts). Must only run with the service STOPPED: it would otherwise create a second writer.
+ *   accounts are erased again (erasures.ts). Every restored account password is revoked. Must only run with the service STOPPED: it would otherwise create a second writer.
  */
 import { closeSync, copyFileSync, existsSync, fsyncSync, linkSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { randomBytes } from "node:crypto";
@@ -132,6 +132,8 @@ export function backupDb(src: string, dest: string): Verification {
 }
 
 export interface RestoreOptions {
+  /** Confirm the exact staged bytes before modifying the restored copy or active database. */
+  verifyStaged?: (file: string) => void;
   /** Called on the restored database before it is put in place, e.g. to re-apply erasures made after the backup. */
   reconcile?: (db: DatabaseSync) => void;
   now?: Date;
@@ -150,6 +152,7 @@ export function restoreDb(backup: string, target: string, o: RestoreOptions = {}
   const staged = tempNextTo(target);
   try {
     copyFileSync(backup, staged);
+    o.verifyStaged?.(staged);
     const db = new DatabaseSync(staged);
     try {
       db.exec("PRAGMA foreign_keys = ON; PRAGMA journal_mode = DELETE;");
@@ -157,6 +160,8 @@ export function restoreDb(backup: string, target: string, o: RestoreOptions = {}
       db.exec("BEGIN IMMEDIATE");
       try {
         db.exec("DELETE FROM sessions");
+        // The snapshot may contain passwords changed or reset since it was taken. An operator must verify each parent before reset.
+        db.exec("UPDATE users SET password_hash = NULL WHERE is_guest = 0");
         if (have(db, "preview_sessions")) db.exec("DELETE FROM preview_sessions");
         o.reconcile?.(db);
         db.exec("COMMIT");

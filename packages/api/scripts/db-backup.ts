@@ -7,14 +7,12 @@
  *                         verify the backup; stage a copy next to <db>; end every sign-in session in it and erase again every account in
  *                         the erasure log; verify; then swap it in (the old database and its WAL are kept as <db>.before-restore-<time>)
  *
- * The erasure log is MTP_ERASURE_LOG, or `erasures.log` next to <db> if it exists. Restore must only run with the service STOPPED: it
- * would otherwise create a second writer on the same database. After a restore every learner signs in again, and any password reset made
- * since the backup must be made again.
+ * Restore requires a current independent erasure ledger and MTP_RESTORE_COVERAGE (see the student release runbook).
+ * The service must be stopped. All restored account passwords need a verified operator reset.
  */
-import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { backupDb, restoreDb, verifyDb, type Verification } from "../src/db-snapshot.ts";
-import { createErasureLog } from "../src/erasures.ts";
+import { createErasureLog, recoveryCoverage } from "../src/erasures.ts";
 
 export { backupDb, restoreDb, verifyDb, type Verification };
 
@@ -35,10 +33,11 @@ function main(argv: string[]): number {
     if (cmd === "restore" && a && b) {
       if (flag !== "--service-stopped") throw new Error("restore needs --service-stopped: confirm the service is stopped (two writers corrupt writes).");
       const logFile = process.env.MTP_ERASURE_LOG || join(dirname(b), "erasures.log");
-      const log = existsSync(logFile) ? createErasureLog(logFile) : null;
+      const coverage = recoveryCoverage(createErasureLog(logFile), process.env.MTP_RESTORE_COVERAGE);
+      coverage.verifyBackup(a);
       let erased = 0;
-      const v = restoreDb(a, b, { reconcile: (db) => void (erased = log ? log.apply(db) : 0) });
-      console.log(`Every sign-in session in the restored copy was ended.${log ? ` ${erased} account(s) deleted after the backup were erased again (${logFile}).` : " No erasure log found."}`);
+      const v = restoreDb(a, b, { verifyStaged: coverage.verifyBackup, reconcile: (db) => void (erased = coverage.apply(db)) });
+      console.log(`Every sign-in session and previously stored password in the restored copy was revoked. ${erased} erased account(s) were removed again.`);
       show(v);
       return v.ok ? 0 : 1;
     }
