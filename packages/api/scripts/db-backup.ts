@@ -1,65 +1,20 @@
 /**
- * SQLite-consistent backup, verify and restore (issue #24). `VACUUM INTO` writes a transactionally consistent snapshot of a live WAL database
- * (no half-written pages, includes committed WAL content) without stopping the service, so it is safe while learners write.
+ * SQLite-consistent backup, verify and restore (issue #24; staged restore for the student release). See src/db-snapshot.ts.
  *
- *   backup  <db> <dest>   snapshot to a new file (refuses to overwrite), then verifies it
- *   verify  <file>        integrity_check, foreign_key_check, all migrations known, row counts
- *   restore <backup> <db> --service-stopped   verify the backup, move the old db aside, copy in, remove stale -wal/-shm, verify
+ *   backup  <db> <dest>   snapshot to a private temporary file, verify, then publish as <dest> (never overwrites)
+ *   verify  <file>        integrity_check, foreign_key_check, migrations known and in order, expected tables and columns, row counts
+ *   restore <backup> <db> --service-stopped
+ *                         verify the backup; stage a copy next to <db>; end every sign-in session in it and erase again every account in
+ *                         the erasure log; verify; then swap it in (the old database and its WAL are kept as <db>.before-restore-<time>)
  *
- * Restore must only run with the service STOPPED: it would otherwise create a second writer on the same database.
+ * Restore requires a current independent erasure ledger and MTP_RESTORE_COVERAGE (see the student release runbook).
+ * The service must be stopped. All restored account passwords need a verified operator reset.
  */
-import { copyFileSync, existsSync, mkdirSync, renameSync, rmSync } from "node:fs";
-import { dirname } from "node:path";
-import { DatabaseSync } from "node:sqlite";
+import { dirname, join } from "node:path";
+import { backupDb, restoreDb, verifyDb, type Verification } from "../src/db-snapshot.ts";
+import { createErasureLog, recoveryCoverage } from "../src/erasures.ts";
 
-export interface Verification {
-  ok: boolean;
-  problems: string[];
-  migrations: number;
-  users: number;
-}
-
-export function verifyDb(file: string): Verification {
-  const problems: string[] = [];
-  if (!existsSync(file)) return { ok: false, problems: [`${file} does not exist`], migrations: 0, users: 0 };
-  const db = new DatabaseSync(file, { readOnly: true });
-  try {
-    const integrity = (db.prepare("PRAGMA integrity_check").all() as Array<{ integrity_check: string }>).map((r) => r.integrity_check);
-    if (integrity.join() !== "ok") problems.push(`integrity_check: ${integrity.slice(0, 3).join("; ")}`);
-    const fk = db.prepare("PRAGMA foreign_key_check").all();
-    if (fk.length) problems.push(`foreign_key_check: ${fk.length} violation(s)`);
-    const migrations = (db.prepare("SELECT COUNT(*) AS c FROM schema_migrations").get() as { c: number }).c;
-    const users = (db.prepare("SELECT COUNT(*) AS c FROM users").get() as { c: number }).c;
-    if (migrations === 0) problems.push("no migrations recorded");
-    return { ok: problems.length === 0, problems, migrations, users };
-  } catch (e) {
-    return { ok: false, problems: [(e as Error).message], migrations: 0, users: 0 };
-  } finally {
-    db.close();
-  }
-}
-
-export function backupDb(src: string, dest: string): Verification {
-  if (existsSync(dest)) throw new Error(`${dest} already exists; refusing to overwrite a backup.`);
-  mkdirSync(dirname(dest), { recursive: true });
-  const db = new DatabaseSync(src, { readOnly: true });
-  try {
-    db.exec(`VACUUM INTO '${dest.replace(/'/g, "''")}'`);
-  } finally {
-    db.close();
-  }
-  return verifyDb(dest);
-}
-
-export function restoreDb(backup: string, target: string): Verification {
-  const v = verifyDb(backup);
-  if (!v.ok) throw new Error(`Backup failed verification, nothing changed: ${v.problems.join("; ")}`);
-  if (existsSync(target)) renameSync(target, `${target}.before-restore-${new Date().toISOString().replace(/[:.]/g, "-")}`);
-  for (const ext of ["-wal", "-shm"]) rmSync(`${target}${ext}`, { force: true });
-  mkdirSync(dirname(target), { recursive: true });
-  copyFileSync(backup, target);
-  return verifyDb(target);
-}
+export { backupDb, restoreDb, verifyDb, type Verification };
 
 function main(argv: string[]): number {
   const [cmd, a, b, flag] = argv;
@@ -77,7 +32,12 @@ function main(argv: string[]): number {
     }
     if (cmd === "restore" && a && b) {
       if (flag !== "--service-stopped") throw new Error("restore needs --service-stopped: confirm the service is stopped (two writers corrupt writes).");
-      const v = restoreDb(a, b);
+      const logFile = process.env.MTP_ERASURE_LOG || join(dirname(b), "erasures.log");
+      const coverage = recoveryCoverage(createErasureLog(logFile), process.env.MTP_RESTORE_COVERAGE);
+      coverage.verifyBackup(a);
+      let erased = 0;
+      const v = restoreDb(a, b, { verifyStaged: coverage.verifyBackup, reconcile: (db) => void (erased = coverage.apply(db)) });
+      console.log(`Every sign-in session and previously stored password in the restored copy was revoked. ${erased} erased account(s) were removed again.`);
       show(v);
       return v.ok ? 0 : 1;
     }
