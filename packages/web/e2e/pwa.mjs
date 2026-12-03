@@ -138,6 +138,61 @@ try {
     await ctx.close();
   });
 
+  await test("mobile navigation stays below the scrolling page at different viewport and text sizes", async () => {
+    const { ctx, page } = await open(appState);
+    try {
+      await page.goto("/learn");
+      const nav = page.getByRole("navigation", { name: "Main" });
+      const main = page.getByRole("main");
+      await nav.waitFor();
+      await page.locator(".learn-ways").waitFor();
+      const cdp = await ctx.newCDPSession(page);
+      await cdp.send("Emulation.setSafeAreaInsetsOverride", { insets: { top: 30, bottom: 34, left: 0, right: 0 } });
+      const geometry = () => page.evaluate(() => {
+        const main = document.querySelector("#main");
+        const tabs = document.querySelector(".tabs");
+        const r = tabs.getBoundingClientRect();
+        return { mainBottom: main.getBoundingClientRect().bottom, top: r.top, bottom: r.bottom,
+          viewport: document.documentElement.clientHeight, mainScroll: main.scrollTop, pageScroll: window.scrollY };
+      });
+      const assertPinned = (g) => {
+        assert.ok(Math.abs(g.bottom - g.viewport) <= 1, "tabs fill the bottom edge of the viewport");
+        assert.ok(g.mainBottom <= g.top + 1, "the tabs never overlay the scrolling area");
+        assert.equal(g.pageScroll, 0, "the page itself is not scrolled");
+      };
+      assertPinned(await geometry());
+      for (const size of [{ width: 390, height: 620 }, { width: 844, height: 390 }, { width: 320, height: 568 }]) {
+        await page.setViewportSize(size);
+        await main.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+        await page.waitForFunction(() => document.querySelector("#main").scrollTop > 0);
+        const end = await geometry();
+        assertPinned(end);
+        assert.ok(end.mainScroll > 0, "long content scrolls independently");
+        await main.evaluate((el) => el.scrollTo(0, 0));
+        assertPinned(await geometry());
+      }
+      await page.getByRole("link", { name: /Practise a topic/ }).click();
+      const picker = page.getByTestId("topic-practice");
+      await picker.waitFor();
+      await picker.getByRole("radio", { name: "Grade 5" }).check();
+      await picker.locator("details[data-area=keys] summary").click();
+      await picker.getByRole("button", { name: /^Six flats/ }).click();
+      await page.evaluate(() => { document.documentElement.style.fontSize = "20px"; });
+      const start = page.getByTestId("topic-start");
+      await main.evaluate((el) => el.scrollTo(0, 500));
+      const enlarged = await geometry();
+      const button = await start.boundingBox();
+      assertPinned(enlarged);
+      assert.ok(button && button.y >= 0 && button.y + button.height <= enlarged.top + 1,
+        `the topic action holds above the wrapped tabs (button: ${JSON.stringify(button)}; viewport: ${JSON.stringify(enlarged)})`);
+      await nav.getByRole("link", { name: "Settings", exact: true }).click();
+      await main.getByRole("heading", { name: "Settings", exact: true }).waitFor();
+      assert.equal((await geometry()).mainScroll, 0, "switching tabs opens the top of the new screen");
+    } finally {
+      await ctx.close();
+    }
+  });
+
   await test("after a redeploy (server stopped and started on the same volume) the learner is still signed in", async () => {
     await stop();
     await start(`${tester.entry},${other.entry}`);

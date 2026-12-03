@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { GuestExpiryNotice } from "./GuestNotice";
 import { useApp } from "../state/app";
@@ -19,6 +19,11 @@ export function Shell() {
   const { refreshProgress, engagement, me } = useApp();
   const due = engagement.status === "ready" ? engagement.data.review.dueCount : 0;
   const { pathname } = useLocation();
+  const main = useRef<HTMLElement>(null);
+  // This element is the mobile scrollport; don't carry one screen's scroll position into a different screen.
+  useLayoutEffect(() => {
+    if (main.current) main.current.scrollTop = 0;
+  }, [pathname]);
   // Progress changes inside the lesson player, so re-read it whenever a main page is shown.
   useEffect(() => {
     void refreshProgress();
@@ -45,7 +50,7 @@ export function Shell() {
           ))}
         </ul>
       </nav>
-      <main id="main" tabIndex={-1} className="main">
+      <main ref={main} id="main" tabIndex={-1} className="main">
         {pathname !== "/profile" && <GuestExpiryNotice me={me} />}
         <Outlet />
       </main>
