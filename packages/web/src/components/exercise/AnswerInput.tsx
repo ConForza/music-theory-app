@@ -87,7 +87,7 @@ function StaveAnswer({ input, value, onChange, disabled, marks }: { input: Extra
       </div>
     );
   }
-  if (input.kind === "chord-builder") return <StaveEditor {...common} mode="chord" keyName={undefined} accidentals doubleAccidentals={false} maxNotes={input.maxNotes} label={`Chord on a ${input.clef} stave`} />;
+  if (input.kind === "chord-builder") return <StaveEditor {...common} mode="chord" keyName={undefined} accidentals doubleAccidentals={input.doubleAccidentals} maxNotes={input.maxNotes} label={`Chord on a ${input.clef} stave`} />;
   if (input.kind === "staff-position") {
     return (
       <StaveEditor
