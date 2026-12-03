@@ -2,6 +2,7 @@
  * Automatic backups (student release): verified snapshots published atomically, pre-migration snapshot before the database is opened,
  * daily snapshots, strict expiry, start-up readiness, schema-aware verification and staged restore with reconciliation.
  */
+import { createHash } from "node:crypto";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -34,6 +35,8 @@ const userIds = (path: string) => {
   }
 };
 const at = (iso: string) => new Date(iso);
+const hash = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
+const approval = (now: Date, backup: string, ledger: string) => [now.toISOString(), hash(backup), hash(ledger)].join("/");
 const asRoot = typeof process.getuid === "function" && process.getuid() === 0;
 
 describe("backup settings", () => {
@@ -208,6 +211,8 @@ describe("restore is staged and reconciles what happened since the backup", () =
     addUser(p.db, "amy");
     addUser(p.db, "ben");
     const db = openDb(p.db);
+    db.prepare("UPDATE users SET is_guest = 0, email = 'ben@example.invalid', password_hash = 'retired-hash' WHERE id = 'ben'").run();
+    db.prepare("INSERT INTO profiles (user_id, onboarded, selected_grade, updated_at) VALUES ('ben', 1, 3, '2026-12-01T00:00:00Z')").run();
     db.prepare("INSERT INTO sessions (token_hash, user_id, created_at, expires_at, cookie_expires_at) VALUES ('t1', 'amy', 'x', '2999-01-01', '2999-01-01')").run();
     db.close();
     const snap = join(p.dir, "snap.sqlite");
@@ -225,6 +230,8 @@ describe("restore is staged and reconciles what happened since the backup", () =
     expect(userIds(p.db)).toEqual(["ben"]);
     const r = new DatabaseSync(p.db, { readOnly: true });
     expect((r.prepare("SELECT COUNT(*) AS c FROM sessions").get() as { c: number }).c).toBe(0);
+    expect(r.prepare("SELECT password_hash FROM users WHERE id = 'ben'").get()).toMatchObject({ password_hash: null });
+    expect(r.prepare("SELECT selected_grade FROM profiles WHERE user_id = 'ben'").get()).toMatchObject({ selected_grade: 3 });
     r.close();
     expect(readdirSync(p.dir).some((f) => f.startsWith("mtp.sqlite.before-restore-"))).toBe(true);
   });
@@ -272,14 +279,15 @@ describe("one-shot restore at start-up (MTP_RESTORE_FROM)", () => {
     const snap = takeSnapshot(p.db, s, "daily", at("2026-11-20T00:00:00Z")).file.split("/").pop()!;
     // After the backup: Amy deletes her account (logged), Cal joins and has a session.
     const log = createErasureLog(join(p.dir, "erasures.log"));
-    log.record("amy");
+    log.record("amy", at("2026-11-27T00:00:00Z"));
     const live = openDb(p.db);
     live.prepare("DELETE FROM users WHERE id = 'amy'").run();
     live.prepare("INSERT INTO users (id, display_name, created_at, last_seen_at) VALUES ('cal', 'n', 'x', 'x')").run();
     live.close();
 
     expect(restoreAtStartup(p.db, s, undefined, log)).toBeNull();
-    const line = restoreAtStartup(p.db, s, snap, log, at("2026-11-28T00:00:00Z"));
+    const now = at("2026-11-28T00:00:00Z");
+    const line = restoreAtStartup(p.db, s, snap, log, now, approval(now, join(p.backups, snap), log.file));
     expect(line).toMatch(/RESTORED .*1 account\(s\) deleted after the backup erased again/);
     expect(userIds(p.db)).toEqual(["ben"]); // Amy stays erased; Cal (after the backup) is in the prerestore snapshot
     const pre = listSnapshots(p.backups, "prerestore");
@@ -295,6 +303,31 @@ describe("one-shot restore at start-up (MTP_RESTORE_FROM)", () => {
     expect(userIds(p.db)).toEqual(["ben", "dee"]);
     // The prerestore copy follows the normal retention.
     expect(pruneExpired(s, at("2026-12-31T00:00:00Z"))).toContain(pre[0]);
+  });
+
+  it("will not install an independent snapshot without current, matching, well-formed erasure coverage", () => {
+    const p = fresh();
+    addUser(p.db, "amy");
+    const s = { dir: p.backups, keep: 14 };
+    const backup = takeSnapshot(p.db, s, "daily", at("2026-11-20T00:00:00Z")).file;
+    const name = backup.split("/").at(-1)!;
+    const target = join(p.dir, "fresh.sqlite");
+    const now = at("2026-11-28T00:00:00Z");
+    const fake = "0".repeat(64);
+    const log = createErasureLog(join(p.dir, "independent.log"));
+    const restore = (proof?: string) => restoreAtStartup(target, s, name, log, now, proof);
+    expect(() => restore()).toThrow(/fresh MTP_RESTORE_COVERAGE/);
+    expect(() => restore([now.toISOString(), hash(backup), fake].join("/"))).toThrow(/missing ledger/);
+    writeFileSync(log.file, "partial record");
+    expect(() => restore(approval(now, backup, log.file))).toThrow(/malformed/);
+    rmSync(log.file);
+    log.record("amy", at("2026-11-27T00:00:00Z"));
+    expect(() => restore(approval(at("2026-11-27T12:00:00Z"), backup, log.file))).toThrow(/fresh MTP_RESTORE_COVERAGE/);
+    expect(() => restore([now.toISOString(), fake, hash(log.file)].join("/"))).toThrow(/backup does not match/);
+    expect(() => restore([now.toISOString(), hash(backup), fake].join("/"))).toThrow(/ledger does not match/);
+    expect(existsSync(target)).toBe(false);
+    expect(restore(approval(now, backup, log.file))).toMatch(/1 account\(s\) deleted/);
+    expect(userIds(target)).toEqual([]);
   });
 
   it("refuses without backups, a name that is a path, or a missing file, leaving the database as it was", () => {

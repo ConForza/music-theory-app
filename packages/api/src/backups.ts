@@ -23,7 +23,7 @@ import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readdirSync, rmS
 import { join } from "node:path";
 import { pendingMigrations } from "./db.ts";
 import { backupDb, removeStaleTemporaries, restoreDb } from "./db-snapshot.ts";
-import type { ErasureLog } from "./erasures.ts";
+import { recoveryCoverage, type ErasureLog } from "./erasures.ts";
 
 export type SnapshotKind = "premigration" | "daily" | "prerestore";
 const KINDS: SnapshotKind[] = ["premigration", "daily", "prerestore"];
@@ -167,7 +167,7 @@ export function dailyBackupIfDue(dbPath: string, s: BackupSettings, now = new Da
  * again, so leaving the variable set after a restart is harmless (it is logged as a reminder to remove it). Throws on any failure, leaving
  * the current database in place.
  */
-export function restoreAtStartup(dbPath: string, s: BackupSettings | null, fileName: string | undefined, erasures: ErasureLog | null, now = new Date()): string | null {
+export function restoreAtStartup(dbPath: string, s: BackupSettings | null, fileName: string | undefined, erasures: ErasureLog | null, now = new Date(), approval?: string): string | null {
   const name = fileName?.trim();
   if (!name) return null;
   if (!s) throw new Error("MTP_RESTORE_FROM needs automatic backups (MTP_BACKUP_DIR): it restores a file from that directory.");
@@ -176,9 +176,13 @@ export function restoreAtStartup(dbPath: string, s: BackupSettings | null, fileN
   if (!existsSync(source)) throw new Error(`MTP_RESTORE_FROM: ${source} does not exist.`);
   const marker = join(s.dir, `restored-${name}.done`);
   if (existsSync(marker)) return `MTP_RESTORE_FROM=${name} was already restored (${marker}); nothing restored this time. Remove the variable.`;
+  const coverage = recoveryCoverage(erasures, approval, now);
+  coverage.verifyBackup(source);
   const safety = existsSync(dbPath) ? takeSnapshot(dbPath, s, "prerestore", now).file : null;
   let erased = 0;
-  const v = restoreDb(source, dbPath, { now, keepAside: false, reconcile: (db) => void (erased = erasures ? erasures.apply(db) : 0) });
+  const v = restoreDb(source, dbPath, {
+    now, keepAside: false, verifyStaged: coverage.verifyBackup, reconcile: (db) => void (erased = coverage.apply(db)),
+  });
   if (!v.ok) throw new Error(`The restored database failed verification: ${v.problems.join("; ")}`);
   const fd = openSync(marker, "w");
   try {
@@ -187,5 +191,5 @@ export function restoreAtStartup(dbPath: string, s: BackupSettings | null, fileN
   } finally {
     closeSync(fd);
   }
-  return `RESTORED ${name} (${v.users} users)${safety ? `; the database as it was is saved as ${safety}` : ""}. Every sign-in session ended; ${erased} account(s) deleted after the backup erased again. Remove MTP_RESTORE_FROM now.`;
+  return `RESTORED ${name} (${v.users} users)${safety ? `; the database as it was is saved as ${safety}` : ""}. Every sign-in session and previously stored password revoked; ${erased} account(s) deleted after the backup erased again. Remove MTP_RESTORE_FROM now.`;
 }
