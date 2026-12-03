@@ -173,8 +173,9 @@ testers would see the Basic prompt again.
 Already present and kept: `viewport-fit=cover`, safe-area padding at the top of pages and player, under the bottom tabs, action bars and
 sheets; inputs at 17 px (no zoom on focus); 44 px+ touch targets. Added: left/right safe-area insets for landscape on notched phones, the
 page colour behind overscroll and the status bar, `touch-action: manipulation` on controls (no double-tap zoom), no sideways page scroll
-in standalone mode. Navigation is all in-app links, so nothing opens a Safari window. Learn, Practice, Review and Progress tabs, Explore
-lessons and Practise a topic are unchanged.
+in standalone mode. On phones, the main content scrolls above a separate bottom navigation row. The row reserves its actual height,
+including safe-area padding and any wrapping; the Practise a topic action stays within the content area above it. Navigation is all in-app
+links, so nothing opens a Safari window. Lesson and exam players continue to use their own controls.
 
 ## 7. Password managers
 
@@ -239,9 +240,11 @@ Before: deploy to Railway with the domain set, and have a tester invitation (nam
 9. **Redeploy** the server on Railway; relaunch: straight to Learn; progress, XP, streak and badges intact.
 10. **Offline**: Airplane Mode on, relaunch: "You're offline" page with Try again (not a blank screen, not a sign-in page). Airplane
     Mode off, Try again: Learn, still signed in.
-11. **Layout**: rotate to landscape and back (content clear of the notch/Dynamic Island and Home indicator); type in a text answer
-    (keyboard does not hide the answer or zoom the page); play notation audio; switch Settings > Appearance to Dark and back (status bar
-    follows); Learn, Practice, Review, Progress tabs, Explore lessons and Practise a topic all work.
+11. **Layout**: in Safari, scroll the Learn page up and down far enough to change the browser chrome, then repeat in the Home Screen app.
+    The bottom tabs should stay clear of the content. Repeat after rotating to landscape and back and with larger text; the Practise a
+    topic button should stay above the tabs. Check the notch/Dynamic Island and Home indicator, and type a text answer (keyboard does
+    not hide the answer or zoom the page). Play notation audio, switch Settings > Appearance to Dark and back (status bar follows),
+    and check the Learn, Practice, Review and Progress tabs, Explore lessons and Practise a topic.
 12. **Background**: leave the app for an hour, return: same screen, still signed in.
 13. **Sign out** (Settings): welcome page. Reopen: welcome page. Sign in again with AutoFill: Learn. Then **Sign out and leave the
     preview on this device**: the preview sign-in page appears; reopening the app shows it again.
