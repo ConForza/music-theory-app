@@ -45,7 +45,7 @@ export type ItemInput =
       accidentals: boolean;
       doubleAccidentals: boolean;
     }
-  | { kind: "chord-builder"; clef: Clef; key: string; maxLedgerLines: number; minNotes: number; maxNotes: number }
+  | { kind: "chord-builder"; clef: Clef; key: string; maxLedgerLines: number; minNotes: number; maxNotes: number; doubleAccidentals: boolean }
   | {
       kind: "rhythm-builder";
       mode: "complete-bar" | "equivalent-value" | "rewrite" | "add-tuplet";
@@ -219,7 +219,7 @@ function inputForAnswer(c: ItemContext, a: SimpleAnswerSpec): Exclude<ItemInput,
     }
     case "chord":
       if (a.task === "identify") return { kind: "chord-name", romans: sc.chordDegrees?.length ? sc.chordDegrees : ["I"], inversions: sc.inversions?.length ? sc.inversions : ["a"] };
-      return { kind: "chord-builder", clef: clefOf(), key: a.key, maxLedgerLines: sc.maxLedgerLines ?? 2, minNotes: a.voices ?? 3, maxNotes: a.voices ?? 4 };
+      return { kind: "chord-builder", clef: clefOf(), key: a.key, maxLedgerLines: sc.maxLedgerLines ?? 2, doubleAccidentals: Boolean(sc.doubleAccidentals), minNotes: a.voices ?? 3, maxNotes: a.voices ?? 4 };
     case "ornament-sign":
       return { kind: "ornament", options: (sc.ornaments?.length ? sc.ornaments : music.ORNAMENTS) as music.Ornament[] };
     case "chord-progression":

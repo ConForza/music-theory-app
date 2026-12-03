@@ -2,7 +2,8 @@ import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { afterEach, describe, expect, it } from "vitest";
-import type { ItemInput, LearnerResponse } from "@mtp/engine";
+import { buildIndex, loadCurriculum } from "@mtp/curriculum";
+import { canonicalResponse, generateItem, gradeItem, inputFor, type ItemInput, type LearnerResponse } from "@mtp/engine";
 import { AnswerInput } from "../components/exercise/AnswerInput";
 import { resolveWritten, StaveEditor, toWritten, type Written } from "../components/exercise/StaveEditor";
 import { layoutFragment } from "../components/notation/layout";
@@ -45,6 +46,36 @@ describe("answer inputs keep partial choices (regression)", () => {
 });
 
 describe("stave writing is read like real notation", () => {
+  it.each([
+    ["t.g4.chord-build", 158393],
+    ["t.g5.chord-build", 110879],
+  ] as const)("writes the double-sharp in a %s chord using the stave controls", async (template, seed) => {
+    const user = userEvent.setup();
+    const index = buildIndex(loadCurriculum().curriculum!);
+    const { item } = generateItem(index, template, seed);
+    const input = inputFor(index, item);
+    const expected = canonicalResponse(index, item);
+    if (input.kind !== "chord-builder" || expected.kind !== "chord-notes") throw new Error("Expected a chord");
+    expect(expected.pitches).toContain("Fx4");
+
+    let result: LearnerResponse | null = null;
+    render(<Harness input={input} onValue={(r) => (result = r)} />);
+    const slider = screen.getByRole("slider");
+    const up = screen.getByRole("button", { name: "Move the shadow note up" });
+    const down = screen.getByRole("button", { name: "Move the shadow note down" });
+    const add = screen.getByRole("button", { name: "Add / remove note" });
+    for (const pitch of expected.pitches) {
+      const note = music.parsePitch(pitch);
+      const position = music.staffPosition(input.clef, note);
+      const distance = position - Number(slider.getAttribute("aria-valuenow"));
+      for (let i = 0; i < Math.abs(distance); i++) await user.click(distance > 0 ? up : down);
+      await user.click(add);
+      await user.click(screen.getByRole("radio", { name: note.alter === 2 ? "double sharp" : "sharp" }));
+    }
+    expect(result).toEqual(expected);
+    expect(gradeItem(index, item, result).correct).toBe(true);
+  });
+
   it("an unsigned note after an accidental in the bar keeps it; a natural cancels it", () => {
     const w: Written[] = [{ pos: 1, sign: "#" }, { pos: 1, sign: "none" }, { pos: 1, sign: "" }];
     expect(resolveWritten("treble", undefined, w).map(music.formatPitch)).toEqual(["F#4", "F#4", "F4"]);
@@ -92,7 +123,7 @@ describe("review fixes (R3, R5, R6, R7, R8)", () => {
   it("R3: a chord is read with no hidden key signature: unsigned D–F–A is submitted as written", async () => {
     const user = userEvent.setup();
     let last: LearnerResponse | null = null;
-    render(<Harness input={{ kind: "chord-builder", clef: "treble", key: "D major", maxLedgerLines: 2, minNotes: 3, maxNotes: 4 }} onValue={(r) => (last = r)} />);
+    render(<Harness input={{ kind: "chord-builder", clef: "treble", key: "D major", maxLedgerLines: 2, minNotes: 3, maxNotes: 4, doubleAccidentals: false }} onValue={(r) => (last = r)} />);
     await user.click(screen.getByText("Type the notes instead"));
     await user.type(screen.getByRole("textbox"), "D4 F4 A4");
     await user.click(screen.getByRole("button", { name: "Write these notes" }));
