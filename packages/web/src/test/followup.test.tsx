@@ -188,7 +188,8 @@ describe("P1: a slow progress reply never reaches another learner", () => {
 });
 
 describe("P1b: an operation begun for one learner is never sent, or retried, as another", () => {
-  const firstItem = (h: ReturnType<typeof startApi>) => h.course.lesson(LESSON)!.items[0]!.id;
+  const lesson = (h: ReturnType<typeof startApi>) => h.course.lesson(LESSON)!;
+  const firstItem = (h: ReturnType<typeof startApi>) => lesson(h).items[0]!.id;
   const G = { kind: "pitch-letter", letter: "G" } as const;
 
   /** B has an open run and no answers; A has an open run. The browser is left signed in as nobody. */
@@ -230,7 +231,7 @@ describe("P1b: an operation begun for one learner is never sent, or retried, as 
       return exp.attempts.length;
     })();
     breakIt(h);
-    const sent = api.attempt(LESSON, crypto.randomUUID(), firstItem(h), G, { run: 1, contentVersion: 1 }); // fails once; a retry is now waiting out its backoff
+    const sent = api.attempt(LESSON, crypto.randomUUID(), firstItem(h), G, { run: 1, contentVersion: lesson(h).contentVersion }); // fails once; a retry is now waiting out its backoff
     const outcome = sent.then(() => "sent", (e: ApiFailure) => e.code);
     await waitFor(() => expect(h.calls.filter((c) => /POST .*\/attempts/.test(c))).toHaveLength(1));
     // the learner changes (A leaves, B signs in) while that retry is pending, as with SPA navigation
@@ -252,10 +253,10 @@ describe("P1b: an operation begun for one learner is never sent, or retried, as 
     const h = startApi();
     await makeAccount(h, ADA, false);
     await fixtureAuth.login(creds(ADA));
-    await api.start(LESSON);
+    const run = await api.start(LESSON);
     h.loseNext(/POST .*\/attempts/, 1); // committed, reply lost
     const id = crypto.randomUUID();
-    const r = await api.attempt(LESSON, id, firstItem(h), G, { run: 1, contentVersion: 1 });
+    const r = await api.attempt(LESSON, id, firstItem(h), G, run);
     expect(r.correct).toBe(true);
     expect(((await api.exportData()) as { attempts: unknown[] }).attempts).toHaveLength(1);
   });
