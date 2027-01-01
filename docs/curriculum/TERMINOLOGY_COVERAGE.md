@@ -91,33 +91,26 @@ The book's grade is where the 1999 list prints a term. This course teaches each 
 | *8va under notes (an octave lower)* (sign) | 1 | Grade 3 (G3-U3-L02), later than the book | Keep, or move to the book's grade? |
 | *andantino* (word) | 2 | Grade 3 (G3-U5-L03), later than the book | Keep, or move to the book's grade? |
 | *dolce* (word) | 2 | Grade 1 (G1-U7-L03), earlier than the book | Keep, or move to the book's grade? |
-| *espressivo (espress., espr.)* (word) | 2 | Grade 3 (G3-U5-L03), later than the book | Keep, or move to the book's grade? |
 | *sostenuto* (word) | 2 | Grade 3 (G3-U5-L03), later than the book | Keep, or move to the book's grade? |
 | *alla breve* (word) | 3 | Grade 2 (G2-U1-L01), earlier than the book | Keep, or move to the book's grade? |
 | *à* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
-| *animé* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *assez* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *avec* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *cédez* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
-| *douce* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *en dehors* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *et* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *légèrement* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
-| *lent* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *mais* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *moins* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
-| *modéré* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *non* (word, French) | 4 | Grade 2 (G2-U5-L05), earlier than the book | Keep, or move to the book's grade? |
 | *peu* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *plus* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *presser* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *ralentir* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
-| *retenu* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *sans* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *très* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *un, une* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *vif* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
-| *vite* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *turn* (ornament) | 4 | Grade 5 (G5-U5-L01), later than the book | Keep, or move to the book's grade? |
 
 **Course terms that the book does not list in Grades 1-4 (4):** *prestissimo*, *tempo primo*, *con moto*, *tie*. They are kept (removing one would change stored question identities); a teacher decides whether they stay.
