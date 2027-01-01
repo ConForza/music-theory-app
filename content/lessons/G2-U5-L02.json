@@ -2,14 +2,15 @@
   "schemaVersion": 1,
   "id": "lc.G2-U5-L02",
   "lessonId": "G2-U5-L02",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "locale": "en-GB",
   "objective": {
     "statement": "Learn five new Italian words for speed and character: presto, largo, vivace, grazioso and maestoso.",
     "successCriteria": [
       "I know presto means very fast and largo means slow and broad.",
       "I know vivace means lively and quick.",
-      "I know grazioso means gracefully and maestoso means majestically."
+      "I know grazioso means gracefully and maestoso means majestically.",
+      "I can explain espressivo (espress.), con moto."
     ]
   },
   "explanation": [
@@ -139,7 +140,7 @@
     },
     {
       "kind": "text",
-      "text": "The word appears above the first bar of the music. It tells you how to feel the tune before you start playing."
+      "text": "The word appears above the first bar of the music. It tells you how to feel the tune before you start playing. “espressivo (espress.)” means expressively. “con moto” means with movement."
     },
     {
       "kind": "tip",
@@ -819,6 +820,118 @@
           "wrong-category": "That answer belongs to a different kind of instruction. Ask yourself: is this about speed, volume, or how the notes are played?"
         },
         "fallback": "Not quite. Read the explanation, then try a similar question."
+      }
+    },
+    {
+      "id": "i.g2-u5-l02.syllabus-term-1",
+      "templateId": "t.g2.terms",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "A part is marked “espressivo (espress.)”. How should the player perform it?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "2",
+            "label": "Very quietly"
+          },
+          {
+            "id": "4",
+            "label": "Short and detached"
+          },
+          {
+            "id": "3",
+            "label": "Repeat from the beginning"
+          },
+          {
+            "id": "1",
+            "label": "Expressively"
+          }
+        ],
+        "correctOptionIds": [
+          "1"
+        ],
+        "diagnoses": {
+          "2": {
+            "category": "wrong-category",
+            "reason": "“Very quietly” describes another direction. “espressivo (espress.)” means expressively."
+          },
+          "4": {
+            "category": "wrong-category",
+            "reason": "“Short and detached” describes another direction. “espressivo (espress.)” means expressively."
+          },
+          "3": {
+            "category": "wrong-category",
+            "reason": "“Repeat from the beginning” describes another direction. “espressivo (espress.)” means expressively."
+          }
+        }
+      },
+      "hints": [
+        "Say what the word asks the player to change about the speed or character."
+      ],
+      "feedback": {
+        "correct": "“espressivo (espress.)” means expressively.",
+        "mistakes": {
+          "wrong-category": "Look for the English instruction that matches the original direction."
+        },
+        "fallback": "Look for the direction that means expressively."
+      }
+    },
+    {
+      "id": "i.g2-u5-l02.syllabus-term-2",
+      "templateId": "t.g2.terms",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "A part is marked “con moto”. How should the player perform it?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "3",
+            "label": "Short and detached"
+          },
+          {
+            "id": "1",
+            "label": "With movement"
+          },
+          {
+            "id": "4",
+            "label": "At a steady march"
+          },
+          {
+            "id": "2",
+            "label": "Repeat from the beginning"
+          }
+        ],
+        "correctOptionIds": [
+          "1"
+        ],
+        "diagnoses": {
+          "3": {
+            "category": "wrong-category",
+            "reason": "“Short and detached” describes another direction. “con moto” means with movement."
+          },
+          "4": {
+            "category": "wrong-category",
+            "reason": "“At a steady march” describes another direction. “con moto” means with movement."
+          },
+          "2": {
+            "category": "wrong-category",
+            "reason": "“Repeat from the beginning” describes another direction. “con moto” means with movement."
+          }
+        }
+      },
+      "hints": [
+        "Say what the word asks the player to change about the speed or character."
+      ],
+      "feedback": {
+        "correct": "“con moto” means with movement.",
+        "mistakes": {
+          "wrong-category": "Look for the English instruction that matches the original direction."
+        },
+        "fallback": "Look for the direction that means with movement."
       }
     }
   ],

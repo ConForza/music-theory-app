@@ -1132,6 +1132,42 @@ export const melodyDetail3: Gen = (c) => {
 };
 
 /** The generator behind each new Grade 3 template. key-facts, degree-note and triad-notes reuse the Grade 2 generators, which read the keys and minor forms of the scope. */
+/** Grade 3: hear or read the partial opening before the first full bar. */
+const upbeatFacts: Gen = (c) => {
+  const signatures = (c.scope.timeSignatures ?? []).filter((ts) => ["2/4", "3/4", "4/4", "6/8"].includes(ts));
+  if (!signatures.length) return null;
+  const timeSignature = c.rng.pick(signatures);
+  const { top, bottom } = music.parseTimeSignature(timeSignature);
+  const full = bottom === 4 ? top * 2 : top;
+  const kind = c.rng.pick(["recognise", "ending"] as const);
+  const opening = kind === "recognise" && c.rng.pick([true, false]) ? full : c.rng.int(1, full - 1);
+  const division = bottom === 4 ? 2 : 3;
+  const groups = (count: number) => [
+    ...run(Q, count % division),
+    ...Array.from({ length: Math.floor(count / division) }, () => run(Q, division)).flat(),
+  ];
+  const measures: Measure[] = [
+    { events: groups(opening), ...(opening < full ? { pickup: true } : {}) },
+    { events: groups(full), barline: "double" },
+  ];
+  const score = rhythmLine(measures, { timeSignature });
+  if (kind === "recognise") {
+    return {
+      prompt: "Does this rhythm begin with an upbeat?",
+      music: score,
+      answer: { kind: "choice", options: [{ id: "yes", label: "Yes, the opening bar is short" }, { id: "no", label: "No, the opening bar is full" }], correctOptionIds: [opening < full ? "yes" : "no"] },
+      hints: ["Count the quavers before the first bar-line. Compare that with one whole bar in this metre."],
+    };
+  }
+  const ending = full - opening;
+  return {
+    prompt: "The final bar will complement this upbeat. How many quavers should the final bar contain?",
+    music: score,
+    answer: { kind: "choice", options: optsOf([String(ending), String(full), String(ending + 1 === full ? ending - 1 : ending + 1)]), correctOptionIds: [String(ending)] },
+    hints: ["Count the time in the opening bar, then count how much is missing from a complete bar."],
+  };
+};
+
 export const GRADE3_GENERATORS: Record<string, Gen> = {
   "t.g3.compound-facts": compoundFacts,
   "t.g3.compound-judge": compoundJudge,
@@ -1156,5 +1192,6 @@ export const GRADE3_GENERATORS: Record<string, Gen> = {
   "t.g3.interval-name": intervalName,
   "t.g3.term-use": termUse3,
   "t.g3.melody-detail": melodyDetail3,
+  "t.g3.upbeat-facts": upbeatFacts,
 };
 export { fix, pretty };

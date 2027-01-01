@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "id": "lc.G3-U2-E1",
   "lessonId": "G3-U2-E1",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "locale": "en-GB",
   "objective": {
-    "statement": "Optional: understand music that begins before the first bar-line.",
+    "statement": "Recognise an upbeat opening and count the time missing from a partial bar.",
     "successCriteria": [
-      "I know a piece can start with an upbeat before the first bar-line.",
-      "I know the upbeat and the last bar together make one whole bar.",
-      "I know this lesson is optional and is not in the Grade 3 assessment."
+      "I can spot a partial bar before the first full bar.",
+      "I can find the first downbeat after an upbeat.",
+      "I can calculate a complementary ending when one is requested."
     ]
   },
   "explanation": [
     {
       "kind": "text",
-      "text": "This lesson is optional. It helps you read music, but you do not need it to complete Grade 3, and nothing in it is in the Grade 3 assessment."
+      "text": "An upbeat can begin a piece before the first strong beat. Compare the opening with the length of a complete bar."
     },
     {
       "kind": "text",
@@ -88,7 +88,7 @@
     },
     {
       "kind": "text",
-      "text": "Because the piece starts part-way through a bar, the last bar is usually shorter than the others. The upbeat and the last bar together add up to one whole bar. A piece in 3/4 that starts with one crotchet upbeat can end with a last bar of two crotchets."
+      "text": "Because the piece starts part-way through a bar, the last bar is usually shorter than the others. When the ending complements the upbeat, the two short bars add up to one whole bar. A piece in 3/4 that starts with one crotchet upbeat can end with a last bar of two crotchets."
     },
     {
       "kind": "text",
@@ -96,7 +96,7 @@
     },
     {
       "kind": "tip",
-      "text": "Upbeat + last bar = one whole bar."
+      "text": "Upbeat + complementary final bar = one whole bar."
     }
   ],
   "demonstration": {
@@ -227,7 +227,7 @@
         "mistakes": {
           "evidence-misread": "A pause holds a note longer. A note before the first bar-line is an upbeat."
         },
-        "fallback": "Not quite. This lesson is optional, so take your time: the opening upbeat and the last bar together add up to one full bar."
+        "fallback": "Not quite. When the ending complements the upbeat, the opening upbeat and the last bar together add up to one full bar."
       }
     },
     {
@@ -236,7 +236,7 @@
       "templateVersion": 1,
       "seed": null,
       "evidence": "learning",
-      "prompt": "A piece in 3/4 starts with an upbeat of one crotchet. How many crotchet beats are in its last bar?",
+      "prompt": "A piece in 3/4 starts with an upbeat of one crotchet. If the last bar complements the upbeat, how many crotchet beats are in its last bar?",
       "answer": {
         "kind": "choice",
         "options": [
@@ -275,7 +275,7 @@
         "mistakes": {
           "evidence-misread": "Three beats would be a whole bar on its own. The upbeat already supplies one of them."
         },
-        "fallback": "Not quite. This lesson is optional, so take your time: the opening upbeat and the last bar together add up to one full bar."
+        "fallback": "Not quite. When the ending complements the upbeat, the opening upbeat and the last bar together add up to one full bar."
       }
     }
   ],
@@ -286,7 +286,7 @@
       "templateVersion": 1,
       "seed": null,
       "evidence": "independent",
-      "prompt": "A piece in 4/4 starts with an upbeat of one crotchet. How many crotchet beats are in its last bar?",
+      "prompt": "A piece in 4/4 starts with an upbeat of one crotchet. If the last bar complements the upbeat, how many crotchet beats are in its last bar?",
       "answer": {
         "kind": "choice",
         "options": [
@@ -325,7 +325,7 @@
         "mistakes": {
           "evidence-misread": "Four beats would be a whole bar on its own."
         },
-        "fallback": "Not quite. This lesson is optional, so take your time: the opening upbeat and the last bar together add up to one full bar."
+        "fallback": "Not quite. When the ending complements the upbeat, the opening upbeat and the last bar together add up to one full bar."
       }
     },
     {
@@ -334,7 +334,7 @@
       "templateVersion": 1,
       "seed": null,
       "evidence": "independent",
-      "prompt": "A piece in 2/4 starts with an upbeat of one quaver. How many quavers are in its last bar? (A bar of 2/4 holds four quavers.)",
+      "prompt": "A piece in 2/4 starts with an upbeat of one quaver. If the last bar complements the upbeat, how many quavers are in its last bar? (A bar of 2/4 holds four quavers.)",
       "answer": {
         "kind": "choice",
         "options": [
@@ -373,7 +373,7 @@
         "mistakes": {
           "evidence-misread": "Four quavers would be a whole bar on its own."
         },
-        "fallback": "Not quite. This lesson is optional, so take your time: the opening upbeat and the last bar together add up to one full bar."
+        "fallback": "Not quite. When the ending complements the upbeat, the opening upbeat and the last bar together add up to one full bar."
       }
     },
     {
@@ -382,7 +382,7 @@
       "templateVersion": 1,
       "seed": null,
       "evidence": "independent",
-      "prompt": "A piece in 6/8 starts with an upbeat of one quaver. How many quavers are in its last bar? (A bar of 6/8 holds six quavers.)",
+      "prompt": "A piece in 6/8 starts with an upbeat of one quaver. If the last bar complements the upbeat, how many quavers are in its last bar? (A bar of 6/8 holds six quavers.)",
       "answer": {
         "kind": "choice",
         "options": [
@@ -421,7 +421,7 @@
         "mistakes": {
           "evidence-misread": "Six quavers would be a whole bar on its own."
         },
-        "fallback": "Not quite. This lesson is optional, so take your time: the opening upbeat and the last bar together add up to one full bar."
+        "fallback": "Not quite. When the ending complements the upbeat, the opening upbeat and the last bar together add up to one full bar."
       }
     },
     {
@@ -430,7 +430,7 @@
       "templateVersion": 1,
       "seed": null,
       "evidence": "independent",
-      "prompt": "A piece in 4/4 starts with an upbeat of two quavers. How many crotchet beats are in its last bar? (Two quavers last one crotchet.)",
+      "prompt": "A piece in 4/4 starts with an upbeat of two quavers. If the last bar complements the upbeat, how many crotchet beats are in its last bar? (Two quavers last one crotchet.)",
       "answer": {
         "kind": "choice",
         "options": [
@@ -469,14 +469,13 @@
         "mistakes": {
           "evidence-misread": "Four beats would be a whole bar on its own."
         },
-        "fallback": "Not quite. This lesson is optional, so take your time: the opening upbeat and the last bar together add up to one full bar."
+        "fallback": "Not quite. When the ending complements the upbeat, the opening upbeat and the last bar together add up to one full bar."
       }
     }
   ],
   "recap": [
-    "An upbeat is a note or notes before the first bar-line.",
-    "The upbeat and the last bar together make one whole bar.",
-    "This lesson is optional."
+    "An upbeat is a partial opening bar. The first downbeat starts the next bar.",
+    "If the final bar complements the upbeat, together they make a full bar."
   ],
   "spacedReview": [
     {

@@ -30,8 +30,9 @@ describe("every grade's practice examination covers the syllabus (planned from t
       expect(items).toHaveLength(bp.totalItems);
       for (const s of bp.sections.filter((x) => x.outcomeId)) {
         const mine = items.filter((i) => i.planned.outcomeId === s.outcomeId);
-        expect(mine, s.outcomeId!).toHaveLength(DEFAULT_PREP.exam.itemsPerOutcome);
+        expect(mine, s.outcomeId!).toHaveLength(s.itemCount);
         for (const i of mine) {
+          expect(i.planned.scopeGrade).toBe(s.scopeGrade ?? g);
           expect(s.templateIds).toContain(i.planned.templateId);
           // The question really tests the outcome: a concept of that outcome is credited.
           expect(i.planned.conceptIds.some((c) => course.ix.concepts.get(c)!.outcomeIds.includes(s.outcomeId!)), `${i.item.id} tests ${s.outcomeId}`).toBe(true);

@@ -51,7 +51,7 @@ export function Teach({ lesson, onNext }: { lesson: LearnerLesson; onNext: () =>
           {lesson.explanation.map((b, i) =>
             b.kind === "notation" ? (
               <figure key={i} className="teach-notation">
-                <MusicView fragment={b.music} />
+                <MusicView fragment={b.music} concertPitchOffset={b.concertPitchOffset} />
                 <figcaption>{b.caption}</figcaption>
               </figure>
             ) : (
@@ -69,7 +69,7 @@ export function Teach({ lesson, onNext }: { lesson: LearnerLesson; onNext: () =>
 }
 
 /** Notation (or a keyboard picture) with optional sound: tap a note to hear it, or play the whole example in time. */
-export function MusicView({ fragment, marks, size, labels = "names" }: { fragment: NotationFragment; marks?: Array<{ index: number; ok: boolean }>; size?: "normal" | "compact" | "large"; labels?: "names" | "positions" | "neutral" }) {
+export function MusicView({ fragment, marks, size, labels = "names", concertPitchOffset }: { fragment: NotationFragment; concertPitchOffset?: number; marks?: Array<{ index: number; ok: boolean }>; size?: "normal" | "compact" | "large"; labels?: "names" | "positions" | "neutral" }) {
   const [lit, setLit] = useState<string[]>([]);
   useEffect(() => () => stopAll(), []);
   if (fragment.presentation === "keyboard") {
@@ -84,11 +84,16 @@ export function MusicView({ fragment, marks, size, labels = "names" }: { fragmen
       </figure>
     );
   }
-  const play = () => playTimed(playbackEvents(fragment), (id) => setLit(id ? [id] : []));
+  const play = (offset: number) => playTimed(playbackEvents(fragment, 84, offset), (id) => setLit(id ? [id] : []));
   return (
     <div className="music-view">
       <Notation fragment={fragment} highlight={lit} marks={marks} size={size} labels={labels} onActivate={(ev) => { stopAll(); ev.pitches.forEach((p) => playPitch(p, 0.9, 0, 12 * (fragment.octaveShift ?? 0))); setLit([ev.id]); window.setTimeout(() => setLit([]), 600); }} />
-      <button type="button" className="btn btn-ghost btn-small listen" onClick={play}><Icon name="speaker" size={18} /> Listen</button>
+      <div className="row">
+        <button type="button" className="btn btn-ghost btn-small listen" onClick={() => play(0)}><Icon name="speaker" size={18} /> {concertPitchOffset === undefined ? "Listen" : "Listen to written pitches"}</button>
+        {concertPitchOffset !== undefined && <button type="button" className="btn btn-ghost btn-small listen" onClick={() => play(concertPitchOffset)}>
+          <Icon name="speaker" size={18} /> Listen to concert pitches
+        </button>}
+      </div>
     </div>
   );
 }

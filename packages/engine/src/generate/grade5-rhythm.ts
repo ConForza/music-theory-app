@@ -498,6 +498,7 @@ export const divisionWrite5: Gen = (c): any => {
       `Finish this bar of ${ts}, which already begins with ${legacyStartText(b.before)}, with a ${d.word}: ${d.actual} equal ${d.value}s, beamed together, played in the time of one ${d.of}${d.of === "minim" ? "" : ""}. Choose the ${d.word} sign for the group.`,
     ),
     answer: { kind: "rhythm", task: "complete-bar", timeSignature: ts, given: b.before, accepted: [[{ events: b.bar, barline: "final" }]], acceptAnyRuleCompliant: false },
+    ownHints: true,
     hints: [`The group of ${d.actual} ${d.value}s fills exactly the time of one ${d.of}. Add it with the tuplet button, then add the ${d.actual} notes.`],
   };
 };

@@ -25,13 +25,13 @@
       "sequence": 2,
       "title": "Demisemiquavers and upbeats",
       "learnerTitle": "Very short notes",
-      "summary": "Demisemiquavers and their rests; optional upbeat starts.",
+      "summary": "Demisemiquavers and their rests, and recognising upbeat openings.",
       "bookSectionIds": [
         "fs.g3.s04",
         "fs.g3.s05"
       ],
       "refinements": [
-        "Book §5 (upbeat starts) is an optional enrichment node: useful for reading music, not an explicit current outcome."
+        "ABRSM lists the upbeat opening in Grade 3. The lesson teaches recognition and counting."
       ]
     },
     {
@@ -1248,10 +1248,10 @@
     },
     {
       "id": "G3-U2-E1",
-      "type": "enrichment",
+      "type": "lesson",
       "unitId": "G3-U2",
       "title": "Upbeat starts",
-      "objective": "Optional: understand music that begins before the first bar-line.",
+      "objective": "Recognise an upbeat before the first downbeat and count a complementary ending.",
       "conceptIds": [
         "c.metre.anacrusis"
       ],
@@ -1278,9 +1278,9 @@
       "unlockAfter": [
         "G3-U2-L01"
       ],
-      "optional": true,
+      "optional": false,
       "estimatedMinutes": 5,
-      "contentVersion": 1,
+      "contentVersion": 2,
       "contentStatus": "draft",
       "bookSectionIds": [
         "fs.g3.s05"
@@ -1384,7 +1384,11 @@
       "optional": false,
       "estimatedMinutes": 6,
       "contentVersion": 1,
-      "contentStatus": "draft"
+      "contentStatus": "draft",
+      "unlockAfter": [
+        "G3-U2-L02",
+        "G3-U2-E1"
+      ]
     },
     {
       "id": "G3-U2-R1",
@@ -3840,7 +3844,7 @@
       ],
       "optional": false,
       "estimatedMinutes": 6,
-      "contentVersion": 1,
+      "contentVersion": 2,
       "contentStatus": "draft",
       "bookSectionIds": [
         "fs.g3.s12"

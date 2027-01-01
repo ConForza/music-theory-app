@@ -33,7 +33,7 @@ function describe(c: ItemContext, a: SimpleAnswerSpec): string {
     case "pitch-sequence": {
       const d = a.derivation;
       if (d.rule === "scale") return `The scale is ${list(deriveScale(d.key, d.form, d.direction, P(d.start)))}.`;
-      if (d.rule === "chromatic") return `One correct answer is ${list(music.chromaticFrom(P(d.start), d.direction))} (other spellings are fine if each letter is used once or twice).`;
+      if (d.rule === "chromatic") return `One correct answer is ${list(music.chromaticFrom(P(d.start), d.direction))} (other spellings are fine if each letter is used once or twice before the final return to the starting spelling).`;
       const iv = music.parseInterval(d.interval);
       const notes = c.item.music ? melodyPitches(c.item.music).map((p) => music.transpose(p, iv, d.direction)) : [];
       return `Transposed: ${list(notes)}${a.key ? `, in ${pretty(a.key)}` : ""}.`;

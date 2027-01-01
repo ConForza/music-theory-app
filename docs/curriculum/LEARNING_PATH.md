@@ -2,7 +2,7 @@
 
 # Learning path and prerequisite graph
 
-Five grade worlds · 27 units · 143 lessons · 6 optional enrichment nodes · 27 practice, 27 review, 27 unit-challenge and 5 grade-assessment nodes · 151 concepts.
+Five grade worlds · 27 units · 144 lessons · 5 optional enrichment nodes · 27 practice, 27 review, 27 unit-challenge and 5 grade-assessment nodes · 151 concepts.
 
 **Unlock rule:** a node unlocks when the nodes in *Unlocks after* are complete. When no list is authored, it unlocks after the previous required lesson, practice or review node. Unit challenges and grade assessments collect independent mastery evidence and never block the next lesson. Enrichment is optional, and no required node depends on it. The validator checks that every concept prerequisite is taught by a node that is guaranteed to be complete first.
 
@@ -259,16 +259,16 @@ Compound time, demisemiquavers, extended ledger lines, octave transposition, key
 
 ### G3-U2 — Very short notes
 
-*Demisemiquavers and upbeats.* Demisemiquavers and their rests; optional upbeat starts. Book sections: G3 §4, G3 §5.
+*Demisemiquavers and upbeats.* Demisemiquavers and their rests, and recognising upbeat openings. Book sections: G3 §4, G3 §5.
 
-Refinements to the provisional unit map: Book §5 (upbeat starts) is an optional enrichment node: useful for reading music, not an explicit current outcome.
+Refinements to the provisional unit map: ABRSM lists the upbeat opening in Grade 3. The lesson teaches recognition and counting.
 
 | Node | Type | Title | Objective | Concepts (prerequisites) | Outcomes | Unlocks after | Min |
 |---|---|---|---|---|---|---|---:|
 | `G3-U2-L01` | Lesson | Demisemiquavers and their rests | Recognise the demisemiquaver and its rest and relate them to longer values. | `c.rhythm.demisemiquavers` (`c.rhythm.values-short`, `c.rhythm.rests`) | g3.03 | `G3-U1-R1` | 5 |
 | `G3-U2-L02` | Lesson | Beaming very short notes | Beam demisemiquavers within beats and arrange their rests. | `c.rhythm.demisemiquaver-grouping` (`c.rhythm.demisemiquavers`, `c.metre.compound-grouping-rests`) | g3.03, g3.02 | `G3-U2-L01` | 6 |
-| `G3-U2-E1` | Enrichment (optional) | Upbeat starts | Optional: understand music that begins before the first bar-line. | `c.metre.anacrusis` (`c.metre.bar-completion`, `c.metre.compound-signatures`) | — | `G3-U2-L01` | 5 |
-| `G3-U2-P1` | Practice | Practice: Very short notes | Mixed independent practice of everything in this unit. | — | g3.03, g3.02 | `G3-U2-L02` | 6 |
+| `G3-U2-E1` | Lesson | Upbeat starts | Recognise an upbeat before the first downbeat and count a complementary ending. | `c.metre.anacrusis` (`c.metre.bar-completion`, `c.metre.compound-signatures`) | g3.02 | `G3-U2-L01` | 5 |
+| `G3-U2-P1` | Practice | Practice: Very short notes | Mixed independent practice of everything in this unit. | — | g3.03, g3.02 | `G3-U2-L02`, `G3-U2-E1` | 6 |
 | `G3-U2-R1` | Review | Review: earlier units | Spaced review of earlier units in this grade, mixed with the new unit. | — | g3.01, g3.02 | `G3-U2-P1` | 6 |
 | `G3-U2-C` | Unit challenge | Unit challenge: Very short notes | Show independently, without hints, what you can do from this unit. | — | see `a.g3-u2` | `G3-U2-R1` | 8 |
 

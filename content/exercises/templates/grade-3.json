@@ -2272,7 +2272,7 @@
       "conceptIds": [
         "c.metre.anacrusis"
       ],
-      "promptPattern": "Optional enrichment: upbeat starts (fixed questions only).",
+      "promptPattern": "Identify an upbeat opening or count the quavers in the opening and complementary final bar.",
       "scope": {
         "timeSignatures": [
           "2/4",
@@ -2286,13 +2286,13 @@
         "octaveSensitive": false,
         "enharmonicPolicy": "not-applicable",
         "multipleValidAnswers": false,
-        "alternativesNote": "Fixed questions with one correct option each. No generator: never sampled by practice, review, a challenge or the assessment."
+        "alternativesNote": "The first bar has an upbeat only when it is shorter than a complete bar."
       },
       "ambiguityChecks": [
-        "Optional enrichment with fixed questions only (OPEN_QUESTIONS Q5); never assessed."
+        "The metre and note values are shown. Complementing the upbeat is stated whenever it is assumed."
       ],
       "hints": [
-        "The upbeat and the last bar together make one whole bar."
+        "Compare the length of the opening with the length of a whole bar."
       ],
       "extraMistakeCategories": [],
       "difficulty": 2,

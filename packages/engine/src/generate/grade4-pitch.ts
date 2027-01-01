@@ -606,7 +606,7 @@ export const chromaticJudge: Gen = (c): any => {
     }
   }
   const reasons: Record<string, string> = {
-    "letter-used-three-times": "One letter name is used three times. In a one-octave chromatic scale each letter is used once or twice.",
+    "letter-used-three-times": "One letter name is used three times. Count the first twelve notes only. Each letter must occur once or twice before the final return.",
     "letter-missing": "One letter name is missing. Every letter name must appear at least once.",
     "not-a-semitone": "One note is not a semitone from its neighbours. A chromatic scale moves by semitones only.",
     "double-accidental": "A double accidental is not needed in a chromatic scale: use the simpler sharp or flat spelling.",
@@ -621,7 +621,7 @@ export const chromaticJudge: Gen = (c): any => {
   return {
     prompt: `Four chromatic scales are written ${direction}, one octave, starting on ${pcLabel(start)}. Exactly one is written correctly. Which one?`,
     answer: { kind: "choice", options: order.map((o, i) => ({ id: o.id, label: `${String.fromCharCode(65 + i)}: ${fmt(o.ps)}` })), correctOptionIds: ["right"], diagnoses: Object.fromEntries(order.filter((o) => o.d).map((o) => [o.id, o.d!])) as Diagnoses },
-    hints: ["Check three things: every note a semitone from the last; every letter name used once or twice; no double accidentals."],
+    hints: ["Check three things: every note a semitone from the last; every letter name used once or twice among the first twelve notes; no double accidentals."],
   };
 };
 

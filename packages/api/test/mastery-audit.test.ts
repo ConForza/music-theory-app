@@ -59,15 +59,15 @@ describe("Grade 3 mastery capacity (Brief 07; thresholds unchanged)", () => {
   });
 
   it(`gives every required Grade 3 concept at least ${MIN_DISTINCT} distinct questions across at least two question types`, () => {
-    // The optional upbeat enrichment has fixed questions only: it never counts towards Grade 3 mastery or assessment.
+    // The upbeat currently has one generator and a required authored lesson.
     expect(shortfalls(rows3, CAPACITY_ALLOWLIST)).toEqual([]);
     for (const r of rows3.filter((x) => x.conceptId !== "c.metre.anacrusis")) {
       expect(Object.values(r.templates).filter((n) => n >= 3).length, r.conceptId).toBeGreaterThanOrEqual(2);
     }
   });
 
-  it("gives the optional upbeat concept no generated evidence at all", () => {
-    expect(rows3.find((r) => r.conceptId === "c.metre.anacrusis")!.distinct).toBe(0);
+  it("can generate assessable questions about the upbeat", () => {
+    expect(rows3.find((r) => r.conceptId === "c.metre.anacrusis")!.distinct).toBeGreaterThan(0);
   });
 });
 

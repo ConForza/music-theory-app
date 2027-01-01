@@ -13,6 +13,7 @@ import {
   add,
   barCapacity,
   classifyTimeSignature,
+  compare,
   chromaticNumber,
   classifyCadence,
   classifyWrittenOut,
@@ -145,6 +146,7 @@ export function checkFragment(music: NotationFragment, scope: MusicScope, where:
   music.measures.forEach((m, bi) => {
     const label = `Bar ${bi + 1}`;
     const voices = voicesOf(m);
+    if (m.pickup && (bi !== 0 || !bar || !m.events)) report("PICKUP_POSITION", where, "A pickup must be the first measure, in a stated metre and a single voice.");
     const stave: Array<{ e: Inner; onset: Fraction; voice: number }> = [];
     voices.forEach((events, vi) => {
       // Duration.
@@ -153,7 +155,9 @@ export function checkFragment(music: NotationFragment, scope: MusicScope, where:
       if (whole.length && !bar) report("WHOLE_BAR_REST", where, `${label}: a whole-bar rest needs a time signature`);
       if (bar) {
         const total = voiceDuration(events, bar);
-        if (!equals(total, bar)) report("BAR_DURATION", where, `${label}${voices.length > 1 ? ` voice ${vi + 1}` : ""} lasts ${fmtFrac(total)} of a semibreve; ${music.timeSignature} needs ${fmtFrac(bar)}`);
+        if (m.pickup) {
+          if (total.n <= 0 || compare(total, bar) >= 0) report("BAR_DURATION", where, `The pickup must be shorter than a full bar of ${music.timeSignature}.`);
+        } else if (!equals(total, bar)) report("BAR_DURATION", where, `${label}${voices.length > 1 ? ` voice ${vi + 1}` : ""} lasts ${fmtFrac(total)} of a semibreve; ${music.timeSignature} needs ${fmtFrac(bar)}`);
       }
       // Scope on values, rests, ties, tuplets, ornaments.
       for (const e of events) {

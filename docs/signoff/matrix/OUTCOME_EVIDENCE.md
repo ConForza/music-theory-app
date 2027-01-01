@@ -4,7 +4,7 @@
 
 Release metadata: status `draft`, teacherReview `pending`, publishedAt `null`. Every outcome is `teacherReview: pending` (80 of 80); nothing here changes that.
 
-Evidence classes: A=69, B=11, C=0. Rules are in [EVIDENCE_INVENTORY.md](../EVIDENCE_INVENTORY.md#classification-rules).
+Evidence classes: A=72, B=8, C=0. Rules are in [EVIDENCE_INVENTORY.md](../EVIDENCE_INVENTORY.md#classification-rules).
 
 | Outcome | Domain | Taught | Assessed | Templates A/B/C | Class | Why |
 |---|---|---|---|---|---|---|
@@ -12,18 +12,18 @@ Evidence classes: A=69, B=11, C=0. Rules are in [EVIDENCE_INVENTORY.md](../EVIDE
 | g1.02 | rhythm | G1-U1-L04, G1-U2-L06 | a.g1-u1, a.g1-u2, a.g1 | 1/3/0 | A | - |
 | g1.03 | rhythm | G1-U1-L05 | a.g1-u1, a.g1 | 1/1/0 | A | - |
 | g1.04 | rhythm | G1-U1-L06 | a.g1-u1, a.g1 | 2/1/0 | A | - |
-| g1.05 | metre | G1-U2-L02, G1-U2-L03 | a.g1-u2, a.g1 | 1/5/0 | A | - |
+| g1.05 | metre | G1-U2-L02, G1-U2-L03 | a.g1-u2, a.g1 | 2/4/0 | A | - |
 | g1.06 | metre | G1-U2-L01, G1-U2-L03 | a.g1-u2, a.g1 | 1/3/0 | A | - |
-| g1.07 | metre | G1-U2-L04, G1-U2-L05, G1-U2-L06 | a.g1-u2, a.g1, a.g2 | 0/4/0 | B | no assessed template has class A evidence |
+| g1.07 | metre | G1-U2-L04, G1-U2-L05, G1-U2-L06 | a.g1-u2, a.g1, a.g2 | 0/4/0 | A | - |
 | g1.08 | clefs | G1-U3-L02, G1-U3-L03, G1-U3-L05 | a.g1-u3, a.g1 | 2/0/0 | A | - |
 | g1.09 | pitch | G1-U3-L01, G1-U3-L03, G1-U3-L04, G1-U3-L05, G1-U3-L06, G1-U3-L07 | a.g1-u3, a.g1 | 6/3/0 | A | - |
 | g1.10 | accidentals | G1-U4-L01, G1-U4-L02, G1-U4-L03, G1-U4-L04 | a.g1-u4, a.g1 | 1/5/0 | A | - |
-| g1.11 | scales | G1-U5-L01, G1-U5-L02, G1-U5-L03, G1-U5-L04 | a.g1-u5, a.g1 | 2/2/0 | A | - |
-| g1.12 | scales | G1-U5-L02, G1-U5-L03, G1-U5-L04, G1-U5-L06 | a.g1-u5, a.g1, a.g2 | 1/1/0 | A | - |
-| g1.13 | keys | G1-U5-L05, G1-U5-L06 | a.g1-u5, a.g1 | 2/3/0 | A | - |
+| g1.11 | scales | G1-U5-L01, G1-U5-L02, G1-U5-L03, G1-U5-L04 | a.g1-u5, a.g1 | 3/1/0 | A | - |
+| g1.12 | scales | G1-U5-L02, G1-U5-L03, G1-U5-L04, G1-U5-L06 | a.g1-u5, a.g1, a.g2 | 2/0/0 | A | - |
+| g1.13 | keys | G1-U5-L05, G1-U5-L06 | a.g1-u5, a.g1 | 3/2/0 | A | - |
 | g1.14 | chords | G1-U6-L01 | a.g1-u6, a.g1 | 1/1/0 | A | - |
 | g1.15 | scales | G1-U5-L07 | a.g1-u5, a.g1 | 1/1/0 | A | - |
-| g1.16 | intervals | G1-U6-L02, G1-U6-L03 | a.g1-u6, a.g1, a.g2 | 2/2/0 | A | - |
+| g1.16 | intervals | G1-U6-L02, G1-U6-L03 | a.g1-u6, a.g1, a.g2 | 3/1/0 | A | - |
 | g1.17 | terms | G1-U7-L01 | a.g1-u7, a.g1 | 1/3/0 | A | - |
 | g1.18 | terms | G1-U7-L02 | a.g1-u7, a.g1 | 1/3/0 | A | - |
 | g1.19 | terms | G1-U7-L03 | a.g1-u7, a.g1 | 0/2/0 | B | no assessed template has class A evidence |
@@ -40,16 +40,16 @@ Evidence classes: A=69, B=11, C=0. Rules are in [EVIDENCE_INVENTORY.md](../EVIDE
 | g2.09 | scales | G2-U4-L03, G2-U4-L04, G2-U4-L05 | a.g2-u4, a.g2, a.g3 | 3/3/0 | A | - |
 | g2.10 | chords | G2-U3-L04, G2-U4-L05 | a.g2-u3, a.g2-u4, a.g2, a.g3 | 1/1/0 | A | - |
 | g2.11 | scales | G2-U3-L04, G2-U4-L05 | a.g2-u3, a.g2-u4, a.g2, a.g3 | 1/1/0 | A | - |
-| g2.12 | intervals | G2-U5-L01 | a.g2-u5, a.g2 | 2/2/0 | A | - |
+| g2.12 | intervals | G2-U5-L01 | a.g2-u5, a.g2 | 3/1/0 | A | - |
 | g2.13 | terms | G2-U5-L02, G2-U5-L03, G2-U5-L05, G2-U5-L06, G2-U5-L07, G2-U5-L08 | a.g2-u5, a.g2, a.g3 | 1/5/0 | A | - |
-| g3.01 | metre | G3-U1-L01, G3-U1-L02, G3-U1-L05 | a.g3-u1, a.g3 | 4/2/0 | A | - |
-| g3.02 | metre | G3-U1-L03, G3-U1-L04, G3-U2-L02 | a.g3-u1, a.g3-u2, a.g3, a.g4 | 5/3/1 | A | - |
+| g3.01 | metre | G3-U1-L01, G3-U1-L02, G3-U1-L05 | a.g3-u1, a.g3 | 5/1/0 | A | - |
+| g3.02 | metre | G3-U1-L03, G3-U1-L04, G3-U2-L02, G3-U2-E1 | a.g3-u1, a.g3-u2, a.g3, a.g4 | 6/2/1 | A | - |
 | g3.03 | rhythm | G3-U2-L01, G3-U2-L02 | a.g3-u2, a.g3 | 3/1/0 | A | - |
 | g3.04 | pitch | G3-U3-L01, G3-U3-L02 | a.g3-u3, a.g3 | 5/1/0 | A | - |
 | g3.05 | transposition | G3-U3-L03 | a.g3-u3, a.g3, a.g4 | 1/1/0 | A | - |
-| g3.06 | scales | G3-U4-L02, G3-U4-L05 | a.g3-u4, a.g3 | 0/4/0 | B | no assessed template has class A evidence |
+| g3.06 | scales | G3-U4-L02, G3-U4-L05 | a.g3-u4, a.g3 | 1/3/0 | A | - |
 | g3.07 | scales | G3-U4-L03, G3-U4-L04, G3-U4-L05 | a.g3-u4, a.g3 | 0/5/0 | B | no assessed template has class A evidence |
-| g3.08 | scales | G3-U4-L01, G3-U4-L03, G3-U4-L04 | a.g3-u4, a.g3, a.g4 | 0/3/0 | B | no assessed template has class A evidence |
+| g3.08 | scales | G3-U4-L01, G3-U4-L03, G3-U4-L04 | a.g3-u4, a.g3, a.g4 | 0/3/0 | A | - |
 | g3.09 | chords | G3-U4-L05 | a.g3-u4, a.g3 | 1/1/0 | A | - |
 | g3.10 | scales | G3-U4-L05 | a.g3-u4, a.g3 | 1/1/0 | A | - |
 | g3.11 | intervals | G3-U5-L01, G3-U5-L02 | a.g3-u5, a.g3, a.g4 | 2/2/0 | A | - |
