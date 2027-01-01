@@ -65,7 +65,7 @@ Evidence classes: A=148, B=89, C=8. Rules are in [EVIDENCE_INVENTORY.md](../EVID
 | t.g2.degree | identify | g2.11 | 4 | 0/0 | - | - | B | no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g2.interval-number | identify | g2.12 | 4 | 1/0 | - | - | A | - |
 | t.g2.terms | identify | g2.13 | 4 | 0/0 | Q2, Q38 | - | B | open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
-| t.g2.melody | apply-in-context | g1.21, g2.01, g2.03, g2.05, g2.09, g2.12, g2.13 | 4 | 0/0 | - | D1, D2, D3, D4 | B | Grade 1-level generator reused at this grade (decision 3); no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
+| t.g2.melody | apply-in-context | g1.21, g2.01, g2.03, g2.05, g2.09, g2.12, g2.13 | 4 | 0/1 | - | D1, D2, D3, D4 | B | Grade 1-level generator reused at this grade (decision 3); no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g2.beat-facts | identify | g2.01 | 4 | 1/1 | - | - | A | - |
 | t.g2.bar-judge | identify | g2.01, g2.02 | 4 | 1/0 | - | - | A | - |
 | t.g2.triplet-facts | identify | g2.03 | 4 | 1/0 | - | - | A | - |
@@ -77,7 +77,7 @@ Evidence classes: A=148, B=89, C=8. Rules are in [EVIDENCE_INVENTORY.md](../EVID
 | t.g2.scale-gap | identify | g2.07, g2.08, g2.09 | 4 | 2/0 | - | - | A | - |
 | t.g2.key-facts | identify | g2.08, g2.09 | 4 | 1/0 | - | - | A | - |
 | t.g2.minor-pattern | identify | g2.07 | 4 | 1/0 | Q22 | - | B | open convention question Q22 |
-| t.g2.minor-facts | identify | g2.07, g2.09 | 4 | 2/0 | Q22 | - | B | open convention question Q22 |
+| t.g2.minor-facts | identify | g2.07, g2.09 | 4 | 2/2 | Q22 | - | B | open convention question Q22 |
 | t.g2.relative-facts | identify | g2.06 | 4 | 1/0 | - | - | A | - |
 | t.g2.degree-note | identify | g2.11 | 4 | 1/0 | - | - | A | - |
 | t.g2.triad-notes | identify | g2.10 | 4 | 1/0 | - | - | A | - |
@@ -85,7 +85,7 @@ Evidence classes: A=148, B=89, C=8. Rules are in [EVIDENCE_INVENTORY.md](../EVID
 | t.g2.term-use | identify | g2.13 | 4 | 1/0 | Q2, Q38 | - | B | open convention question Q2; open convention question Q38 |
 | t.g2.melody-detail | apply-in-context | g1.21, g2.01, g2.03, g2.05, g2.12, g2.13 | 4 | 1/0 | - | - | A | - |
 | t.g2.rest-fix | correct | g2.02 | 4 | 1/0 | - | - | A | - |
-| t.g2.melodic-preview | identify | g2.07 | 0 | 0/1 | - | - | C | no seeded sample in the teacher review pack; optional enrichment only: never assessed |
+| t.g2.melodic-preview | identify | g2.07 | 0 | 0/2 | - | - | C | no seeded sample in the teacher review pack; optional enrichment only: never assessed |
 | t.g2.time-sig-read | identify | g2.01 | 4 | 1/0 | - | - | A | - |
 | t.g2.ledger-place | build | g2.05 | 4 | 1/0 | - | D4 | A | - |
 | t.g2.book-terms | identify | g2.13 | 4 | 1/1 | Q2, Q38 | - | B | open convention question Q2; open convention question Q38 |
@@ -103,7 +103,7 @@ Evidence classes: A=148, B=89, C=8. Rules are in [EVIDENCE_INVENTORY.md](../EVID
 | t.g3.degree | identify | g3.10 | 4 | 0/0 | - | D2 | B | no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g3.interval-quality | identify | g3.11 | 4 | 0/1 | - | D2 | B | no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g3.terms | identify | g3.12 | 4 | 0/1 | Q2, Q38 | D2 | B | open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
-| t.g3.melody | apply-in-context | g1.21, g3.01, g3.02, g3.04, g3.07, g3.11, g3.12 | 4 | 0/0 | - | D1, D2, D3, D4 | B | Grade 1-level generator reused at this grade (decision 3); no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
+| t.g3.melody | apply-in-context | g1.21, g3.01, g3.02, g3.04, g3.07, g3.11, g3.12 | 4 | 0/1 | - | D1, D2, D3, D4 | B | Grade 1-level generator reused at this grade (decision 3); no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g3.compound-facts | identify | g3.01 | 4 | 1/0 | - | D2 | A | - |
 | t.g3.compound-judge | identify | g3.02 | 4 | 1/0 | - | D2 | A | - |
 | t.g3.compound-rest-judge | identify | g3.02 | 4 | 1/0 | - | D2 | A | - |
@@ -127,7 +127,7 @@ Evidence classes: A=148, B=89, C=8. Rules are in [EVIDENCE_INVENTORY.md](../EVID
 | t.g3.melody-detail | apply-in-context | g1.21 | 4 | 1/0 | - | D2 | A | - |
 | t.g3.demisemi-regroup | correct | g3.03, g3.02 | 4 | 1/0 | - | D2 | A | - |
 | t.g3.compound-rest-write | build | g3.02 | 4 | 1/1 | - | D2, D4 | A | - |
-| t.g3.upbeat-facts | identify | g3.02 | 0 | 1/0 | Q5 | D2 | C | no seeded sample in the teacher review pack |
+| t.g3.upbeat-facts | identify | g3.02 | 0 | 1/2 | Q5 | D2 | C | no seeded sample in the teacher review pack |
 | t.g3.book-terms | identify | g3.12 | 4 | 0/0 | Q2, Q38 | D2 | B | open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g3.book-use | identify | g3.12 | 4 | 0/0 | Q2, Q38 | D2 | B | open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g4.time-signature | identify | g4.01 | 4 | 1/1 | - | D2 | A | - |
@@ -143,10 +143,10 @@ Evidence classes: A=148, B=89, C=8. Rules are in [EVIDENCE_INVENTORY.md](../EVID
 | t.g4.scale-build | build | g4.10 | 4 | 2/0 | - | D2, D4 | A | - |
 | t.g4.key-signature | identify | g4.10, g4.05 | 4 | 1/2 | - | D2 | A | - |
 | t.g4.technical-names | identify | g4.11 | 4 | 0/0 | - | D2 | B | no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
-| t.g4.chromatic-scale | build | g4.12 | 4 | 2/1 | - | D2, D4 | A | - |
+| t.g4.chromatic-scale | build | g4.12 | 4 | 2/2 | - | D2, D4 | A | - |
 | t.g4.interval-diatonic | identify | g4.13 | 4 | 1/1 | - | D2 | A | - |
 | t.g4.primary-triad | build | g4.14 | 4 | 0/1 | - | D2, D4 | B | no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
-| t.g4.chord-in-passage | apply-in-context | g4.15 | 4 | 2/1 | - | D1, D2, D4 | A | - |
+| t.g4.chord-in-passage | apply-in-context | g4.15 | 4 | 3/2 | - | D1, D2, D4 | A | - |
 | t.g4.ornament-name | identify | g4.17 | 4 | 0/0 | - | D2 | B | no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g4.instruments | identify | g4.18 | 4 | 1/0 | - | D2 | A | - |
 | t.g4.terms | identify | g4.16 | 4 | 2/2 | Q2, Q38 | D2 | B | open convention question Q2; open convention question Q38 |
@@ -170,8 +170,8 @@ Evidence classes: A=148, B=89, C=8. Rules are in [EVIDENCE_INVENTORY.md](../EVID
 | t.g4.octave-pick-alto | identify | g4.07 | 4 | 1/1 | - | D2 | A | - |
 | t.g4.key-facts | identify | g4.10 | 4 | 1/0 | - | D2 | A | - |
 | t.g4.scale-spot | identify | g4.10 | 4 | 1/0 | - | D2 | A | - |
-| t.g4.degree-name | identify | g4.11 | 4 | 2/0 | - | D2 | A | - |
-| t.g4.chromatic-judge | identify | g4.12 | 4 | 1/0 | - | D2 | A | - |
+| t.g4.degree-name | identify | g4.11 | 4 | 3/1 | - | D2 | A | - |
+| t.g4.chromatic-judge | identify | g4.12 | 4 | 1/1 | - | D2 | A | - |
 | t.g4.interval-write | build | g4.13 | 4 | 1/1 | - | D2, D4 | A | - |
 | t.g4.interval-facts | identify | g4.13 | 4 | 1/1 | - | D2 | A | - |
 | t.g4.triad-notes | identify | g4.14 | 4 | 1/1 | - | D2 | A | - |
@@ -185,7 +185,7 @@ Evidence classes: A=148, B=89, C=8. Rules are in [EVIDENCE_INVENTORY.md](../EVID
 | t.g4.technique-facts | identify | g4.18, g4.16 | 4 | 1/1 | - | D2 | A | - |
 | t.g4.term-use | identify | g4.16 | 4 | 2/1 | Q2, Q38 | D2 | B | open convention question Q2; open convention question Q38 |
 | t.g4.passage-directions | apply-in-context | g4.18, g1.21, g4.16, g4.17 | 4 | 1/0 | - | D1, D2, D4 | A | - |
-| t.g4.chord-passage-pick | apply-in-context | g4.15 | 4 | 2/0 | - | D2 | A | - |
+| t.g4.chord-passage-pick | apply-in-context | g4.15 | 4 | 3/1 | - | D2 | A | - |
 | t.g4.instrument-range | identify | g4.18 | 4 | 1/0 | - | D2 | A | - |
 | t.g4.technique-use | identify | g4.18, g4.16 | 4 | 1/1 | - | D2 | A | - |
 | t.g4.book-terms | identify | g4.16 | 4 | 0/0 | Q2, Q38 | D2 | B | open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
@@ -214,7 +214,7 @@ Evidence classes: A=148, B=89, C=8. Rules are in [EVIDENCE_INVENTORY.md](../EVID
 | t.g5.grouping-judge | identify | g5.01 | 4 | 0/0 | - | D2 | B | no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g5.bar-complete | build | g5.01 | 4 | 3/3 | - | D2, D4 | A | - |
 | t.g5.division-facts | identify | g5.02 | 4 | 0/0 | - | D2 | B | no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
-| t.g5.division-write | build | g5.02 | 4 | 3/2 | - | D2, D4 | A | - |
+| t.g5.division-write | build | g5.02 | 4 | 3/4 | - | D2, D4 | A | - |
 | t.g5.tenor-write | build | g5.03 | 4 | 0/0 | - | D2, D4 | B | no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g5.tenor-facts | identify | g5.03 | 4 | 0/0 | - | D2 | B | no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g5.same-pitch | build | g5.04 | 4 | 1/1 | - | D2, D4 | A | - |

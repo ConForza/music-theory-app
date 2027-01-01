@@ -91,8 +91,11 @@ function fit(spec: Spec2): void {
 }
 for (const spec of specs) fit(spec);
 
+// Keep any lesson revision published after this spec.
+const authorable = specs.filter((spec) => Number(byId.get(spec.node)?.contentVersion ?? 0) <= spec.version);
+
 // 1. Lesson bindings come from the specs, so the path, the lessons and the generated nodes can never drift apart.
-for (const spec of specs) {
+for (const spec of authorable) {
   const n = byId.get(spec.node);
   if (!n) throw new Error(`Unknown node ${spec.node}`);
   n.exercises = spec.bind.map((b) => ({ templateId: b.t, conceptIds: b.c, scope: stated(b.t, b.scope) }));
@@ -109,7 +112,7 @@ writeAtomic(pathFile, JSON.stringify(path, null, 2) + "\n");
 
 // 2. Build the lessons from the bindings just written.
 const a = startAuthoring();
-const built = specs.map((spec) => ({ spec, lesson: buildLesson(a, spec) }));
+const built = authorable.map((spec) => ({ spec, lesson: buildLesson(a, spec) }));
 for (const { spec, lesson } of built) {
   const n = byId.get(spec.node)!;
   if (isOptional(spec.node)) {
