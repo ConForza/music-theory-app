@@ -13,6 +13,10 @@ if (!Number.isInteger(grade) || grade < 1 || grade > 5 || !Number.isInteger(para
 
 const db = openDb(":memory:");
 const app = createApp({ db, course: loadCourse() });
+const cold = process.argv.includes("--cold");
+const warmStart = performance.now();
+const candidates = cold ? null : app.engagement.review.warmPools();
+console.log(JSON.stringify({ grade, parallel, cold, warmMs: Math.round(performance.now() - warmStart), candidates }));
 const server = createHttpServer(app);
 server.listen(0, "127.0.0.1");
 await once(server, "listening");
@@ -26,6 +30,7 @@ async function request(path: string, method: string, body: unknown, cookie?: str
     method,
     headers: {
       "content-type": "application/json",
+      connection: "close",
       ...(cookie ? { cookie } : {}),
       ...(binding ? { "x-learner-session": binding } : {}),
     },
@@ -43,9 +48,6 @@ try {
   }));
   const saver = pupils.pop()!;
   const save = (grade: number) => request("/api/me/profile", "PATCH", { selectedGrade: grade }, saver.cookie, saver.binding);
-  const started = performance.now();
-  const warm = app.engagement.review.warmPools();
-  console.log(JSON.stringify({ grade, parallel, warmMs: Math.round(performance.now() - started), warm }));
   const isolated = await Promise.all([save(2), save(3), save(4)]);
   const starts = pupils.map(({ cookie, binding }, i) => request(`/api/exams/${grade}/start`, "POST", { mode: "mock", seed: 11 + i * 12 }, cookie, binding));
   const [papers, saves] = await Promise.all([Promise.all(starts), Promise.all([save(2), save(3), save(4)])]);
