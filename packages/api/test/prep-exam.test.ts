@@ -2,7 +2,11 @@
  * Brief 10: practice examinations end to end on the real course: coverage and variation, marking, timed and untimed behaviour,
  * independence from hints and coaching, persistence, duplicate protection, interruption and isolation between accounts.
  */
-import { canonicalResponse, gradeItem } from "@mtp/engine";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { openDb } from "../src/db.ts";
+import { canonicalResponse, gradeItem, wrongResponse } from "@mtp/engine";
 import { beforeAll, describe, expect, it } from "vitest";
 import { DEFAULT_PREP, type PrepConfig } from "../src/prep-config.ts";
 import { answerAll, boot, cmd, learner, protectedCounts } from "./prep-helpers.ts";
@@ -368,6 +372,40 @@ describe("technical review: placement start, admission, resume", () => {
 });
 
 describe("practice mode is for learning and never becomes independent evidence", () => {
+  it("D02: every saved practice miss has the same feedback when retried after restart", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "mtp-practice-retry-"));
+    const path = join(directory, "practice.sqlite");
+    let db = openDb(path);
+    try {
+      const { app } = boot({ db });
+      const { c, userId } = await learner(app);
+      const start = await c.post("/api/exams/1/start", { mode: "practice", seed: 111 });
+      const id = start.body.id as string;
+      const target = app.prep.internalItems(userId, id)[0]!;
+      const wrong = wrongResponse(course.ix, target.item, target.scope);
+      expect(wrong).not.toBeNull();
+      const endpoint = `/api/prep/attempts/${id}/answers`;
+      const sent = [];
+      for (let n = 1; n <= 3; n++) {
+        const body = { attemptId: cmd(), itemId: target.item.id, response: wrong };
+        const ack = await c.post(endpoint, body);
+        expect(ack.body).toMatchObject({ correct: false, replayed: false, attemptNumber: n });
+        sent.push({ body, result: ack.body });
+      }
+      expect(sent[2]!.result.solution).toBeTruthy();
+      db.close();
+      db = openDb(path);
+      const restarted = boot({ db });
+      const resumed = new Client(restarted.app);
+      resumed.cookie = c.cookie;
+      for (const { body, result } of sent) expect((await resumed.post(endpoint, body)).body).toEqual({ ...result, replayed: true });
+      expect(db.prepare("SELECT COUNT(*) AS n FROM prep_responses WHERE attempt_id = ?").get(id)).toEqual({ n: 3 });
+    } finally {
+      db.close();
+      rmSync(directory, { recursive: true, force: true });
+    }
+  }, 90_000);
+
   it("gives hints and immediate feedback; its score and levels are labelled as practice and add nothing to readiness", async () => {
     const { db, app } = boot();
     const { c, userId } = await learner(app);
@@ -451,7 +489,13 @@ describe("timed and untimed behaviour", () => {
     const v = (await c.post("/api/exams/3/start", { mode: "mock", timed: true, extraTimePercent: 50 })).body;
     const n = v.items.length;
     const limit = Math.ceil(n * cfg.exam.secondsPerQuestion * 1.5);
-    expect(v.timing).toMatchObject({ timed: true, limitSeconds: limit, extraTimePercent: 50, remainingSeconds: limit, expired: false });
+    expect(v.timing).toMatchObject({ timed: true, limitSeconds: limit, extraTimePercent: 50, deadlineAt: null, remainingSeconds: null, expired: false });
+    await c.post("/api/test/clock", { advanceMinutes: 45 });
+    const timerPath = `/api/prep/attempts/${v.id}/timer`;
+    const starts = await Promise.all([c.post(timerPath), c.post(timerPath)]);
+    expect(starts.every((reply) => reply.status === 200)).toBe(true);
+    expect(starts[0]!.body.timing.remainingSeconds).toBe(limit);
+    expect(starts[1]!.body.timing.deadlineAt).toBe(starts[0]!.body.timing.deadlineAt);
     // resuming does not restart the clock
     await c.post("/api/test/clock", { advanceMinutes: 10 });
     const resumed = (await c.post("/api/exams/3/start", { mode: "mock", timed: true, extraTimePercent: 50 })).body;
@@ -484,6 +528,7 @@ describe("timed and untimed behaviour", () => {
       const { app } = boot();
       const { c, userId } = await learner(app);
       const v = (await c.post("/api/exams/2/start", { mode: "mock", timed: true, extraTimePercent: extra, seed: 99 })).body;
+      await c.post(`/api/prep/attempts/${v.id}/timer`);
       await c.post("/api/test/clock", { advanceMinutes: wait });
       await answerAll(app, c, userId, v.id, (i) => i % 5 === 0);
       scores.push((await c.post(`/api/prep/attempts/${v.id}/complete`, {})).body.score);
@@ -511,7 +556,7 @@ describe("persistence, versions and compatibility", () => {
     await answerAll(app, c, userId, id, (i) => i === 0);
     const done = (await c.post(`/api/prep/attempts/${id}/complete`, {})).body;
     const row = db.prepare("SELECT seed, rubric_version, blueprint_version, curriculum_version, rubric, items FROM prep_attempts WHERE id = ?").get(id) as { seed: number; rubric_version: number; blueprint_version: number; curriculum_version: string; rubric: string; items: string };
-    expect(row).toMatchObject({ seed: 4242, rubric_version: DEFAULT_PREP.rubricVersion, blueprint_version: 1, curriculum_version: course.version });
+    expect(row).toMatchObject({ seed: 4242, rubric_version: DEFAULT_PREP.rubricVersion, blueprint_version: DEFAULT_PREP.blueprintVersion, curriculum_version: course.version });
     expect(JSON.parse(row.rubric).readiness.onTrackPercent).toBe(DEFAULT_PREP.readiness.onTrackPercent);
     const planned = JSON.parse(row.items) as Array<{ seed: number; templateVersion: number; fingerprint: string }>;
     expect(planned.every((p) => Number.isInteger(p.seed) && p.templateVersion >= 1 && p.fingerprint.length > 0)).toBe(true);

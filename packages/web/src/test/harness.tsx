@@ -56,6 +56,7 @@ export function startApi(opts: { waive?: boolean; real?: boolean } = {}) {
   const holds: Array<{ re: RegExp; left: number; gate: Promise<void>; open: () => void; seen: number; fail: boolean }> = [];
   const stalls: RegExp[] = [];
   const calls: string[] = [];
+  const profilePatches: Array<Parameters<typeof api.patchProfile>[0]> = [];
   const aborted = (init: RequestInit) =>
     new Promise<never>((_, reject) => {
       const fail = () => reject(Object.assign(new Error("aborted"), { name: "AbortError" }));
@@ -66,6 +67,7 @@ export function startApi(opts: { waive?: boolean; real?: boolean } = {}) {
     const url = new URL(typeof input === "string" ? input : input.toString(), "http://test.local");
     const label = `${init.method ?? "GET"} ${url.pathname}`;
     calls.push(label);
+    if (label === "PATCH /api/me/profile" && typeof init.body === "string") profilePatches.push(JSON.parse(init.body));
     if (offline) throw new TypeError("network down");
     const headers = new Headers(init.headers);
     if (cookie) headers.set("cookie", cookie);
@@ -137,6 +139,7 @@ export function startApi(opts: { waive?: boolean; real?: boolean } = {}) {
     unstall: () => void (stalls.length = 0),
     /** Every request the page attempted, as "METHOD /path", in order. */
     calls,
+    profilePatches,
     cookie: () => cookie,
     setCookie: (c: string) => void (cookie = c),
     setOffline: (v: boolean) => (offline = v),
@@ -158,14 +161,14 @@ export function renderApp(route = "/") {
 /** Play the sample lesson to completion through the API as whoever the fake browser is signed in as. */
 export async function completeSampleLesson(course: Course, nodeId = "G1-U3-L03") {
   const { api } = await import("../api/client");
-  await api.start(nodeId);
+  const run = await api.start(nodeId);
   for (const item of course.lesson(nodeId)!.items) {
     const a = course.authoredItems(nodeId).find((i) => i.id === item.id)!.answer;
     const response =
       a.kind === "pitch" ? { kind: "pitch-letter" as const, letter: a.accepted[0]!.charAt(0) as "A" }
       : a.kind === "staff-position" ? { kind: "staff-position" as const, pitch: a.accepted[0]! }
       : { kind: "choice" as const, optionId: (a as { correctOptionIds: string[] }).correctOptionIds[0]! };
-    await api.attempt(nodeId, crypto.randomUUID(), item.id, response);
+    await api.attempt(nodeId, crypto.randomUUID(), item.id, response, run);
   }
-  return api.complete(nodeId);
+  return api.complete(nodeId, run);
 }

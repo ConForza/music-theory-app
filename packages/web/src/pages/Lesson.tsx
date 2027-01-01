@@ -67,22 +67,25 @@ export function Lesson() {
   const node = data.status === "ready" ? data.nodes.get(nodeId) : undefined;
   const total = load.status === "ready" ? 3 + load.lesson.items.length + 1 : 1;
 
+  const run = load.status === "ready" ? load.run : null;
   const go = useCallback(
     (i: number, phase?: string) => {
       setIdx(i);
       window.scrollTo?.(0, 0);
-      if (phase) void api.setPhase(nodeId, phase).catch(() => undefined);
+      if (phase && run) void api.setPhase(nodeId, phase, run).catch((e: unknown) => {
+        if (e instanceof ApiFailure && (e.code === "stale_run" || e.code === "stale_lesson")) setLoad({ status: "error", error: e });
+      });
     },
-    [nodeId],
+    [nodeId, run],
   );
 
   // On reaching the last step, ask the server to complete the lesson. It decides; we only display.
   const finishing = load.status === "ready" && idx === total - 1;
   useEffect(() => {
-    if (!finishing) return;
+    if (!finishing || !run) return;
     let live = true;
     setDoneError(null);
-    api.complete(nodeId).then(
+    api.complete(nodeId, run).then(
       async (s) => {
         if (!live) return;
         setSummary(s);
@@ -93,7 +96,7 @@ export function Lesson() {
     return () => {
       live = false;
     };
-  }, [finishing, nodeId, refreshProgress, finishTry, userId]);
+  }, [finishing, nodeId, refreshProgress, finishTry, userId, run]);
 
   const lockedTitles = useMemo(() => {
     if (load.status !== "error" || load.error.code !== "locked" || data.status !== "ready") return null;
@@ -121,7 +124,7 @@ export function Lesson() {
       return (
         <div className="state" role="alert"><Icon name="info" size={36} /><h1>Coming soon</h1><p>{node ? `“${node.title}” is still being written.` : e.message} Pick one of the ready lessons instead.</p><Link className="btn btn-primary" to="/learn">Back to the path</Link></div>
       );
-    return <ErrorState error={e} onRetry={() => (e.isNetwork ? setAttempt((a) => a + 1) : reloadAll())} title="We couldn't open that lesson" />;
+    return <ErrorState error={e} onRetry={() => (e.isNetwork || e.code === "stale_run" || e.code === "stale_lesson" ? setAttempt((a) => a + 1) : reloadAll())} title="We couldn't open that lesson" />;
   }
 
   const { lesson } = load;
@@ -157,7 +160,10 @@ export function Lesson() {
         {item && (
           <Question
             key={item.id}
-            nodeId={nodeId}
+            source={{
+              attempt: (id, itemId, response) => api.attempt(nodeId, id, itemId, response, load.run),
+              hint: (itemId, level) => api.hint(nodeId, itemId, level, load.run),
+            }}
             item={item}
             index={qIndex + 1}
             total={lesson.items.length}

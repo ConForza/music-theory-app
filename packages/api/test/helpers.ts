@@ -24,7 +24,15 @@ export class Client {
   binding?: string;
   constructor(public app: App) {}
   async call(method: string, path: string, body?: unknown, headers: Record<string, string> = {}) {
-    if (this.cookie && !this.binding && !(method === "GET" && path === "/api/me")) await this.get("/api/me");
+    if (this.cookie && !this.binding && !(method === "GET" && path === "/api/me")) {
+      await this.get("/api/me");
+    }
+    const lesson = /^\/api\/lessons\/([^/]+)\/(attempts|hint|phase|complete)$/.exec(path);
+    if (lesson && !(body && typeof body === "object" && "run" in body)) {
+      const me = await this.get("/api/me");
+      const current = me.status === 200 ? this.app.db.prepare("SELECT run, content_version FROM lesson_progress WHERE user_id = ? AND node_id = ?").get(me.body.user.id, lesson[1]!) as { run: number; content_version: number } | undefined : undefined;
+      body = { ...(body && typeof body === "object" ? body : {}), run: current?.run ?? 1, contentVersion: current?.content_version ?? 1 };
+    }
     const res = await this.app.fetch(
       new Request(`http://test.local${path}`, {
         method,

@@ -33,7 +33,7 @@ const setup = (blind: boolean, reply: { correct: boolean }) => {
   const attempt = vi.fn(async () => ({ correct: reply.correct, category: null, message: "SECRET VERDICT", reason: "SECRET REASON", solution: "SECRET SOLUTION", attemptNumber: 1, replayed: false }));
   render(
     <MemoryRouter>
-      <Question nodeId="" item={item} index={1} total={2} blind={blind} source={{ attempt, hint: async () => ({ hint: "h", level: 1 }) }} onCorrect={() => undefined} />
+      <Question item={item} index={1} total={2} blind={blind} source={{ attempt, hint: async () => ({ hint: "h", level: 1 }) }} onCorrect={() => undefined} />
     </MemoryRouter>,
   );
   return attempt;

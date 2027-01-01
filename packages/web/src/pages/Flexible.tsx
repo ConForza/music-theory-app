@@ -311,7 +311,6 @@ function TopicRun({ sessionId }: { sessionId: string }) {
             )}
             <Question
               key={item.item.id}
-              nodeId=""
               item={item.item}
               index={idx + 1}
               total={total}

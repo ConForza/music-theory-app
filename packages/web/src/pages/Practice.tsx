@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { api, ApiFailure, type GeneratedItem, type PracticeCatalogue, type PracticeSet } from "../api/client";
 import { Icon } from "../components/Icon";
 import { ErrorState, Loading, NotFoundView } from "../components/Shell";
@@ -7,6 +7,7 @@ import { stopAll } from "../lib/audio";
 import { Question, type QuestionApi } from "./LessonSteps";
 import { ExamHub } from "./PrepPages";
 import { TopicPicker } from "./Flexible";
+import { useApp } from "../state/app";
 
 const practiceApi: QuestionApi = { attempt: api.practiceAttempt, hint: api.practiceHint };
 
@@ -63,39 +64,74 @@ function PlayerFrame({ title, index, total, children }: { title: string; index: 
   );
 }
 
+interface PracticeRun {
+  cursor: number;
+  first: Record<string, boolean>;
+}
+
+function loadPracticeRun(key: string, from: number): PracticeRun {
+  try {
+    const saved = sessionStorage.getItem(key);
+    if (saved) return JSON.parse(saved) as PracticeRun;
+  } catch {
+    // Practice remains playable with storage disabled.
+  }
+  return { cursor: from, first: {} };
+}
+
 export function PracticeSetPlayer() {
   const { setId = "" } = useParams();
+  const { key, search } = useLocation();
+  const { me } = useApp();
+  const storageKey = `practice-run:${me?.user.id}:${setId}:${key}:${search}`;
+  return <PracticeSetRun key={storageKey} setId={setId} storageKey={storageKey} />;
+}
+
+function PracticeSetRun({ setId, storageKey }: { setId: string; storageKey: string }) {
   const [params] = useSearchParams();
   const [set, setSet] = useState<PracticeSet | null>(null);
   const [error, setError] = useState<ApiFailure | null>(null);
-  // ?q=N opens the set at question N (links from elsewhere, and resuming).
-  const [idx, setIdx] = useState(() => Math.max(0, (Number(params.get("q")) || 1) - 1));
-  const [firstTry, setFirstTry] = useState(0);
+  const [run, setRun] = useState(() => loadPracticeRun(storageKey, Math.max(0, Math.floor(Number(params.get("q")) || 1) - 1)));
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(run));
+    } catch {
+      // The current run remains in memory.
+    }
+  }, [storageKey, run]);
+
   useEffect(() => {
     api.practiceSet(setId).then(setSet, (e: unknown) => setError(e instanceof ApiFailure ? e : new ApiFailure(0, "network", "Could not load the set.")));
   }, [setId]);
   if (error?.status === 404) return <NotFoundView what="practice set" />;
   if (error) return <ErrorState error={error} />;
   if (!set) return <Loading label="Opening practice…" />;
+  const attempted = set.items.filter((q) => Object.hasOwn(run.first, q.id));
+  const resumedEnd = run.cursor === set.items.length && attempted.length > 0;
+  const idx = resumedEnd ? set.items.length : Math.min(run.cursor, set.items.length - 1);
   const item = set.items[idx];
+  const firstTry = attempted.filter((q) => run.first[q.id]).length;
   return (
     <PlayerFrame title={set.title} index={idx} total={set.items.length}>
       {item ? (
         <Question
           key={item.id}
-          nodeId=""
           item={item}
           index={idx + 1}
           total={set.items.length}
           eyebrow={set.title}
-          source={{ ...practiceApi, attempt: async (a, i, r) => { const res = await practiceApi.attempt(a, i, r); if (res.correct && res.attemptNumber === 1) setFirstTry((n) => n + 1); return res; } }}
-          onCorrect={() => setIdx((i) => i + 1)}
+          source={{ ...practiceApi, attempt: async (a, i, r) => {
+            const result = await practiceApi.attempt(a, i, r);
+            setRun((current) => Object.hasOwn(current.first, i) ? current : { ...current, first: { ...current.first, [i]: result.correct } });
+            return result;
+          } }}
+          onCorrect={() => setRun((current) => ({ ...current, cursor: idx + 1 }))}
         />
       ) : (
         <section className="lesson-step" aria-labelledby="done-title">
           <p className="eyebrow">Set complete</p>
           <h1 id="done-title" tabIndex={-1}>Nice work!</h1>
-          <p className="lede-small">{firstTry} of {set.items.length} right first time.</p>
+          <p className="lede-small">{firstTry} of {attempted.length} right first time.</p>
           <div className="row">
             <Link className="btn btn-primary" to="/practice" autoFocus>More practice sets</Link>
             {set.practice.map((p) => <Link key={p.templateId} className="btn btn-ghost" to={`/practice/more/${encodeURIComponent(p.templateId)}`}>{p.label}</Link>)}
@@ -124,7 +160,7 @@ export function PracticeMore() {
   if (!item) return <Loading label="Making a new question…" />;
   return (
     <PlayerFrame title="Practice" index={count % 10} total={10}>
-      <Question key={item.id} nodeId="" item={item} index={count + 1} total={count + 1} eyebrow="More practice" source={practiceApi} continueLabel="Next question" onCorrect={() => { setCount((n) => n + 1); next(); }} />
+      <Question key={item.id} item={item} index={count + 1} total={count + 1} eyebrow="More practice" source={practiceApi} continueLabel="Next question" onCorrect={() => { setCount((n) => n + 1); next(); }} />
     </PlayerFrame>
   );
 }
