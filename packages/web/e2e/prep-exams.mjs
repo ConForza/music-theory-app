@@ -226,7 +226,7 @@ await test("results history: every attempt, the estimate by grade, and outcome-b
   assert.equal(await g2.getByText("Consistently secure").count(), 0, "no classification while the gate is off");
   assert.equal(await page.getByTestId("history").locator("li").count(), 2);
   await g2.getByText("Outcome by outcome").click();
-  await g2.getByText("Right both times").first().waitFor();
+  await g2.getByText("Strong on this sample").first().waitFor();
   await noOverflow(page, "results");
   await axe(page, "results history");
   await shot(page, "prep-results");
