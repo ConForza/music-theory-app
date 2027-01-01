@@ -81,7 +81,9 @@ for (const grade of grades) {
       explanation: [
         { kind: "text", text: entries.slice(0, Math.ceil(entries.length / 2)).map((entry) => entry.text).join(" ") },
         { kind: "text", text: entries.slice(Math.ceil(entries.length / 2)).map((entry) => entry.text).join(" ") },
-        ...figures.map((entry) => ({ kind: "notation" as const, music: music.syllabusExample(entry.forms[0]!, entry.mark), caption: entry.text })),
+        ...figures.flatMap((entry) => entry.forms.map((form) => ({
+          kind: "notation" as const, music: music.syllabusExample(form, entry.mark), caption: entry.text,
+        }))),
         { kind: "tip", text: "Read the whole marking, then say which action changes. Look at where the marking starts and stops in the part." },
       ],
       demonstration: { widget: "staff", music: musicExample, steps: ["Find the printed direction or sign.", demonstration.text, "Say what the player changes, and locate the notes affected."], audio: { playback: "none", optional: true }, textAlternative: musicExample.textAlternative },

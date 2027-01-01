@@ -10,6 +10,12 @@ try {
     baseURL: server.base, viewport: { width: 320, height: 600 }, isMobile: true, hasTouch: true,
   });
   const { page } = await guest(context);
+  await page.goto("/lesson/G4-U5-L24?explore=1");
+  await page.getByRole("button", { name: "Let's go" }).click();
+  const graceNotes = page.getByRole("img", { name: "A small note appears before each of the two full-sized notes." });
+  await graceNotes.waitFor();
+  assert.equal(await graceNotes.locator(".n-grace").count(), 2, "two small notes accompany two main notes");
+  await noOverflow(page, "G4-U5-L24");
   for (const [node, description, glyph] of [
     ["G2-U5-L24", /thick horizontal line.*number 4/, "4"],
     ["G4-U5-L23", /square-topped sign/, "\uE610"],
@@ -37,7 +43,7 @@ try {
     assert.equal((await answer.json()).correct, correct);
     if (!correct) await page.getByRole("button", { name: /Try again/ }).click();
   }
-  console.log(`${engine.name()}: three graphical signs, their text equivalents and distinct answers passed at 320 px with simulated touch`);
+  console.log(`${engine.name()}: signs, grace notes, their text equivalents and distinct answers passed at 320 px with simulated touch`);
   await context.close();
 } finally {
   await browser.close();

@@ -214,6 +214,53 @@
                 "kind": "note",
                 "pitch": "A4",
                 "duration": {
+                  "value": "minim",
+                  "dots": 0
+                },
+                "grace": {
+                  "kind": "appoggiatura",
+                  "pitches": [
+                    "G4"
+                  ]
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "minim",
+                  "dots": 0
+                },
+                "grace": {
+                  "kind": "appoggiatura",
+                  "pitches": [
+                    "C5"
+                  ]
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A small note appears before each of the two full-sized notes."
+      },
+      "caption": "grace note / grace notes means treat the small notes as ornamentation of the main notes."
+    },
+    {
+      "kind": "notation",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
                   "value": "semibreve",
                   "dots": 0
                 },
@@ -1027,14 +1074,27 @@
                 "kind": "note",
                 "pitch": "A4",
                 "duration": {
-                  "value": "semibreve",
+                  "value": "minim",
                   "dots": 0
                 },
                 "grace": {
                   "kind": "appoggiatura",
                   "pitches": [
-                    "G4",
-                    "B4"
+                    "G4"
+                  ]
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "minim",
+                  "dots": 0
+                },
+                "grace": {
+                  "kind": "appoggiatura",
+                  "pitches": [
+                    "C5"
                   ]
                 }
               }
@@ -1042,7 +1102,7 @@
             "barline": "final"
           }
         ],
-        "textAlternative": "Two small notes appear before the full-sized note."
+        "textAlternative": "A small note appears before each of the two full-sized notes."
       },
       "answer": {
         "kind": "choice",
