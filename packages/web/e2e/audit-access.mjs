@@ -3,8 +3,8 @@ import { chromium, webkit } from "playwright";
 import { guest, serve } from "./g1lib.mjs";
 
 const engine = process.argv[2] === "webkit" ? webkit : chromium;
-const server = await serve();
-const browser = await engine.launch();
+const server = await serve({ warmPools: false });
+const browser = await engine.launch({ executablePath: process.env.AUDIT_BROWSER_EXECUTABLE });
 try {
   const ctx = await browser.newContext({ baseURL: server.base, hasTouch: true });
   const { page } = await guest(ctx);
