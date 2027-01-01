@@ -120,6 +120,7 @@ interface Ctx {
   user?: auth.User;
   token?: string;
   body: () => Promise<unknown>;
+  requireLiveSession: () => void;
   cookies: string[];
   /** Rate-limiting identity of the caller, derived from the connection (see net.ts). */
   client: string;
@@ -210,7 +211,7 @@ export function createApp(opts: AppOptions) {
   const me = (user: auth.User, token?: string) => {
     const expiresAt = auth.sessionExpiry(db, token);
     const days = expiresAt ? Math.max(0, Math.floor((new Date(expiresAt).getTime() - Date.now()) / 86400_000)) : null;
-    return { user, profile: profileOf(user.id), session: { expiresAt, guestAccessEndsInDays: user.isGuest ? days : null, guestWarningDays: auth.GUEST_WARNING_DAYS } };
+    return { user, profile: profileOf(user.id), session: { binding: token ? auth.sessionBinding(token) : null, expiresAt, guestAccessEndsInDays: user.isGuest ? days : null, guestWarningDays: auth.GUEST_WARNING_DAYS } };
   };
   const startSession = (ctx: Ctx, userId: string) => {
     const s = auth.createSession(db, userId);
@@ -226,7 +227,18 @@ export function createApp(opts: AppOptions) {
   route("GET", "/api/course", false, () => course.view);
 
   // ---- accounts -----------------------------------------------------------
+  const sessionEnded = () => new ApiError(401, "session_ended", "Your sign-in has changed. Reopen the app to continue.");
+  const matchIntendedSession = (ctx: Ctx) => {
+    const expected = ctx.req.headers.get("x-learner-session");
+    if (ctx.user && (!ctx.token || expected !== auth.sessionBinding(ctx.token))) {
+      throw new ApiError(409, "session_changed", "Someone else may have signed in here. Reopen the app to continue.");
+    }
+    if (!ctx.user && expected && expected !== "signed-out") throw sessionEnded();
+    ctx.requireLiveSession();
+  };
+
   route("POST", "/api/auth/guest", false, async (ctx) => {
+    matchIntendedSession(ctx);
     // A caller who already has a session gets it back and creates nothing, so only genuinely new accounts are counted.
     if (ctx.user) return me(ctx.user, ctx.token);
     guestLimiter.check(`guest:${ctx.client}`);
@@ -237,6 +249,7 @@ export function createApp(opts: AppOptions) {
 
   route("POST", "/api/auth/register", false, async (ctx) => {
     const body = parse(z.object({ email: Email, password: Password, displayName: DisplayName }).strict(), await ctx.body());
+    matchIntendedSession(ctx);
     registerLimiter.check(`reg:${ctx.client}`);
     const existing = auth.findByEmail(db, body.email);
     if (existing) {
@@ -245,11 +258,16 @@ export function createApp(opts: AppOptions) {
       // creating nothing. A caller with no session, or another account's, still gets email_taken and must sign in.
       if (ctx.user?.id === existing.id) {
         loginLimiter.check(`login:${body.email}`);
-        if (existing.passwordHash && (await auth.verifyPassword(body.password, existing.passwordHash))) return me(ctx.user, ctx.token);
+        if (existing.passwordHash && (await auth.verifyPassword(body.password, existing.passwordHash))) {
+          ctx.requireLiveSession();
+          return me(ctx.user, ctx.token);
+        }
       }
-      throw new ApiError(409, "email_taken", "That email is already registered. Try signing in.");
+      throw auth.emailTaken();
     }
     const passwordHash = await auth.hashPassword(body.password);
+    ctx.requireLiveSession();
+    if (auth.findByEmail(db, body.email)) throw auth.emailTaken();
     if (ctx.user?.isGuest) {
       // Upgrade in place: the guest's progress stays attached to the same learner. The privilege changes, so the guest session is replaced.
       // The guest identity was read before the body and the slow hash, so it is checked again, and the guest token consumed, in the same
@@ -261,6 +279,7 @@ export function createApp(opts: AppOptions) {
       return me(user, ctx.token);
     }
     const user = auth.createUser(db, { displayName: body.displayName, email: body.email, passwordHash });
+    if (ctx.token) auth.destroySession(db, ctx.token);
     startSession(ctx, user.id);
     return me(user, ctx.token);
   });
@@ -275,10 +294,12 @@ export function createApp(opts: AppOptions) {
     // Same error and similar work whether or not the account exists.
     const ok = found?.passwordHash ? await auth.verifyPassword(body.password, found.passwordHash) : (await auth.hashPassword(body.password), false);
     if (!found || !ok) throw new ApiError(401, "bad_credentials", "That email and password don't match.");
+    ctx.requireLiveSession();
     if (body.onlyIfSignedOut && ctx.user) {
       if (ctx.user.id === found.id) return me(ctx.user, ctx.token);
       throw new ApiError(409, "signed_in", "Someone else is signed in on this device. Sign out first, then sign in.");
     }
+    if (!body.onlyIfSignedOut) matchIntendedSession(ctx);
     // The password was checked against the hash read before the slow scrypt step. A reset or change may have committed meanwhile (and
     // ended every session); the session is issued only if the stored hash is still the one verified, checked in the same transaction.
     const issued = tx(db, () => {
@@ -305,6 +326,7 @@ export function createApp(opts: AppOptions) {
     }
     const next = await auth.hashPassword(body.newPassword);
     const changed = tx(db, () => {
+      ctx.requireLiveSession();
       if (!auth.passwordHashIs(db, user.id, found.passwordHash)) return false;
       auth.setPassword(db, user.id, next, ctx.token);
       return true;
@@ -313,7 +335,14 @@ export function createApp(opts: AppOptions) {
     return { ok: true };
   });
 
-  route("POST", "/api/auth/logout", false, (ctx) => {
+  route("POST", "/api/auth/logout", false, async (ctx) => {
+    // When the cookie is already expired, ending the local sign-in is harmless.
+    if (!ctx.user && ctx.req.headers.has("x-learner-session")) throw sessionEnded();
+    matchIntendedSession(ctx);
+    const { discardGuestAccess } = parse(z.object({ discardGuestAccess: z.literal(true).optional() }).strict(), await ctx.body());
+    if (ctx.user?.isGuest && !discardGuestAccess) {
+      throw new ApiError(409, "guest_exit_confirmation", "Save your progress to an account or confirm that you want to end guest access.");
+    }
     auth.destroySession(db, ctx.token);
     ctx.cookies.push(clearCookie());
     return { ok: true };
@@ -589,7 +618,9 @@ export function createApp(opts: AppOptions) {
       const session = auth.resolveSession(db, token);
       const user = session?.user;
       if (route.needsAuth && !user) throw new ApiError(401, "unauthenticated", "Please sign in to continue.");
-      if (user) db.prepare("UPDATE users SET last_seen_at = ? WHERE id = ?").run(new Date().toISOString(), user.id);
+      const requireLiveSession = () => {
+        if (user && auth.userForToken(db, token)?.id !== user.id) throw sessionEnded();
+      };
       const ctx: Ctx = {
         req,
         url,
@@ -597,9 +628,11 @@ export function createApp(opts: AppOptions) {
         user,
         token,
         cookies,
+        requireLiveSession,
         client: clientKey(req.headers, conn.remoteAddress, opts.trustedProxyHops ?? 0),
         body: async () => {
           const text = await req.text();
+          requireLiveSession();
           if (text.length > 65536) throw new ApiError(413, "too_large", "Request too large.");
           if (!text) return {};
           try {
@@ -609,11 +642,18 @@ export function createApp(opts: AppOptions) {
           }
         },
       };
+      const bootstrap = req.method === "GET" && url.pathname === "/api/me" && req.headers.get("x-learner-session") === "bootstrap";
+      const recoveryEmail = req.method === "GET" && url.pathname === "/api/me" ? req.headers.get("x-learner-recovery-email") : null;
+      const recovered = recoveryEmail !== null && user?.email === recoveryEmail;
+      if (route.needsAuth && !bootstrap && !recovered) matchIntendedSession(ctx);
+      if (user && route.needsAuth) {
+        db.prepare("UPDATE users SET last_seen_at = ? WHERE id = ?").run(new Date().toISOString(), user.id);
+      }
       const data = await route.handler(ctx);
       // Renewal is written only once the request has succeeded, and never sets a cookie: the cookie already lasts to the session's absolute
       // limit (see auth.ts). A handler that ended the session (sign-out, account deletion) leaves nothing to renew: the conditional write
       // finds no live row.
-      if (session) auth.commitRenewal(db, session);
+      if (session && route.needsAuth) auth.commitRenewal(db, session);
       for (const c of cookies) headers.append("set-cookie", c);
       return new Response(JSON.stringify(data), { status: 200, headers });
     } catch (e) {

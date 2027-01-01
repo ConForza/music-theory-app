@@ -23,7 +23,12 @@ writeFileSync(join(web, "index.html"), "<!doctype html><title>app</title><p>SECR
 
 /** The approval value for exactly the notice these settings produce: `<date>/<revision>`. */
 const approvalFor = (env: Record<string, string | undefined>, date = "2026-11-01") => `${date}/${noticeRevision(privacySettingsFromEnv(env))}`;
-const noticeEnv = { MTP_PRIVACY_OPERATOR: "Smith & Co <Piano>", MTP_PRIVACY_CONTACT: "lessons@example.org", MTP_BACKUP_DIR: "/data/backups" };
+const requiredPrivacy = {
+  MTP_PRIVACY_HOSTING: "Synthetic host, test region",
+  MTP_PRIVACY_HOSTING_DETAILS: "Synthetic processor and backup details",
+  MTP_PRIVACY_LAWFUL_BASIS: "Synthetic basis for the test only",
+};
+const noticeEnv = { ...requiredPrivacy, MTP_PRIVACY_OPERATOR: "Smith & Co <Piano>", MTP_PRIVACY_CONTACT: "lessons@example.org", MTP_BACKUP_DIR: "/data/backups" };
 const approved: PrivacySettings = privacySettingsFromEnv({ ...noticeEnv, MTP_PRIVACY_NOTICE_APPROVED: approvalFor(noticeEnv) });
 
 interface Srv {
@@ -157,7 +162,7 @@ describe("privacy notice", () => {
     expect(html).toContain("Smith &#38; Co &#60;Piano&#62;");
     expect(html).not.toContain("<Piano>");
     expect(html).toContain('href="mailto:lessons@example.org"');
-    expect(html).toContain("deleted after 14 days");
+    expect(html).toContain("snapshots older than 14 days");
     expect(html).toContain("Approved on 1 November 2026");
     expect(html).toContain(`Notice revision ${noticeRevision(approved)}`);
     expect(html).not.toContain("Draft.");
@@ -171,9 +176,9 @@ describe("privacy notice", () => {
     expect(draft).not.toContain("Invalid Date");
     expect(draft).toContain("Draft.");
     expect(draft).toContain("[contact email]");
-    expect(draft).toContain("stays until you ask us to delete it");
+    expect(draft).toContain("Automatic guest deletion is disabled");
     expect(privacyPage(privacySettingsFromEnv({ MTP_GUEST_RETENTION_DAYS: "90" }))).not.toContain("after 90 days");
-    expect(privacyPage(privacySettingsFromEnv({ MTP_GUEST_RETENTION_DAYS: "90", MTP_GUEST_RETENTION_APPROVED: "owner-approved" }))).toContain("deleted after 90 days without use");
+    expect(privacyPage(privacySettingsFromEnv({ MTP_GUEST_RETENTION_DAYS: "90", MTP_GUEST_RETENTION_APPROVED: "owner-approved" }))).toContain("inactive for more than 90 days");
   });
 
   it("an approval applies only to a real, past date AND to the exact revision of the text it was given for", () => {
@@ -196,7 +201,7 @@ describe("privacy notice", () => {
 
   it("changing a material setting (backup period, guest period, contact, hosting) or the wording withdraws the approval", () => {
     const value = approvalFor(noticeEnv);
-    for (const change of [{ MTP_BACKUP_KEEP: "30" }, { MTP_GUEST_RETENTION_DAYS: "90", MTP_GUEST_RETENTION_APPROVED: "owner-approved" }, { MTP_PRIVACY_CONTACT: "other@example.org" }, { MTP_PRIVACY_HOSTING: "Somewhere else" }, { MTP_BACKUP_DIR: undefined }]) {
+    for (const change of [{ MTP_BACKUP_KEEP: "30" }, { MTP_GUEST_RETENTION_DAYS: "90", MTP_GUEST_RETENTION_APPROVED: "owner-approved" }, { MTP_PRIVACY_CONTACT: "other@example.org" }, { MTP_PRIVACY_HOSTING: "Somewhere else" }, { MTP_PRIVACY_LAWFUL_BASIS: "Another test basis" }, { MTP_BACKUP_DIR: undefined }]) {
       const s = privacySettingsFromEnv({ ...noticeEnv, ...change, MTP_PRIVACY_NOTICE_APPROVED: value });
       expect(s.approvedOn, JSON.stringify(change)).toBeNull();
       expect(s.approvalProblem).toMatch(/revision/);
@@ -210,6 +215,7 @@ describe("the student release refuses to start until its prerequisites are in pl
     MTP_PREVIEW_GATE: "1",
     MTP_PREVIEW_ACCESS: newClassCode("piano").entry,
     MTP_SECURE_COOKIES: "1",
+    ...requiredPrivacy,
     MTP_PRIVACY_OPERATOR: "Example Piano Studio",
     MTP_PRIVACY_CONTACT: "lessons@example.org",
     MTP_BACKUP_DIR: "/data/backups",

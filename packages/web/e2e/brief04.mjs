@@ -5,6 +5,7 @@
 // 200% text at 320px. axe (serious/critical) and "no sideways scroll" are checked on every new screen.
 // Run: npm run build && node --import tsx e2e/brief04.mjs   (SHOTS=dir saves screenshots)
 import assert from "node:assert/strict";
+import { apiCall as api } from "./g1lib.mjs";
 import { spawn } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -101,25 +102,13 @@ async function newLearner(browserContext, label, { ui = false } = {}) {
     await page.waitForURL("**/learn");
   } else {
     await page.goto("/welcome");
-    await page.evaluate(async ({ email }) => {
-      const j = (method, url, body) => fetch(url, { method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-      await j("POST", "/api/auth/register", { email, password: "a long safe password", displayName: "Ada" });
-      await j("PATCH", "/api/me/profile", { onboarded: true, experience: "new" });
-    }, { email });
+    await api(page, "POST", "/api/auth/register", { email, password: "a long safe password", displayName: "Ada" });
+    await api(page, "PATCH", "/api/me/profile", { onboarded: true, experience: "new" });
   }
   return { page, errors, email };
 }
 
 // ---- answers, derived from the engine on the test side and submitted through the real controls --------------------------
-const api = (page, method, path, body) =>
-  page.evaluate(
-    async ([method, path, body]) => {
-      const r = await fetch(path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
-      return { status: r.status, body: await r.json() };
-    },
-    [method, path, body],
-  );
-
 function resolveReviewItem(itemId) {
   const g = parseGeneratedItemId(itemId);
   const node = ix.nodeById.get(LESSON);

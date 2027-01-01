@@ -21,12 +21,13 @@ export const LESSON = "G1-U3-L03";
 /** An in-process client with its own cookie jar. */
 export class Client {
   cookie = "";
+  binding?: string;
   constructor(public app: App) {}
   async call(method: string, path: string, body?: unknown, headers: Record<string, string> = {}) {
     const res = await this.app.fetch(
       new Request(`http://test.local${path}`, {
         method,
-        headers: { ...(body !== undefined ? { "content-type": "application/json" } : {}), ...(this.cookie ? { cookie: this.cookie } : {}), ...headers },
+        headers: { ...(body !== undefined ? { "content-type": "application/json" } : {}), ...(this.cookie ? { cookie: this.cookie } : {}), ...(this.binding ? { "x-learner-session": this.binding } : path === "/api/me" && method === "GET" ? { "x-learner-session": "bootstrap" } : {}), ...headers },
         body: body !== undefined ? JSON.stringify(body) : undefined,
       }),
     );
@@ -37,6 +38,8 @@ export class Client {
     const text = await res.text();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const parsed = (text ? JSON.parse(text) : undefined) as any;
+    if (res.ok && parsed?.session?.binding) this.binding = parsed.session.binding;
+    if (!this.cookie || parsed?.error?.code === "unauthenticated") this.binding = undefined;
     return { status: res.status, body: parsed, headers: res.headers };
   }
   get = (p: string) => this.call("GET", p);

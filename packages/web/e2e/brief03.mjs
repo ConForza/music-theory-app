@@ -62,8 +62,8 @@ async function signIn(ctx) {
   const page = await ctx.newPage();
   await page.goto("/welcome");
   await page.evaluate(async () => {
-    await fetch("/api/auth/guest", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
-    await fetch("/api/me/profile", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ onboarded: true, experience: "new" }) });
+    const me = await (await fetch("/api/auth/guest", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })).json();
+    await fetch("/api/me/profile", { method: "PATCH", headers: { "content-type": "application/json", "x-learner-session": me.session.binding }, body: JSON.stringify({ onboarded: true, experience: "new" }) });
   });
   return page;
 }

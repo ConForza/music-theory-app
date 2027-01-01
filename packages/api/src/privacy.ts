@@ -25,6 +25,9 @@ export interface PrivacySettings {
   contact: string | null;
   /** Where the data is hosted, as shown to readers. */
   hosting: string;
+  /** Owner-supplied wording about the lawful basis and hosting arrangements. */
+  lawfulBasis: string | null;
+  hostingDetails: string | null;
   /** Days an automatic backup is kept (null: automatic backups are off). */
   backupDays: number | null;
   /** Days after which an inactive guest's data is deleted, when the owner has approved deletion; null otherwise. */
@@ -60,7 +63,9 @@ export function privacySettingsFromEnv(env: Record<string, string | undefined>, 
   const content: Content = {
     operator: clean(env.MTP_PRIVACY_OPERATOR),
     contact: clean(env.MTP_PRIVACY_CONTACT),
-    hosting: clean(env.MTP_PRIVACY_HOSTING) ?? "Railway Corporation (a US company), in its EU West (Amsterdam) region",
+    hosting: clean(env.MTP_PRIVACY_HOSTING) ?? "",
+    lawfulBasis: env.MTP_PRIVACY_LAWFUL_BASIS?.trim() || null,
+    hostingDetails: env.MTP_PRIVACY_HOSTING_DETAILS?.trim() || null,
     backupDays,
     guestDays: retention.deleteGuests ? retention.guestInactiveDays : null,
   };
@@ -85,6 +90,9 @@ export function privacyProblems(s: PrivacySettings): string[] {
   const out: string[] = [];
   if (!s.operator) out.push("MTP_PRIVACY_OPERATOR (who runs the service, as parents should see it)");
   if (!s.contact || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.contact)) out.push("MTP_PRIVACY_CONTACT (an email address parents can write to about their child's data)");
+  if (!s.hosting) out.push("MTP_PRIVACY_HOSTING (the verified hosting provider and storage region)");
+  if (!s.lawfulBasis) out.push("MTP_PRIVACY_LAWFUL_BASIS (the owner's approved basis for processing)");
+  if (!s.hostingDetails) out.push("MTP_PRIVACY_HOSTING_DETAILS (the owner's verified processor, recipient and transfer information)");
   if (!s.approvedOn) {
     const rev = noticeRevision(s);
     out.push(`MTP_PRIVACY_NOTICE_APPROVED=<the date you approved it>/${rev}, after reading ${PRIVACY_PATH} (revision ${rev})${s.approvalProblem ? `; the current value does not apply: ${s.approvalProblem}` : ""}`);
@@ -101,22 +109,22 @@ function noticeBody(s: Content): string {
   const mail = s.contact ? `<a href="mailto:${esc(s.contact)}">${esc(s.contact)}</a>` : "[contact email]";
   const backups =
     s.backupDays !== null
-      ? `We keep automatic backup copies of the database so a mistake can be put right. Each copy is deleted after ${s.backupDays} days, so information you delete is gone from these backups within ${s.backupDays} days. If we ever have to restore a backup, accounts deleted after it was taken are deleted again before the app is used.`
-      : "Backup copies of the database may be taken before updates; they are deleted when no longer needed.";
+      ? `We keep automatic backup copies of the database so a mistake can be put right. The app removes its managed snapshots older than ${s.backupDays} days when scheduled cleanup runs. Deleted data may still be in a snapshot until cleanup. Before using a restored copy, the operator reapplies recorded account deletions made after the snapshot.`
+      : "Automatic backups are disabled.";
   const guests =
     s.guestDays !== null
-      ? `A guest's progress (used without an account) is deleted after ${s.guestDays} days without use.`
-      : "A guest's progress (used without an account) stays until you ask us to delete it. Guest access on a device ends after 60 days.";
+      ? `The server stores guest progress. A guest sign-in lasts 60 days and stops working earlier if the learner signs out. Automatic cleanup can delete a guest profile and its progress once it is more than ${s.guestDays} days old, has been inactive for more than ${s.guestDays} days, and has no unexpired sign-in. These conditions make the profile eligible for the next cleanup run.`
+      : "The server stores guest progress. A guest sign-in lasts 60 days and stops working earlier if the learner signs out. Automatic guest deletion is disabled. A learner with access can delete the guest profile in Settings. Contact the operator for help with a guest profile you can no longer access.";
   return `<p class="lead">Music Theory Path is run by ${who}.</p>
 
 <section aria-labelledby="students">
 <h2 id="students">For students</h2>
 <ul>
-<li>We keep the name you choose, your email and password (if you make an account), and your answers and progress, so the app can remember where you are and what to practise next.</li>
-<li>Only you can see your progress. There are no leaderboards, no public profiles and no chatting.</li>
-<li>There are no adverts, and we don't sell or share your information.</li>
+<li>We store your chosen name, answers and progress on the server. If you create an account, we also store your email and a protected record used to check your password.</li>
+<li>Your progress is private to your sign-in in the app. There are no leaderboards, public profiles or chats.</li>
+<li>There are no adverts, and we don't sell your information. Our hosting provider helps us run the app.</li>
 <li>Use a nickname if you like: it doesn't have to be your real name.</li>
-<li>You can download a copy of your account and learning records, or delete your account, at any time in <strong>Settings</strong> → <strong>Your data</strong>.</li>
+<li>While signed in, you can download your profile and learning records or delete your profile in <strong>Settings</strong> → <strong>Your data</strong>.</li>
 <li>If something worries you, talk to your parent, carer or teacher.</li>
 </ul>
 </section>
@@ -129,7 +137,7 @@ function noticeBody(s: Content): string {
 
 <h3>What we collect</h3>
 <ul>
-<li><strong>Account</strong> (only if one is made): a display name, an email address used to sign in, and the password, stored only in a scrambled (hashed) form we cannot read.</li>
+<li><strong>Profile</strong>: a display name, including for guests. Registered profiles include an email address and a password hash. The original password is never stored.</li>
 <li><strong>Learning records</strong>: answers to questions, lesson progress, practice and examination results, hints used, points (XP), streaks, badges and review schedules.</li>
 <li><strong>Settings</strong>: daily goal, time zone (for daily streaks) and the optional extra-time setting for practice examinations.</li>
 <li><strong>Sign-in cookies</strong>: small files that keep the device signed in. They are needed for the app to work; we use no advertising or tracking cookies and no analytics.</li>
@@ -139,8 +147,11 @@ function noticeBody(s: Content): string {
 <h3>Why we use it</h3>
 <p>Only to provide the course: to save progress, mark answers, choose review questions and show the learner their own results. We never use it for advertising, profiling for marketing, or selling, and we do not send marketing email.</p>
 
+<p>Lawful basis for processing: ${esc(s.lawfulBasis ?? "[the operator must confirm the applicable basis]")}.</p>
+
 <h3>Where it is kept, and who else handles it</h3>
-<p>The app and its database are hosted by ${esc(s.hosting)}. The host stores the data for us (as our "processor") and may not use it for its own purposes. Like any website, the host's systems see a device's internet address in order to deliver pages. No other company receives learners' information.</p>
+<p>The app and its database are hosted by ${esc(s.hosting || "[verified provider and storage region]")}. The host's systems see the device's internet address to deliver pages.</p>
+<p>${esc(s.hostingDetails ?? "[owner's processor, recipient and transfer information, including any independently stored backups]")}</p>
 
 <h3>How long we keep it</h3>
 <ul>
@@ -150,7 +161,7 @@ function noticeBody(s: Content): string {
 </ul>
 
 <h3>Your rights</h3>
-<p>You can ask to see, download, correct or delete your child's information, or object to how we use it. Learners can download a copy of their account and learning records, or delete their account, themselves in <strong>Settings</strong> → <strong>Your data</strong>; deleting removes every learning record. For anything else, write to ${mail}; we will check the request comes from the account's parent or carer before acting on it.</p>
+<p>Write to ${mail} to ask about accessing, correcting, restricting, transferring or deleting your child's information, objecting to its use, or withdrawing consent if it is the applicable basis. The operator checks identity and authority and explains which rights apply. Learners can download their profile and learning records or delete their profile in <strong>Settings</strong> → <strong>Your data</strong>. Deleting removes it from the live database and ends its sign-ins. The backup section explains how copies are handled.</p>
 <p>If you are unhappy with how we have handled information, please tell us first. You can also complain to the Information Commissioner's Office (ICO): <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a> or 0303 123 1113.</p>
 
 <h3>About the course</h3>

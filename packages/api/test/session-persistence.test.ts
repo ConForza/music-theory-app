@@ -277,7 +277,7 @@ function setupOn(file: string) {
 
 describe("review P1: a guest registration that races a sign-out or sign-in", () => {
   /** Start a registration whose body arrives only when `release()` is called: the request is in flight while other things happen. */
-  function pausedRegistration(app: ReturnType<typeof setup>["app"], cookie: string, name: string) {
+  function pausedRegistration(app: ReturnType<typeof setup>["app"], cookie: string, binding: string, name: string) {
     let release!: () => void;
     const gate = new Promise<void>((r) => (release = r));
     const body = new ReadableStream<Uint8Array>({
@@ -287,7 +287,7 @@ describe("review P1: a guest registration that races a sign-out or sign-in", () 
         ctl.close();
       },
     });
-    const done = app.fetch(new Request("http://test.local/api/auth/register", { method: "POST", headers: { "content-type": "application/json", cookie }, body, duplex: "half" } as RequestInit));
+    const done = app.fetch(new Request("http://test.local/api/auth/register", { method: "POST", headers: { "content-type": "application/json", cookie, "x-learner-session": binding }, body, duplex: "half" } as RequestInit));
     return { release, done };
   }
 
@@ -296,9 +296,9 @@ describe("review P1: a guest registration that races a sign-out or sign-in", () 
     const c = client();
     const g = await c.post("/api/auth/guest");
     const guestCookie = c.cookie;
-    const reg = pausedRegistration(app, guestCookie, "late");
+    const reg = pausedRegistration(app, guestCookie, c.binding!, "late");
     await new Promise((r) => setTimeout(r, 10));
-    expect((await c.post("/api/auth/logout")).status).toBe(200);
+    expect((await c.post("/api/auth/logout", { discardGuestAccess: true })).status).toBe(200);
     reg.release();
     const res = await reg.done;
     expect(res.status).toBe(401);
@@ -314,7 +314,7 @@ describe("review P1: a guest registration that races a sign-out or sign-in", () 
     await register(other, "bob");
     const c = client();
     await c.post("/api/auth/guest");
-    const reg = pausedRegistration(app, c.cookie, "late");
+    const reg = pausedRegistration(app, c.cookie, c.binding!, "late");
     await new Promise((r) => setTimeout(r, 10));
     await c.post("/api/auth/login", { email: "bob@example.com", password: "correct horse" }); // ends the guest token, signs in bob
     reg.release();

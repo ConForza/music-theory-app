@@ -3,6 +3,7 @@
 // built app (run `npm run build` first). Usage: node e2e/followup.mjs   (SHOTS=dir to keep screenshots)
 // Limits: emulated touch and viewport scaling are NOT a substitute for real devices or screen readers. See docs.
 import assert from "node:assert/strict";
+import { get } from "./g1lib.mjs";
 import { spawn } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -239,7 +240,7 @@ for (const mode of ["before the server commits it", "after the server committed 
     await page.waitForURL("**/learn");
     release(); // A's delivery now fails; a retry would use B's cookie
     await sleep(3000); // longer than the whole retry schedule (400 ms + 800 ms)
-    const exp = await (await page.request.get("/api/me/export")).json();
+    const exp = await get(page, "/api/me/export");
     assert.deepEqual(exp.attempts, [], "B must have no attempts");
     assert.equal(exp.user.email, emails.b);
     assert.equal(attempts, 1, `the answer must not be re-sent (requests seen: ${attempts})`);
@@ -282,7 +283,7 @@ await journey("registration recovery: setup save fails, reply lost, offline; one
   await page.goto("/onboarding");
   await page.getByRole("button", { name: /New to music theory/ }).click();
   await page.waitForURL("**/learn");
-  const me = await (await page.request.get("/api/me")).json();
+  const me = await get(page, "/api/me");
   assert.equal(me.user.email, email);
   assert.equal(me.profile.onboarded, true);
   // exactly one account for this email: a fresh registration is refused

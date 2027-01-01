@@ -6,7 +6,7 @@
 // Run: npm run build && node --import tsx e2e/flexible.mjs   (SHOTS=dir saves screenshots; ONLY=text runs matching tests)
 import assert from "node:assert/strict";
 import { chromium, devices } from "playwright";
-import { answerOnScreen, axe, get, guest, noOverflow, playLessonInBrowser, reachableCanonical, serve, shot } from "./preplib.mjs";
+import { apiCall, answerOnScreen, axe, get, guest, noOverflow, playLessonInBrowser, reachableCanonical, serve, shot } from "./preplib.mjs";
 import { questionKey } from "@mtp/api";
 
 const S = await serve({ waive: false });
@@ -78,7 +78,7 @@ await test("Explore: a fresh learner opens a Grade 5 lesson ahead of the path, c
   await noOverflow(page, "unit page with an explored lesson");
   await shot(page, "unit-explored");
   // and on the path itself (viewing Grade 5 here is the learner's own choice, not something exploring did)
-  await page.evaluate(() => fetch("/api/me/profile", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ selectedGrade: 5 }) }));
+  await apiCall(page, "PATCH", "/api/me/profile", { selectedGrade: 5 });
   await page.goto("/learn");
   const marked = page.locator('[data-node="G5-U3-L03"]');
   await marked.locator(".node-badge-explored").waitFor();

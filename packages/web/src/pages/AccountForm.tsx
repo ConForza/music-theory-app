@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from "react";
-import { ApiFailure, authExclusive, rawAuth, type Me } from "../api/client";
+import { ApiFailure, authExclusive, currentIdentityScope, rawAuth, type IdentityScope, type Me } from "../api/client";
 import { isUncertain, saveFailure } from "../lib/errors";
 import { useApp } from "../state/app";
 
@@ -28,7 +28,7 @@ export function RegisterForm({ onDone, submitLabel = "Create account" }: { onDon
   /** After a reply we could not read: is the learner now signed in to the account we just asked for? */
   async function sessionAfterDoubt(): Promise<Me | null> {
     try {
-      const m = await rawAuth.me();
+      const m = await rawAuth.me(email);
       doubt.current = m.user.isGuest ? "guest" : "unknown";
       return !m.user.isGuest && m.user.email === email.trim().toLowerCase() ? m : null;
     } catch (e) {
@@ -43,13 +43,15 @@ export function RegisterForm({ onDone, submitLabel = "Create account" }: { onDon
    * have its cookie overwritten by a slower reply from here.
    */
   function createAccount(): Promise<Me> {
-    return authExclusive(createAccountExclusive);
+    const scope = currentIdentityScope();
+    return authExclusive(() => createAccountExclusive(scope));
   }
 
-  async function createAccountExclusive(): Promise<Me> {
+  async function createAccountExclusive(scope: IdentityScope): Promise<Me> {
     try {
-      return await rawAuth.register({ displayName, email, password });
+      return await rawAuth.register({ displayName, email, password }, scope);
     } catch (err) {
+      if (scope.ctl.signal.aborted) throw err;
       if (isUncertain(err)) {
         const found = await sessionAfterDoubt();
         if (found) return found;
