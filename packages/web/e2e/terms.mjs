@@ -70,7 +70,8 @@ await test("a learner who finished the old Grade 2 course keeps every completion
   for (const id of ["G2-U5-L03", "G2-U5-L04", "G2-U5-P1", "G2-U5-R1", "G2-U5-C"]) assert.equal(prog.nodes[id].state, "completed", id);
   assert.equal(prog.nodes["G2-U5-L05"].state, "available");
   assert.equal(prog.nodes["G2-U5-L06"].state, "locked");
-  assert.equal(prog.nodes["G2-U5-L20"].state, "locked");
+  assert.equal(prog.nodes["G2-U5-L20"].state, "available", "the first syllabus lesson is open for a learner who previously finished the unit");
+  assert.equal(prog.nodes["G2-U5-L21"].state, "locked", "the next syllabus lesson still follows the first");
   assert.equal(await page.locator('[data-node="G2-U5-L05"]').getAttribute("data-status"), "available");
   await shot(page, "terms-01-legacy-path");
   await noOverflow(page, "path");
