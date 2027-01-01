@@ -24,7 +24,7 @@ export async function serve(opts = {}) {
   // itself is tested in packages/api/test/release-hardening.test.ts.
   const app = createApp({ db, course, clock, testClock: true, guestCreationsPer15Min: 100_000, waiveUnwrittenPrerequisites: opts.waive ?? true, ...(opts.gates ? { releaseGates: opts.gates } : {}) });
   // Start as production does (main.ts): the review question pools are sampled before the server listens, never inside a learner's request.
-  app.engagement.review.warmPools();
+  if (opts.warmPools !== false) app.engagement.review.warmPools();
   const server = createHttpServer(app, join(root, "packages/web/dist"));
   // Port 0: the operating system picks a free port, so suites run side by side never collide (a random port from a fixed range did).
   await new Promise((r) => server.listen(0, r));
@@ -37,18 +37,26 @@ export async function guest(ctx) {
   await page.goto("/welcome");
   const userId = await page.evaluate(async () => {
     const me = await (await fetch("/api/auth/guest", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })).json();
-    await fetch("/api/me/profile", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ onboarded: true, experience: "new", selectedGrade: 1 }) });
+    await fetch("/api/me/profile", { method: "PATCH", headers: { "content-type": "application/json", "x-learner-session": me.session.binding }, body: JSON.stringify({ onboarded: true, experience: "new", selectedGrade: 1 }) });
     return me.user.id;
   });
   return { page, userId };
 }
 
-export const post = (page, path, body = {}) =>
-  page.evaluate(async ([p, b]) => {
-    const r = await fetch(p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) });
-    return { status: r.status, body: await r.json().catch(() => null) };
-  }, [path, body]);
-export const get = (page, path) => page.evaluate(async (p) => (await fetch(p)).json(), path);
+// Direct setup and assertions use the current session, independently of the app's document scope.
+export const apiCall = (page, method, path, body) => page.evaluate(async ([m, p, b]) => {
+  const who = await fetch("/api/me", { headers: { "x-learner-session": "bootstrap" } });
+  if (m === "GET" && p === "/api/me") return { status: who.status, body: await who.json() };
+  const binding = who.ok ? (await who.json()).session.binding : "signed-out";
+  const r = await fetch(p, {
+    method: m,
+    headers: { "x-learner-session": binding, ...(b === undefined ? {} : { "content-type": "application/json" }) },
+    body: b === undefined ? undefined : JSON.stringify(b),
+  });
+  return { status: r.status, body: await r.json().catch(() => null) };
+}, [method, path, body]);
+export const post = (page, path, body = {}) => apiCall(page, "POST", path, body);
+export const get = async (page, path) => (await apiCall(page, "GET", path)).body;
 
 /** Finish a node (and every playable prerequisite first) through the API, answering correctly. `opts.wrong`: first N session answers wrong. */
 export async function finishViaApi(S, page, userId, nodeId, seen = new Set(), opts = {}) {

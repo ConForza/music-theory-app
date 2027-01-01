@@ -6,7 +6,7 @@ import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { api, ApiFailure } from "../api/client";
 import { AppProvider, useApp } from "../state/app";
-import { startApi } from "./harness";
+import { fixtureAuth, startApi } from "./harness";
 
 beforeEach(() => {
   window.scrollTo = () => undefined;
@@ -25,15 +25,15 @@ type Harness = ReturnType<typeof startApi>;
 
 async function twoLearners() {
   for (const who of [ADA, BEN]) {
-    await api.register(who);
+    await fixtureAuth.register(who);
     await api.patchProfile({ experience: "new", selectedGrade: 1, onboarded: true });
-    await api.logout();
+    await fixtureAuth.logout();
   }
 }
 const practiceCount = async (who: typeof ADA) => {
-  await api.login(creds(who));
+  await fixtureAuth.login(creds(who));
   const exp = (await api.exportData()) as { practiceAttempts: unknown[]; attempts: unknown[] };
-  await api.logout();
+  await fixtureAuth.logout();
   return { practice: exp.practiceAttempts.length, lesson: exp.attempts.length };
 };
 function mountProbe() {
@@ -48,7 +48,7 @@ function mountProbe() {
 async function signedInAs(who: typeof ADA) {
   const probe = mountProbe();
   await waitFor(() => expect(screen.getByTestId("who")).toHaveTextContent("nobody"));
-  await act(async () => probe().setMe(await api.login(creds(who))));
+  await act(async () => probe().setMe(await fixtureAuth.login(creds(who))));
   return probe;
 }
 async function firstItem() {
@@ -72,12 +72,15 @@ describe("practice calls are bound to the learner who began them", () => {
     breakIt(h);
     const outcome = api.practiceAttempt(crypto.randomUUID(), item.id, ANSWER).then(() => "sent", (e: ApiFailure) => e.code);
     await waitFor(() => expect(sentAttempts(h)).toHaveLength(1));
-    await act(async () => probe().setMe(null)); // A signs out ...
-    await act(async () => probe().setMe(await api.login(creds(BEN)))); // ... B signs in while the retry waits out its backoff
+    await act(async () => {
+      await fixtureAuth.logout();
+      probe().setMe(null);
+    }); // A signs out ...
+    await act(async () => probe().setMe(await fixtureAuth.login(creds(BEN)))); // ... B signs in while the retry waits out its backoff
     await act(async () => void (await new Promise((r) => setTimeout(r, 1500))));
     expect(await outcome).toBe("aborted");
     expect(sentAttempts(h)).toHaveLength(1); // never re-dispatched
-    await api.logout();
+    await fixtureAuth.logout();
     expect((await practiceCount(BEN))).toEqual({ practice: 0, lesson: 0 }); // persisted data: nothing written to B
     // A's answer was recorded only if the server had committed it before the reply was lost.
     const a = await practiceCount(ADA);
@@ -88,7 +91,7 @@ describe("practice calls are bound to the learner who began them", () => {
   it("the same learner's genuine practice retry recovers and is recorded exactly once", async () => {
     const h = startApi();
     await twoLearners();
-    await api.login(creds(ADA));
+    await fixtureAuth.login(creds(ADA));
     const item = await firstItem();
     h.loseNext(/POST .*\/practice\/attempts/, 1); // committed, reply lost
     const id = crypto.randomUUID();
@@ -110,8 +113,11 @@ describe("practice calls are bound to the learner who began them", () => {
       api.practice(), api.practiceHint(item.id, 1), api.generate("t.g1.note-read"),
     ].map((p) => p.then(() => "done", (e: ApiFailure) => e.code));
     await waitFor(() => slow.forEach((s) => expect(s.seen()).toBe(1)));
-    await act(async () => probe().setMe(null));
-    await act(async () => probe().setMe(await api.login(creds(BEN))));
+    await act(async () => {
+      await fixtureAuth.logout();
+      probe().setMe(null);
+    });
+    await act(async () => probe().setMe(await fixtureAuth.login(creds(BEN))));
     slow.forEach((s) => s.release());
     expect(await Promise.all(results)).toEqual(["aborted", "aborted", "aborted"]);
     // a call begun after the change belongs to B and works normally
@@ -124,8 +130,8 @@ describe("Brief 02 hint and feedback announcements also hold in the practice lab
     const { default: userEvent } = await import("@testing-library/user-event");
     const { renderApp } = await import("./harness");
     const h = startApi();
-    await fetch("/api/auth/guest", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
-    await fetch("/api/me/profile", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ onboarded: true, experience: "new" }) });
+    await fixtureAuth.guest();
+    await api.patchProfile({ onboarded: true, experience: "new" });
     const user = userEvent.setup();
     renderApp(`/practice/${SET}`);
     await screen.findByRole("heading", { level: 1 });

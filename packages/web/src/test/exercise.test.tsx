@@ -189,10 +189,11 @@ describe("R7: every scheduled note stays cancellable", () => {
 
 describe("R11: practice generation recovers after a failed attempt", () => {
   it("503 generation_failed → Try again → 200 shows the question and removes the error", async () => {
-    const { startApi, renderApp } = await import("./harness");
+    const { startApi, renderApp, fixtureAuth } = await import("./harness");
+    const { api } = await import("../api/client");
     startApi();
-    await fetch("/api/auth/guest", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
-    await fetch("/api/me/profile", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ onboarded: true, experience: "new" }) });
+    await fixtureAuth.guest();
+    await api.patchProfile({ onboarded: true, experience: "new" });
     const real = globalThis.fetch;
     let failed = false;
     globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {

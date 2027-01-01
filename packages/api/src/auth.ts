@@ -26,6 +26,13 @@ export async function verifyPassword(pw: string, stored: string): Promise<boolea
   return key.length === want.length && timingSafeEqual(key, want);
 }
 
+/** A document can name its session without receiving the HttpOnly cookie or its stored lookup hash. */
+export const sessionBinding = (token: string) => sha256(`learner-session:${token}`);
+
+export function emailTaken(): ApiError {
+  return new ApiError(409, "email_taken", "That email is already registered. Try signing in.");
+}
+
 export interface User {
   id: string;
   email: string | null;
@@ -45,7 +52,7 @@ export function createUser(db: Db, opts: { displayName: string; email?: string; 
   const id = randomUUID();
   const t = now();
   tx(db, () => {
-    db.prepare("INSERT INTO users (id, email, password_hash, display_name, is_guest, created_at, last_seen_at) VALUES (?,?,?,?,?,?,?)").run(
+    const inserted = db.prepare("INSERT INTO users (id, email, password_hash, display_name, is_guest, created_at, last_seen_at) VALUES (?,?,?,?,?,?,?) ON CONFLICT(email) DO NOTHING").run(
       id,
       opts.email ?? null,
       opts.passwordHash ?? null,
@@ -54,6 +61,7 @@ export function createUser(db: Db, opts: { displayName: string; email?: string; 
       t,
       t,
     );
+    if (inserted.changes === 0) throw emailTaken();
     db.prepare("INSERT INTO profiles (user_id, settings, updated_at) VALUES (?, '{}', ?)").run(id, t);
   });
   return { id, email: opts.email ?? null, displayName: opts.displayName, isGuest: !opts.email };

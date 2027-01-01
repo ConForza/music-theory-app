@@ -35,7 +35,7 @@ export interface Me {
   user: User;
   profile: Profile;
   /** When this sign-in ends, from the server. For a guest, `guestAccessEndsInDays` is the whole days left (their only way back to their progress). */
-  session?: { expiresAt: string | null; guestAccessEndsInDays: number | null; guestWarningDays: number };
+  session?: { binding?: string | null; expiresAt: string | null; guestAccessEndsInDays: number | null; guestWarningDays: number };
 }
 export interface AttemptResult {
   correct: boolean;
@@ -135,12 +135,14 @@ export class ApiFailure extends Error {
  */
 export interface IdentityScope {
   readonly ctl: AbortController;
+  readonly binding?: string;
 }
 let scope: IdentityScope = { ctl: new AbortController() };
+export const currentIdentityScope = () => scope;
 /** The app calls this whenever the signed-in learner changes (including to signed out). */
-export function endIdentityScope() {
+export function endIdentityScope(binding?: string | null) {
   scope.ctl.abort();
-  scope = { ctl: new AbortController() };
+  scope = { ctl: new AbortController(), binding: binding ?? undefined };
 }
 const cancelled = () => new ApiFailure(0, "aborted", "That request was cancelled.");
 
@@ -149,6 +151,8 @@ export interface RequestOptions {
   scope?: IdentityScope;
   /** Cancels the request; the caller then ignores the outcome. */
   signal?: AbortSignal;
+  bootstrap?: boolean;
+  recoveryEmail?: string;
   /** Give up after this long (default 20s) so a stalled connection becomes an error the learner can retry. */
   timeoutMs?: number;
   /** If the private-preview gate blocks this request, the action to show as pending when the tester comes back (`?pending=`). */
@@ -170,14 +174,19 @@ async function request<T>(method: string, path: string, body?: unknown, opts: Re
     else sig.addEventListener("abort", onAbort, { once: true });
   }
   try {
-    return await send<T>(method, path, body, ctl.signal, () => timedOut, opts.previewReturn);
+    return await send<T>(method, path, body, ctl.signal, () => timedOut, opts);
+  } catch (e) {
+    if (opts.scope?.binding && opts.scope === scope && e instanceof ApiFailure && e.code === "session_changed" && !opts.recoveryEmail) {
+      window.dispatchEvent(new Event("learner-session-changed"));
+    }
+    throw e;
   } finally {
     clearTimeout(timer);
     for (const sig of signals) sig.removeEventListener("abort", onAbort);
   }
 }
 
-async function send<T>(method: string, path: string, body: unknown, signal: AbortSignal, timedOut: () => boolean, previewReturn?: string): Promise<T> {
+async function send<T>(method: string, path: string, body: unknown, signal: AbortSignal, timedOut: () => boolean, opts: RequestOptions): Promise<T> {
   const fail = () =>
     timedOut()
       ? new ApiFailure(0, "timeout", "The server took too long to respond. Check your connection and try again.")
@@ -190,7 +199,11 @@ async function send<T>(method: string, path: string, body: unknown, signal: Abor
       method,
       credentials: "same-origin",
       signal,
-      headers: body !== undefined ? { "content-type": "application/json" } : undefined,
+      headers: {
+        ...(body !== undefined ? { "content-type": "application/json" } : {}),
+        ...(opts.bootstrap ? { "x-learner-session": "bootstrap" } : opts.scope ? { "x-learner-session": opts.scope.binding ?? "signed-out" } : {}),
+        ...(opts.recoveryEmail ? { "x-learner-recovery-email": opts.recoveryEmail } : {}),
+      },
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch {
@@ -211,7 +224,7 @@ async function send<T>(method: string, path: string, body: unknown, signal: Abor
   if (!res.ok) {
     const e = (data as { error?: { code?: string; message?: string } } | undefined)?.error;
     const { code, message, ...rest } = e ?? {};
-    if (res.status === 401 && code === "preview_required") toPreviewSignIn(previewReturn);
+    if (res.status === 401 && code === "preview_required") toPreviewSignIn(opts.previewReturn);
     throw new ApiFailure(res.status, code ?? "error", message ?? "Something went wrong. Please try again.", rest);
   }
   return data as T;
@@ -280,29 +293,32 @@ export function authExclusive<T>(fn: () => Promise<T>): Promise<T> {
 
 /** The identity-changing requests themselves, unlocked: only for use inside `authExclusive`. */
 export const rawAuth = {
-  me: (signal?: AbortSignal) => request<Me>("GET", "/api/me", undefined, { signal }),
-  guest: () => request<Me>("POST", "/api/auth/guest", {}),
-  register: (b: { email: string; password: string; displayName: string }) => request<Me>("POST", "/api/auth/register", b),
-  login: (b: { email: string; password: string; onlyIfSignedOut?: boolean }) => request<Me>("POST", "/api/auth/login", b),
-  logout: (intent: SignOutIntent = "signout") => request<{ ok: true }>("POST", "/api/auth/logout", {}, { previewReturn: intent }),
+  me: (email: string) => request<Me>("GET", "/api/me", undefined, { scope, recoveryEmail: email.trim().toLowerCase() }),
+  guest: (sc = scope) => request<Me>("POST", "/api/auth/guest", {}, { scope: sc }),
+  register: (b: { email: string; password: string; displayName: string }, sc = scope) => request<Me>("POST", "/api/auth/register", b, { scope: sc }),
+  login: (b: { email: string; password: string; onlyIfSignedOut?: boolean }, sc = scope) =>
+    request<Me>("POST", "/api/auth/login", b, b.onlyIfSignedOut ? {} : { scope: sc }),
+  logout: (intent: SignOutIntent, discardGuestAccess: boolean, sc = scope) =>
+    request<{ ok: true }>("POST", "/api/auth/logout", discardGuestAccess ? { discardGuestAccess: true } : {}, { scope: sc, previewReturn: intent }),
   // `userId`: the learner the confirmation was shown for. The server deletes nobody if the session now belongs to someone else.
-  deleteAccount: (userId: string) => request<{ ok: true }>("DELETE", "/api/me", { userId }, { scope }),
+  deleteAccount: (userId: string, sc = scope) => request<{ ok: true }>("DELETE", "/api/me", { userId }, { scope: sc }),
 };
 
 export const api = {
   // Identity calls: they start or end a scope, so they are not bound to one.
-  me: (signal?: AbortSignal) => request<Me>("GET", "/api/me", undefined, { signal }),
+  me: (bootstrap = false) => request<Me>("GET", "/api/me", undefined, bootstrap ? { bootstrap } : { scope }),
   // Everything that changes who is signed in runs one at a time (see authExclusive).
-  guest: (): Promise<Me> => authExclusive(() => rawAuth.guest()),
+  guest: (sc = scope): Promise<Me> => authExclusive(() => rawAuth.guest(sc)),
   // Not auto-retried: the form decides, after checking who is signed in (see AccountForm). A retry from the same
   // session is still safe, because the server answers it with the same account instead of creating another.
-  register: (b: { email: string; password: string; displayName: string }): Promise<Me> => authExclusive(() => rawAuth.register(b)),
+  register: (b: { email: string; password: string; displayName: string }, sc = scope): Promise<Me> => authExclusive(() => rawAuth.register(b, sc)),
   // `onlyIfSignedOut`: the registration form's recovery after a lost reply; the server refuses it (409 signed_in) if a different learner
   // is signed in on this device by then, so it can never replace them.
-  login: (b: { email: string; password: string; onlyIfSignedOut?: boolean }): Promise<Me> => authExclusive(() => rawAuth.login(b)),
+  login: (b: { email: string; password: string; onlyIfSignedOut?: boolean }, sc = scope): Promise<Me> => authExclusive(() => rawAuth.login(b, sc)),
   // If the private-preview gate blocks it, the learner is NOT signed out: the preview sign-in page brings them back with the action
   // (`intent`) still pending.
-  logout: (intent: SignOutIntent = "signout"): Promise<{ ok: true }> => authExclusive(() => rawAuth.logout(intent)),
+  logout: (intent: SignOutIntent = "signout", discardGuestAccess = false, sc = scope): Promise<{ ok: true }> =>
+    authExclusive(() => rawAuth.logout(intent, discardGuestAccess, sc)),
   course: () => request<CourseView>("GET", "/api/course"),
   // Everything below acts on the current learner's data and is bound to the learner who started it.
   patchProfile: (b: Partial<Omit<Profile, "settings">> & { displayName?: string; settings?: Partial<Settings> }) =>
@@ -311,7 +327,7 @@ export const api = {
   // Replace the password (e.g. a temporary one from the teacher). The server ends the account's other sessions; this device stays signed in.
   changePassword: (b: { currentPassword: string; newPassword: string }) => request<{ ok: true }>("POST", "/api/me/password", b, { scope }),
   // Bound to the learner whose confirmation was shown: queued behind a sign-in in another tab, it must not delete that newer learner.
-  deleteAccount: (userId: string): Promise<{ ok: true }> => authExclusive(() => rawAuth.deleteAccount(userId)),
+  deleteAccount: (userId: string, sc = scope): Promise<{ ok: true }> => authExclusive(() => rawAuth.deleteAccount(userId, sc)),
   progress: (signal?: AbortSignal) => request<Overview>("GET", "/api/progress", undefined, { signal, scope }),
   // `explore`: open a written lesson ahead of the guided path (flexible learning). The server decides what that means for unlocking.
   lesson: (id: string, explore = false) => request<OpenedLesson>("GET", `${L(id)}${explore ? "?explore=1" : ""}`, undefined, { scope }),

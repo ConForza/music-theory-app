@@ -473,7 +473,7 @@ describe("start-up, readiness and shutdown", () => {
       await ensureDone(L.c, app, L.userId, "G5-U1-P1");
       const cookie = L.c.cookie;
       const t1 = performance.now();
-      const res = await fetch(`http://127.0.0.1:${run.port}/api/review`, { headers: { cookie } });
+      const res = await fetch(`http://127.0.0.1:${run.port}/api/review`, { headers: { cookie, "x-learner-session": L.c.binding! } });
       const firstReviewMs = performance.now() - t1;
       expect(res.status).toBe(200);
       console.log(`[benchmark] full-curriculum start-up ${startSeconds.toFixed(1)} s (${run.warm!.candidates} candidates); first GET /api/review for a Grade 5 learner ${firstReviewMs.toFixed(0)} ms`);

@@ -5,6 +5,32 @@ import { createApp, loadCourse, ManualClock, openDb, type Course } from "@mtp/ap
 import { App } from "../App";
 import { AppProvider } from "../state/app";
 
+import { api, endIdentityScope, type Me } from "../api/client";
+
+/** Direct fixture actions represent the current test browser, outside the mounted document. */
+export const fixtureAuth = {
+  async register(body: Parameters<typeof api.register>[0]) {
+    const me = await api.register(body);
+    endIdentityScope(me.session?.binding);
+    return me;
+  },
+  async login(body: Parameters<typeof api.login>[0]) {
+    const me = await api.login(body);
+    endIdentityScope(me.session?.binding);
+    return me;
+  },
+  async guest(): Promise<Me> {
+    const me = await api.guest();
+    endIdentityScope(me.session?.binding);
+    return me;
+  },
+  async logout() {
+    await api.logout("signout", true);
+    endIdentityScope();
+  },
+  me: () => api.me(true),
+};
+
 let legacy: Course | undefined;
 let shipped: Course | undefined;
 
@@ -18,6 +44,7 @@ export function startApi(opts: { waive?: boolean; real?: boolean } = {}) {
   const clock = new ManualClock(new Date("2026-03-02T12:00:00Z"));
   const db = openDb(":memory:");
   const app = createApp({ db, course, waiveUnwrittenPrerequisites: opts.waive ?? true, clock });
+  endIdentityScope();
   let cookie = "";
   let offline = false;
   let lose = 0; // responses to drop after the server has handled the request

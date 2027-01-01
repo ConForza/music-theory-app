@@ -18,7 +18,7 @@ interface AppState {
   /** Resolves with the saved profile, rejects (and shows nothing as saved) if the server did not confirm it. */
   updateProfile: (patch: Parameters<typeof api.patchProfile>[0], opts?: { optimistic?: boolean }) => Promise<Me>;
   /** `leave-preview`: the caller will also end the device's preview session; if the gate blocks the sign-out, that is what stays pending. */
-  signOut: (intent?: SignOutIntent) => Promise<void>;
+  signOut: (intent?: SignOutIntent, discardGuestAccess?: boolean) => Promise<void>;
 }
 
 const Ctx = createContext<AppState | null>(null);
@@ -66,6 +66,7 @@ type ProfilePatch = Parameters<typeof api.patchProfile>[0];
 function applyPatch(m: Me, patch: ProfilePatch): Me {
   const { settings, displayName, ...rest } = patch;
   return {
+    ...m,
     user: displayName ? { ...m.user, displayName } : m.user,
     profile: { ...m.profile, ...rest, settings: { ...m.profile.settings, ...(settings ?? {}) } },
   };
@@ -90,7 +91,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   // Who the screen belongs to. `epoch` changes whenever the signed-in learner changes (including to signed out); any
   // asynchronous result started under an older epoch is discarded instead of being committed.
-  const identity = useRef<{ userId: string | null; epoch: number }>({ userId: null, epoch: 0 });
+  const identity = useRef<{ userId: string | null; binding?: string | null; epoch: number }>({ userId: null, epoch: 0 });
+  const bootstrapped = useRef(false);
   const sessionGen = useRef(0); // bumped by every explicit sign-in/out so a slow initial /api/me cannot undo it
   // Every read of "who is signed in" (the first load and the foreground re-checks) takes a number; only the latest read may commit, so an
   // older answer arriving late can never bring back a learner a newer answer signed out, or the reverse (review P2).
@@ -103,9 +105,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   /** Make `m` the current learner. Anything that belonged to a different learner is cleared in the same render. */
   const commit = useCallback((m: Me | null) => {
     const userId = m?.user.id ?? null;
-    if (userId !== identity.current.userId) {
-      identity.current = { userId, epoch: identity.current.epoch + 1 };
-      endIdentityScope(); // cancel everything in flight for the old learner and stop their retries
+    const binding = m?.session?.binding;
+    bootstrapped.current = true;
+    if (userId !== identity.current.userId || binding !== identity.current.binding) {
+      identity.current = { userId, binding, epoch: identity.current.epoch + 1 };
+      endIdentityScope(binding); // cancel everything in flight for the old learner and stop their retries
       progressCtl.current?.abort();
       progressCtl.current = null;
       setPending([]);
@@ -137,7 +141,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const seq = ++meRead.current;
     const current = () => live && sessionGen.current === gen && meRead.current === seq;
     setMeError(null);
-    api.me().then(
+    api.me(!bootstrapped.current).then(
       (m) => current() && commit(m),
       (e: unknown) => {
         if (!current()) return;
@@ -146,7 +150,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (e instanceof ApiFailure && e.status === 401) commit(null);
         else {
           setMeError(failure(e, "Could not reach the server."));
-          commit(null);
+          setConfirmed(null);
         }
       },
     );
@@ -214,6 +218,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     };
   }, [tick]);
 
+  useEffect(() => {
+    const changed = () => setMe(null);
+    window.addEventListener("learner-session-changed", changed);
+    return () => window.removeEventListener("learner-session-changed", changed);
+  }, [setMe]);
+
   /** Reload the signed-in learner's progress. Only the newest request for the current learner may write state. */
   const refreshProgress = useCallback(async () => {
     const { userId, epoch } = identity.current;
@@ -238,11 +248,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const userId = me?.user.id;
+  const binding = me?.session?.binding;
   useEffect(() => {
     if (!userId) return;
     setProgress({ status: "loading" });
     void refreshProgress();
-  }, [userId, refreshProgress, tick]);
+  }, [userId, binding, refreshProgress, tick]);
 
   /**
    * Save a profile change. Saves run one at a time, in the order requested, so a slow earlier response can never
@@ -292,9 +303,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // to the caller, who keeps the learner signed in and shows a retry: the cookie still works until logout succeeds.
   // A `preview_required` 401 comes from the private-preview gate BEFORE the server could sign the learner out: that is a blocked sign-out,
   // not a success (review P2). It is thrown like any failure; the preview sign-in page brings the tester back with the sign-out pending.
-  const signOut = useCallback(async (intent: SignOutIntent = "signout") => {
+  const signOut = useCallback(async (intent: SignOutIntent = "signout", discardGuestAccess = false) => {
     try {
-      await api.logout(intent);
+      await api.logout(intent, discardGuestAccess);
     } catch (e) {
       if (!(e instanceof ApiFailure && e.status === 401 && e.code !== "preview_required")) throw e;
     }
