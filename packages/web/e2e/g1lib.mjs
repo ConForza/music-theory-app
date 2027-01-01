@@ -24,7 +24,7 @@ export async function serve(opts = {}) {
   // itself is tested in packages/api/test/release-hardening.test.ts.
   const app = createApp({ db, course, clock, testClock: true, guestCreationsPer15Min: 100_000, waiveUnwrittenPrerequisites: opts.waive ?? true, ...(opts.gates ? { releaseGates: opts.gates } : {}) });
   // Start as production does (main.ts): the review question pools are sampled before the server listens, never inside a learner's request.
-  app.engagement.review.warmPools();
+  if (opts.warmPools !== false) app.engagement.review.warmPools();
   const server = createHttpServer(app, join(root, "packages/web/dist"));
   // Port 0: the operating system picks a free port, so suites run side by side never collide (a random port from a fixed range did).
   await new Promise((r) => server.listen(0, r));
