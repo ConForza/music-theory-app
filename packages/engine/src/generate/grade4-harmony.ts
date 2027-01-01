@@ -384,8 +384,17 @@ export function chordPassage(c: Ctx, nChords: number): { keyText: string; romans
     voicings.push(v);
   }
   const labels = ["A", "B", "C", "D"];
-  const trMeasures: Measure[] = voicings.map((v, i) => ({ events: [chordEv(v.filter((p) => chromaticNumber(p) >= 60), { label: labels[i]! })].map((e) => (v.some((p) => chromaticNumber(p) >= 60) ? e : ({ kind: "rest", duration: { value: "semibreve", dots: 0 }, wholeBar: true } as NotationEvent))), ...(i === voicings.length - 1 ? { barline: "final" as const } : {}) }));
-  const baMeasures: Measure[] = voicings.map((v, i) => ({ events: [v.some((p) => chromaticNumber(p) < 60) ? chordEv(v.filter((p) => chromaticNumber(p) < 60)) : ({ kind: "rest", duration: { value: "semibreve", dots: 0 }, wholeBar: true } as NotationEvent)], ...(i === voicings.length - 1 ? { barline: "final" as const } : {}) }));
+  const staffMeasures = (treble: boolean): Measure[] => voicings.map((voicing, i) => {
+    const pitches = voicing.filter((p) => (chromaticNumber(p) >= 60) === treble);
+    // Prefer the treble stave, but put the label with the harmony when only the bass stave sounds.
+    const label = treble || !voicing.some((p) => chromaticNumber(p) >= 60) ? { label: labels[i]! } : {};
+    const event: NotationEvent = pitches.length
+      ? chordEv(pitches, label)
+      : { kind: "rest", duration: { value: "semibreve", dots: 0 }, wholeBar: true };
+    return { events: [event], ...(i === voicings.length - 1 ? { barline: "final" as const } : {}) };
+  });
+  const trMeasures = staffMeasures(true);
+  const baMeasures = staffMeasures(false);
   const tr = frag("treble", trMeasures, "", { key: keyText, showKeySignature: true, timeSignature: "4/4" });
   const ba = frag("bass", baMeasures, "", { key: keyText, showKeySignature: true, timeSignature: "4/4" });
   const desc = (clef: Clef, f: typeof tr, ch: Pitch[][], sel: (p: Pitch) => boolean) => f.measures.map((_, i) => `Bar ${i + 1}${clef === "treble" ? ` (chord ${labels[i]})` : ""}: ${staffWords(clef, ch[i]!.filter(sel))}.`).join(" ");

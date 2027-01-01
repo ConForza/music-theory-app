@@ -68,7 +68,14 @@ export const GENERATOR_REVISION = 1;
  *
  *   t.g1.middle-c-find, t.g5.score-melody, t.g5.term-use: question-quality fixes after the educational review of PR #18.
  */
-export const TEMPLATE_REVISIONS: Record<string, number> = { "t.g1.middle-c-find": 2, "t.g5.score-melody": 2, "t.g5.term-use": 2 };
+export const TEMPLATE_REVISIONS: Record<string, number> = {
+  "t.g1.middle-c-find": 2,
+  "t.g4.degree-name": 2,
+  "t.g4.chord-in-passage": 2,
+  "t.g4.chord-passage-pick": 2,
+  "t.g5.score-melody": 2,
+  "t.g5.term-use": 2,
+};
 
 const canonical = (v: unknown): unknown =>
   Array.isArray(v) ? v.map(canonical) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v as object).sort().map((k) => [k, canonical((v as Record<string, unknown>)[k])])) : v;
