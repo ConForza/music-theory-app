@@ -6,7 +6,7 @@ const engine = process.argv[2] === "webkit" ? webkit : chromium;
 const server = await serve({ warmPools: false });
 const browser = await engine.launch({ executablePath: process.env.AUDIT_BROWSER_EXECUTABLE });
 try {
-  const context = await browser.newContext({ baseURL: server.base });
+  const context = await browser.newContext({ baseURL: server.base, serviceWorkers: "block" });
   const ada = await context.newPage();
   const other = await context.newPage();
   await ada.goto("/welcome");
