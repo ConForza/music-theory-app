@@ -2,7 +2,8 @@ import { music, type ExerciseItem } from "@mtp/curriculum";
 import type { Draft, Gen } from "./families.ts";
 
 type Lesson = music.SyllabusTermLesson;
-const lessonsByTemplate = new Map(music.SYLLABUS_TERM_LESSONS.map((lesson) => [music.syllabusTemplateId(lesson), lesson]));
+const lessonsByTemplate = new Map(music.SYLLABUS_TERM_LESSONS.flatMap((lesson) =>
+  [music.syllabusTemplateId(lesson), music.syllabusRecallTemplateId(lesson)].map((id) => [id, lesson] as const)));
 export const syllabusLessonForTemplate = (id: string) => lessonsByTemplate.get(id);
 
 const neutralDistractors = [
@@ -58,13 +59,34 @@ export function fixedSyllabusQuestion(lesson: Lesson, nodeId: string, entry: num
   };
 }
 
+function recallQuestion(lesson: Lesson, entryIndex: number, formIndex: number, variant: number): Draft {
+  const [forms, meaning, mark, note] = lesson.entries[entryIndex]!;
+  const form = forms.split("|")[formIndex]!;
+  const written = mark?.startsWith("written-");
+  const target = written ? note! : form;
+  const otherPatterns = lesson.entries.filter(([other]) => other !== forms).flatMap(([, , , pattern]) => pattern ? [pattern] : []);
+  const distractors = (written ? otherPatterns : ["treble clef", "quaver rest", "pause sign", "da capo"]).slice(0, 3);
+  const options = [{ id: "correct", label: target }, ...distractors.map((label, i) => ({ id: `other-${i + 1}`, label }))];
+  return {
+    prompt: written ? `What would you look for when recognising ${meaning} written out in a score?`
+      : `Which written direction or sign matches “${meaning}”?`,
+    answer: { kind: "choice", options: [...options.slice(variant % options.length), ...options.slice(0, variant % options.length)], correctOptionIds: ["correct"] },
+    hints: ["Recall the marking from the lesson and compare the options."],
+    correct: written ? target : `${form}: ${meaning}.${note ? ` ${note}` : ""}`,
+  };
+}
+
 export const SYLLABUS_TERM_GENERATORS: Record<string, Gen> = Object.fromEntries(
-  music.SYLLABUS_TERM_LESSONS.map((lesson) => [
-    music.syllabusTemplateId(lesson),
+  [...lessonsByTemplate].map(([id, lesson]) => [
+    id,
     (({ rng }) => {
       const entry = rng.int(0, lesson.entries.length - 1);
       const forms = lesson.entries[entry]![0].split("|");
-      return syllabusQuestion(lesson, entry, rng.int(0, forms.length - 1), rng.int(1, 4));
+      const form = rng.int(0, forms.length - 1);
+      const variant = rng.int(1, 4);
+      return id === music.syllabusRecallTemplateId(lesson)
+        ? recallQuestion(lesson, entry, form, variant)
+        : syllabusQuestion(lesson, entry, form, variant);
     }) satisfies Gen,
   ]),
 );

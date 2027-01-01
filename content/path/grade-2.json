@@ -4909,6 +4909,13 @@
             "c.terms.syllabus-g2-linking"
           ],
           "scope": {}
+        },
+        {
+          "templateId": "t.g2.syllabus-linking-recall",
+          "conceptIds": [
+            "c.terms.syllabus-g2-linking"
+          ],
+          "scope": {}
         }
       ],
       "optional": false,
@@ -4934,6 +4941,13 @@
       "exercises": [
         {
           "templateId": "t.g2.syllabus-tempo",
+          "conceptIds": [
+            "c.terms.syllabus-g2-tempo"
+          ],
+          "scope": {}
+        },
+        {
+          "templateId": "t.g2.syllabus-tempo-recall",
           "conceptIds": [
             "c.terms.syllabus-g2-tempo"
           ],
@@ -4967,6 +4981,13 @@
             "c.terms.syllabus-g2-amount"
           ],
           "scope": {}
+        },
+        {
+          "templateId": "t.g2.syllabus-amount-recall",
+          "conceptIds": [
+            "c.terms.syllabus-g2-amount"
+          ],
+          "scope": {}
         }
       ],
       "optional": false,
@@ -4996,6 +5017,13 @@
             "c.terms.syllabus-g2-touch"
           ],
           "scope": {}
+        },
+        {
+          "templateId": "t.g2.syllabus-touch-recall",
+          "conceptIds": [
+            "c.terms.syllabus-g2-touch"
+          ],
+          "scope": {}
         }
       ],
       "optional": false,
@@ -5021,6 +5049,13 @@
       "exercises": [
         {
           "templateId": "t.g2.syllabus-score-signs",
+          "conceptIds": [
+            "c.terms.syllabus-g2-score-signs"
+          ],
+          "scope": {}
+        },
+        {
+          "templateId": "t.g2.syllabus-score-signs-recall",
           "conceptIds": [
             "c.terms.syllabus-g2-score-signs"
           ],

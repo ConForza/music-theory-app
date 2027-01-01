@@ -6206,6 +6206,13 @@
             "c.terms.syllabus-g4-style"
           ],
           "scope": {}
+        },
+        {
+          "templateId": "t.g4.syllabus-style-recall",
+          "conceptIds": [
+            "c.terms.syllabus-g4-style"
+          ],
+          "scope": {}
         }
       ],
       "optional": false,
@@ -6235,6 +6242,13 @@
             "c.terms.syllabus-g4-pace"
           ],
           "scope": {}
+        },
+        {
+          "templateId": "t.g4.syllabus-pace-recall",
+          "conceptIds": [
+            "c.terms.syllabus-g4-pace"
+          ],
+          "scope": {}
         }
       ],
       "optional": false,
@@ -6260,6 +6274,13 @@
       "exercises": [
         {
           "templateId": "t.g4.syllabus-french",
+          "conceptIds": [
+            "c.terms.syllabus-g4-french"
+          ],
+          "scope": {}
+        },
+        {
+          "templateId": "t.g4.syllabus-french-recall",
           "conceptIds": [
             "c.terms.syllabus-g4-french"
           ],
@@ -6294,6 +6315,13 @@
             "c.terms.syllabus-g4-strings"
           ],
           "scope": {}
+        },
+        {
+          "templateId": "t.g4.syllabus-strings-recall",
+          "conceptIds": [
+            "c.terms.syllabus-g4-strings"
+          ],
+          "scope": {}
         }
       ],
       "optional": false,
@@ -6319,6 +6347,13 @@
       "exercises": [
         {
           "templateId": "t.g4.syllabus-ornaments",
+          "conceptIds": [
+            "c.terms.syllabus-g4-ornaments"
+          ],
+          "scope": {}
+        },
+        {
+          "templateId": "t.g4.syllabus-ornaments-recall",
           "conceptIds": [
             "c.terms.syllabus-g4-ornaments"
           ],

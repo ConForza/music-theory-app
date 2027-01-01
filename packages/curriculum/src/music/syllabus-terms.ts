@@ -184,3 +184,5 @@ export function syllabusNodeId(lesson: SyllabusTermLesson): string {
 
 export const syllabusConceptId = (lesson: SyllabusTermLesson) => `c.terms.syllabus-g${lesson.grade}-${lesson.topic}`;
 export const syllabusTemplateId = (lesson: SyllabusTermLesson) => `t.g${lesson.grade}.syllabus-${lesson.topic}`;
+
+export const syllabusRecallTemplateId = (lesson: SyllabusTermLesson) => `${syllabusTemplateId(lesson)}-recall`;

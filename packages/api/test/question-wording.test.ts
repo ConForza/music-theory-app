@@ -60,6 +60,7 @@ describe("question identity is unchanged by the wording audit", () => {
     const additional = music.SYLLABUS_TERM_LESSONS.flatMap((lesson) => [
       `lesson|${music.syllabusNodeId(lesson)}`,
       `binding|${music.syllabusNodeId(lesson)}|${music.syllabusTemplateId(lesson)}`,
+      `binding|${music.syllabusNodeId(lesson)}|${music.syllabusRecallTemplateId(lesson)}`,
     ]);
     expect(Object.keys(now).sort()).toEqual([...Object.keys(was), ...additional].sort());
   });

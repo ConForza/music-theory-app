@@ -61,7 +61,7 @@ describe("history apart from the documented release corrections is unchanged (qu
   it("every earlier template, concept and concept boundary is unchanged, and the only new ones are this work's", () => {
     const templates = new Map(course.ix.templates);
     for (const [id, h] of Object.entries(before.templates!)) if (!REVISED_TEMPLATES.has(id)) expect(hash(templates.get(id)), `template ${id}`).toBe(h);
-    expect([...templates.keys()].filter((k) => !(k in before.templates!)).sort()).toEqual([...music.BOOK_TEMPLATE_IDS, ...PR14_TEMPLATES, ...music.SYLLABUS_TERM_LESSONS.map(music.syllabusTemplateId)].sort());
+    expect([...templates.keys()].filter((k) => !(k in before.templates!)).sort()).toEqual([...music.BOOK_TEMPLATE_IDS, ...PR14_TEMPLATES, ...music.SYLLABUS_TERM_LESSONS.flatMap((lesson) => [music.syllabusTemplateId(lesson), music.syllabusRecallTemplateId(lesson)])].sort());
     for (const [id, h] of Object.entries(before.concepts!)) {
       const current = course.ix.concepts.get(id);
       const older = id === "c.metre.anacrusis" ? { ...current, status: "supporting", outcomeIds: [] } : current;
@@ -135,6 +135,8 @@ describe("history apart from the documented release corrections is unchanged (qu
     const syllabusBindings = new Set(music.SYLLABUS_TERM_LESSONS.flatMap((lesson) => [
       `${music.syllabusNodeId(lesson)}|${music.syllabusTemplateId(lesson)}`,
       `template|${music.syllabusTemplateId(lesson)}`,
+      `${music.syllabusNodeId(lesson)}|${music.syllabusRecallTemplateId(lesson)}`,
+      `template|${music.syllabusRecallTemplateId(lesson)}`,
     ]));
     expect(Object.keys(now).filter((k) => !(k in was)).every((k) => syllabusBindings.has(k) || /book-|G[234]-U5-L(0[5-9]|10)\||interval-key|rewrite-metre|G5-U3-L07\||G5-U1-E1\|/.test(k))).toBe(true);
   }, 400_000);

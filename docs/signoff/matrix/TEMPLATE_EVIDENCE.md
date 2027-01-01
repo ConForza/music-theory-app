@@ -4,7 +4,7 @@
 
 Every template is `qa.status: draft` with `reviewedBy: null`; nothing here changes that.
 
-Evidence classes: A=148, B=89, C=26. Rules are in [EVIDENCE_INVENTORY.md](../EVIDENCE_INVENTORY.md#classification-rules). "Pack" is the number of seeded sample rows in the grade's teacher review pack, "Tests" the number of existing test files that name the template id; exact `file:line` references are in [`TEMPLATE_EVIDENCE.csv`](TEMPLATE_EVIDENCE.csv).
+Evidence classes: A=148, B=89, C=44. Rules are in [EVIDENCE_INVENTORY.md](../EVIDENCE_INVENTORY.md#classification-rules). "Pack" is the number of seeded sample rows in the grade's teacher review pack, "Tests" the number of existing test files that name the template id; exact `file:line` references are in [`TEMPLATE_EVIDENCE.csv`](TEMPLATE_EVIDENCE.csv).
 
 | Template | Mode | Outcomes | Pack | Tests (engine/other) | Open Q | Decisions | Class | Why |
 |---|---|---|---:|---:|---|---|---|---|
@@ -91,10 +91,15 @@ Evidence classes: A=148, B=89, C=26. Rules are in [EVIDENCE_INVENTORY.md](../EVI
 | t.g2.book-terms | identify | g2.13 | 4 | 1/1 | Q2, Q38 | - | B | open convention question Q2; open convention question Q38 |
 | t.g2.book-use | identify | g2.13 | 4 | 0/1 | Q2, Q38 | - | B | open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g2.syllabus-linking | apply-in-context | g2.13 | 0 | 0/0 | - | - | C | no seeded sample in the teacher review pack |
+| t.g2.syllabus-linking-recall | apply-in-context | g2.13 | 0 | 0/0 | - | - | C | no seeded sample in the teacher review pack |
 | t.g2.syllabus-tempo | apply-in-context | g2.13 | 0 | 0/0 | - | - | C | no seeded sample in the teacher review pack |
+| t.g2.syllabus-tempo-recall | apply-in-context | g2.13 | 0 | 0/0 | - | - | C | no seeded sample in the teacher review pack |
 | t.g2.syllabus-amount | apply-in-context | g2.13 | 0 | 0/0 | - | - | C | no seeded sample in the teacher review pack |
+| t.g2.syllabus-amount-recall | apply-in-context | g2.13 | 0 | 0/0 | - | - | C | no seeded sample in the teacher review pack |
 | t.g2.syllabus-touch | apply-in-context | g2.13 | 0 | 0/0 | - | - | C | no seeded sample in the teacher review pack |
+| t.g2.syllabus-touch-recall | apply-in-context | g2.13 | 0 | 0/0 | - | - | C | no seeded sample in the teacher review pack |
 | t.g2.syllabus-score-signs | apply-in-context | g2.13 | 0 | 0/0 | - | - | C | no seeded sample in the teacher review pack |
+| t.g2.syllabus-score-signs-recall | apply-in-context | g2.13 | 0 | 0/0 | - | - | C | no seeded sample in the teacher review pack |
 | t.g3.time-signature | identify | g3.01 | 4 | 3/0 | - | D2 | A | - |
 | t.g3.bar-complete | build | g3.01, g3.02 | 4 | 1/0 | - | D2, D4 | A | - |
 | t.g3.compound-grouping | correct | g3.02 | 4 | 0/0 | - | D2 | B | no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
@@ -136,8 +141,11 @@ Evidence classes: A=148, B=89, C=26. Rules are in [EVIDENCE_INVENTORY.md](../EVI
 | t.g3.book-terms | identify | g3.12 | 4 | 0/0 | Q2, Q38 | D2 | B | open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g3.book-use | identify | g3.12 | 4 | 0/0 | Q2, Q38 | D2 | B | open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g3.syllabus-character | apply-in-context | g3.12 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
+| t.g3.syllabus-character-recall | apply-in-context | g3.12 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
 | t.g3.syllabus-energy | apply-in-context | g3.12 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
+| t.g3.syllabus-energy-recall | apply-in-context | g3.12 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
 | t.g3.syllabus-modifiers | apply-in-context | g3.12 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
+| t.g3.syllabus-modifiers-recall | apply-in-context | g3.12 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
 | t.g4.time-signature | identify | g4.01 | 4 | 1/1 | - | D2 | A | - |
 | t.g4.regular-grouping | correct | g4.01 | 4 | 0/0 | - | D2 | B | no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g4.breve-double-dot | identify | g4.02, g4.03 | 4 | 0/1 | - | D2 | B | no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
@@ -199,10 +207,15 @@ Evidence classes: A=148, B=89, C=26. Rules are in [EVIDENCE_INVENTORY.md](../EVI
 | t.g4.book-terms | identify | g4.16 | 4 | 0/0 | Q2, Q38 | D2 | B | open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g4.book-use | identify | g4.16 | 4 | 0/0 | Q2, Q38 | D2 | B | open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g4.syllabus-style | apply-in-context | g4.16 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
+| t.g4.syllabus-style-recall | apply-in-context | g4.16 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
 | t.g4.syllabus-pace | apply-in-context | g4.16 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
+| t.g4.syllabus-pace-recall | apply-in-context | g4.16 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
 | t.g4.syllabus-french | apply-in-context | g4.16 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
+| t.g4.syllabus-french-recall | apply-in-context | g4.16 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
 | t.g4.syllabus-strings | apply-in-context | g4.16, g4.18 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
+| t.g4.syllabus-strings-recall | apply-in-context | g4.16, g4.18 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
 | t.g4.syllabus-ornaments | apply-in-context | g4.17 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
+| t.g4.syllabus-ornaments-recall | apply-in-context | g4.17 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
 | t.g5.time-signature | identify | g5.01 | 4 | 3/0 | - | D2 | A | - |
 | t.g5.irregular-grouping | correct | g5.01 | 4 | 2/0 | - | D2 | A | - |
 | t.g5.irregular-division | identify | g5.02 | 4 | 2/1 | - | D2 | A | - |
@@ -267,7 +280,12 @@ Evidence classes: A=148, B=89, C=26. Rules are in [EVIDENCE_INVENTORY.md](../EVI
 | t.g5.interval-key-build | build | g5.08 | 4 | 2/3 | - | D2, D4 | A | - |
 | t.g5.rewrite-metre | build | g4.01 | 0 | 2/2 | - | D2, D4 | C | no seeded sample in the teacher review pack; optional enrichment only: never assessed |
 | t.g5.syllabus-expression | apply-in-context | g5.12 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
+| t.g5.syllabus-expression-recall | apply-in-context | g5.12 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
 | t.g5.syllabus-sound | apply-in-context | g5.12 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
+| t.g5.syllabus-sound-recall | apply-in-context | g5.12 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
 | t.g5.syllabus-german | apply-in-context | g5.12 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
+| t.g5.syllabus-german-recall | apply-in-context | g5.12 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
 | t.g5.syllabus-piano | apply-in-context | g5.12 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
+| t.g5.syllabus-piano-recall | apply-in-context | g5.12 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
 | t.g5.syllabus-written-ornaments | apply-in-context | g5.13 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |
+| t.g5.syllabus-written-ornaments-recall | apply-in-context | g5.13 | 0 | 0/0 | - | D2 | C | no seeded sample in the teacher review pack |

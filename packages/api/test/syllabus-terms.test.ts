@@ -29,6 +29,7 @@ describe("ABRSM terminology (C01)", () => {
       const lesson = course.lesson(id)!;
       const conceptId = music.syllabusConceptId(group);
       const templateId = music.syllabusTemplateId(group);
+      const recallId = music.syllabusRecallTemplateId(group);
       const scope = effectiveScope(course.ix, node, node.exercises[0]!);
       expect(node.optional, id).toBe(false);
       expect(node.grade, id).toBe(group.grade);
@@ -54,14 +55,25 @@ describe("ABRSM terminology (C01)", () => {
       }
       expect(items.length, id).toBe(itemIndex);
       expect(app.engagement.review.candidates(conceptId, new Set()), id).toEqual([]);
-      expect(app.engagement.review.candidates(conceptId, new Set([id])), id).toEqual([expect.objectContaining({ templateId, nodeId: id })]);
+      expect(app.engagement.review.candidates(conceptId, new Set([id])), id).toEqual([
+        expect.objectContaining({ templateId, nodeId: id }),
+        expect.objectContaining({ templateId: recallId, nodeId: id }),
+      ]);
       for (let seed = 1; seed <= 3; seed++) {
         const generated = generateItem(course.ix, templateId, seed, { scope }).item;
         expect(generated.evidence).toBe("independent");
         expect(generated.templateId).toBe(templateId);
+        const recall = generateItem(course.ix, recallId, seed, { scope }).item;
+        expect(recall.templateId).toBe(recallId);
+        expect(recall.prompt).not.toBe(generated.prompt);
+        if (recall.answer.kind !== "choice") throw new Error("Expected recall choices");
+        for (const option of recall.answer.options) {
+          expect(gradeItem(course.ix, recall, { kind: "choice", optionId: option.id }, scope).correct).toBe(option.id === "correct");
+        }
       }
       for (const outcome of node.outcomeIds) {
         expect(outcomeTemplates(course, node.grade, outcome, generatable)).not.toContain(templateId);
+        expect(outcomeTemplates(course, node.grade, outcome, generatable)).not.toContain(recallId);
       }
     }
   });

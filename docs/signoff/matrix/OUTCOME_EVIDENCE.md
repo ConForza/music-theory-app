@@ -41,7 +41,7 @@ Evidence classes: A=72, B=8, C=0. Rules are in [EVIDENCE_INVENTORY.md](../EVIDEN
 | g2.10 | chords | G2-U3-L04, G2-U4-L05 | a.g2-u3, a.g2-u4, a.g2, a.g3 | 1/1/0 | A | - |
 | g2.11 | scales | G2-U3-L04, G2-U4-L05 | a.g2-u3, a.g2-u4, a.g2, a.g3 | 1/1/0 | A | - |
 | g2.12 | intervals | G2-U5-L01 | a.g2-u5, a.g2 | 3/1/0 | A | - |
-| g2.13 | terms | G2-U5-L02, G2-U5-L03, G2-U5-L05, G2-U5-L06, G2-U5-L07, G2-U5-L08, G2-U5-L20, G2-U5-L21, G2-U5-L22, G2-U5-L23, G2-U5-L24 | a.g2-u5, a.g2, a.g3 | 1/5/5 | A | - |
+| g2.13 | terms | G2-U5-L02, G2-U5-L03, G2-U5-L05, G2-U5-L06, G2-U5-L07, G2-U5-L08, G2-U5-L20, G2-U5-L21, G2-U5-L22, G2-U5-L23, G2-U5-L24 | a.g2-u5, a.g2, a.g3 | 1/5/10 | A | - |
 | g3.01 | metre | G3-U1-L01, G3-U1-L02, G3-U1-L05 | a.g3-u1, a.g3 | 5/1/0 | A | - |
 | g3.02 | metre | G3-U1-L03, G3-U1-L04, G3-U2-L02, G3-U2-E1 | a.g3-u1, a.g3-u2, a.g3, a.g4 | 6/2/1 | A | - |
 | g3.03 | rhythm | G3-U2-L01, G3-U2-L02 | a.g3-u2, a.g3 | 3/1/0 | A | - |
@@ -53,7 +53,7 @@ Evidence classes: A=72, B=8, C=0. Rules are in [EVIDENCE_INVENTORY.md](../EVIDEN
 | g3.09 | chords | G3-U4-L05 | a.g3-u4, a.g3 | 1/1/0 | A | - |
 | g3.10 | scales | G3-U4-L05 | a.g3-u4, a.g3 | 1/1/0 | A | - |
 | g3.11 | intervals | G3-U5-L01, G3-U5-L02 | a.g3-u5, a.g3, a.g4 | 2/2/0 | A | - |
-| g3.12 | terms | G3-U5-L03, G3-U5-L05, G3-U5-L06, G3-U5-L07, G3-U5-L08, G3-U5-L09, G3-U5-L10, G3-U5-L20, G3-U5-L21, G3-U5-L22 | a.g3-u5, a.g3 | 0/5/3 | B | no assessed template has class A evidence |
+| g3.12 | terms | G3-U5-L03, G3-U5-L05, G3-U5-L06, G3-U5-L07, G3-U5-L08, G3-U5-L09, G3-U5-L10, G3-U5-L20, G3-U5-L21, G3-U5-L22 | a.g3-u5, a.g3 | 0/5/6 | B | no assessed template has class A evidence |
 | g4.01 | metre | G4-U1-L03, G4-U1-L04 | a.g4-u1, a.g4, a.g5 | 3/1/1 | A | - |
 | g4.02 | rhythm | G4-U1-L01 | a.g4-u1, a.g4 | 2/1/0 | A | - |
 | g4.03 | rhythm | G4-U1-L02 | a.g4-u1, a.g4 | 2/1/0 | A | - |
@@ -69,9 +69,9 @@ Evidence classes: A=72, B=8, C=0. Rules are in [EVIDENCE_INVENTORY.md](../EVIDEN
 | g4.13 | intervals | G4-U4-L01, G4-U4-L02 | a.g4-u4, a.g4, a.g5 | 4/0/0 | A | - |
 | g4.14 | chords | G4-U4-L03 | a.g4-u4, a.g4 | 3/1/0 | A | - |
 | g4.15 | chords | G4-U4-L04, G4-U4-L05 | a.g4-u4, a.g4, a.g5 | 6/0/0 | A | - |
-| g4.16 | terms | G4-U5-L03, G4-U5-L04, G4-U5-L06, G4-U5-L20, G4-U5-L21, G4-U5-L22, G4-U5-L23 | a.g4-u5, a.g4 | 4/4/4 | A | - |
-| g4.17 | ornaments | G4-U5-L01, G4-U5-L24 | a.g4-u5, a.g4, a.g5 | 5/1/1 | A | - |
-| g4.18 | instruments | G4-U5-L02, G4-U5-L03, G4-U5-L05, G4-U5-L23 | a.g4-u5, a.g4, a.g5 | 6/0/1 | A | - |
+| g4.16 | terms | G4-U5-L03, G4-U5-L04, G4-U5-L06, G4-U5-L20, G4-U5-L21, G4-U5-L22, G4-U5-L23 | a.g4-u5, a.g4 | 4/4/8 | A | - |
+| g4.17 | ornaments | G4-U5-L01, G4-U5-L24 | a.g4-u5, a.g4, a.g5 | 5/1/2 | A | - |
+| g4.18 | instruments | G4-U5-L02, G4-U5-L03, G4-U5-L05, G4-U5-L23 | a.g4-u5, a.g4, a.g5 | 6/0/2 | A | - |
 | g5.01 | metre | G5-U1-L01, G5-U1-L02 | a.g5-u1, a.g5 | 7/1/0 | A | - |
 | g5.02 | rhythm | G5-U1-L03 | a.g5-u1, a.g5 | 2/1/0 | A | - |
 | g5.03 | clefs | G5-U2-L01 | a.g5-u2, a.g5 | 1/2/0 | A | - |
@@ -83,8 +83,8 @@ Evidence classes: A=72, B=8, C=0. Rules are in [EVIDENCE_INVENTORY.md](../EVIDEN
 | g5.09 | chords | G5-U4-L01, G5-U4-L02, G5-U4-L03 | a.g5-u4, a.g5 | 0/6/1 | B | open question Q8 names this outcome; no assessed template has class A evidence |
 | g5.10 | cadences | G5-U4-L06 | a.g5-u4, a.g5 | 3/0/0 | A | - |
 | g5.11 | cadences | G5-U4-L04, G5-U4-L05, G5-U4-L06 | a.g5-u4, a.g5 | 4/2/0 | A | - |
-| g5.12 | terms | G5-U5-L06, G5-U5-L20, G5-U5-L21, G5-U5-L22, G5-U5-L23 | a.g5-u5, a.g5 | 0/4/4 | B | no assessed template has class A evidence |
-| g5.13 | ornaments | G5-U5-L01, G5-U5-L02, G5-U5-L24 | a.g5-u5, a.g5 | 4/2/1 | A | - |
+| g5.12 | terms | G5-U5-L06, G5-U5-L20, G5-U5-L21, G5-U5-L22, G5-U5-L23 | a.g5-u5, a.g5 | 0/4/8 | B | no assessed template has class A evidence |
+| g5.13 | ornaments | G5-U5-L01, G5-U5-L02, G5-U5-L24 | a.g5-u5, a.g5 | 4/2/2 | A | - |
 | g5.14 | voices | G5-U5-L03 | a.g5-u5, a.g5 | 2/0/2 | A | - |
 | g5.15 | instruments | G5-U5-L04, G5-U5-L05 | a.g5-u5, a.g5 | 1/5/0 | A | - |
 | g5.16 | context | G5-U5-L07 | a.g5-u5, a.g5 | 0/2/0 | B | no assessed template has class A evidence |

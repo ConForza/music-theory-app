@@ -79,13 +79,18 @@ t.g2.rest-fix,2,fam.grouping,correct,g2.02,G2-U2-L03; G2-U2-L04,a.g2; a.g2-u2,ye
 t.g2.melodic-preview,2,fam.scale-builder,identify,g2.07,,,no,draft,null,0,,packages/api/test/grade2-course.test.ts:83; packages/api/test/question-wording.test.ts:47,,,,,C,no seeded sample in the teacher review pack; optional enrichment only: never assessed
 t.g2.time-sig-read,2,fam.time-signature,identify,g2.01,G2-U1-L01; G2-U1-L02; G2-U1-L03,a.g2; a.g2-u1; a.g3,yes,draft,null,4,packages/engine/test/grade2-answers.test.ts:173,,docs/architecture/GRADE_2_COURSE.md:37,,,,A,
 t.g2.ledger-place,2,fam.note-write,build,g2.05,G2-U2-L05,a.g2; a.g2-u2,yes,draft,null,4,packages/engine/test/grade2-answers.test.ts:186,,docs/architecture/GRADE_2_COURSE.md:40,,,D4,A,
-t.g2.book-terms,2,fam.choice,identify,g2.13,G2-U5-L05; G2-U5-L06; G2-U5-L07; G2-U5-L08,a.g2; a.g2-u5; a.g3,yes,draft,null,4,packages/engine/test/terms-book.test.ts:214,packages/api/test/terminology-course.test.ts:324,docs/curriculum/TERMINOLOGY_COVERAGE.md:77; docs/handoff/TERMINOLOGY_COMPLETION.md:11,Q2; Q38,,,B,open convention question Q2; open convention question Q38
-t.g2.book-use,2,fam.choice,identify,g2.13,G2-U5-L05; G2-U5-L06; G2-U5-L07; G2-U5-L08,a.g2; a.g2-u5; a.g3,yes,draft,null,4,,packages/api/test/terminology-course.test.ts:324,docs/curriculum/TERMINOLOGY_COVERAGE.md:77; docs/handoff/TERMINOLOGY_COMPLETION.md:11,Q2; Q38,,,B,open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand
+t.g2.book-terms,2,fam.choice,identify,g2.13,G2-U5-L05; G2-U5-L06; G2-U5-L07; G2-U5-L08,a.g2; a.g2-u5; a.g3,yes,draft,null,4,packages/engine/test/terms-book.test.ts:214,packages/api/test/terminology-course.test.ts:326,docs/curriculum/TERMINOLOGY_COVERAGE.md:77; docs/handoff/TERMINOLOGY_COMPLETION.md:11,Q2; Q38,,,B,open convention question Q2; open convention question Q38
+t.g2.book-use,2,fam.choice,identify,g2.13,G2-U5-L05; G2-U5-L06; G2-U5-L07; G2-U5-L08,a.g2; a.g2-u5; a.g3,yes,draft,null,4,,packages/api/test/terminology-course.test.ts:326,docs/curriculum/TERMINOLOGY_COVERAGE.md:77; docs/handoff/TERMINOLOGY_COMPLETION.md:11,Q2; Q38,,,B,open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand
 t.g2.syllabus-linking,2,fam.choice,apply-in-context,g2.13,G2-U5-L20,,no,draft,null,0,,,,,,,C,no seeded sample in the teacher review pack
+t.g2.syllabus-linking-recall,2,fam.choice,apply-in-context,g2.13,G2-U5-L20,,no,draft,null,0,,,,,,,C,no seeded sample in the teacher review pack
 t.g2.syllabus-tempo,2,fam.choice,apply-in-context,g2.13,G2-U5-L21,,no,draft,null,0,,,,,,,C,no seeded sample in the teacher review pack
+t.g2.syllabus-tempo-recall,2,fam.choice,apply-in-context,g2.13,G2-U5-L21,,no,draft,null,0,,,,,,,C,no seeded sample in the teacher review pack
 t.g2.syllabus-amount,2,fam.choice,apply-in-context,g2.13,G2-U5-L22,,no,draft,null,0,,,,,,,C,no seeded sample in the teacher review pack
+t.g2.syllabus-amount-recall,2,fam.choice,apply-in-context,g2.13,G2-U5-L22,,no,draft,null,0,,,,,,,C,no seeded sample in the teacher review pack
 t.g2.syllabus-touch,2,fam.choice,apply-in-context,g2.13,G2-U5-L23,,no,draft,null,0,,,,,,,C,no seeded sample in the teacher review pack
+t.g2.syllabus-touch-recall,2,fam.choice,apply-in-context,g2.13,G2-U5-L23,,no,draft,null,0,,,,,,,C,no seeded sample in the teacher review pack
 t.g2.syllabus-score-signs,2,fam.choice,apply-in-context,g2.13,G2-U5-L24,,no,draft,null,0,,,,,,,C,no seeded sample in the teacher review pack
+t.g2.syllabus-score-signs-recall,2,fam.choice,apply-in-context,g2.13,G2-U5-L24,,no,draft,null,0,,,,,,,C,no seeded sample in the teacher review pack
 t.g3.time-signature,3,fam.time-signature,identify,g3.01,G3-U1-L02; G3-U1-L05,a.g3; a.g3-u1,yes,draft,null,4,packages/engine/test/engine.test.ts:257; packages/engine/test/grade3-answers.test.ts:228; packages/engine/test/question-wording.test.ts:158,,docs/architecture/GRADE_3_COURSE.md:37,,,D2,A,
 t.g3.bar-complete,3,fam.bar-builder,build,g3.01; g3.02,G3-U1-L03; G3-U1-L04,a.g3; a.g3-u1; a.g3-u2; a.g4,yes,draft,null,4,packages/engine/test/question-wording.test.ts:106,,,,,D2; D4,A,
 t.g3.compound-grouping,3,fam.grouping,correct,g3.02,G3-U1-L03; G3-U1-L04,a.g3; a.g3-u1; a.g3-u2; a.g4,no,draft,null,4,,,,,,D2,B,no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand
@@ -127,8 +132,11 @@ t.g3.upbeat-facts,3,fam.score-observation,identify,g3.02,G3-U2-E1,a.g3; a.g3-u2,
 t.g3.book-terms,3,fam.choice,identify,g3.12,G3-U5-L05; G3-U5-L06; G3-U5-L07; G3-U5-L08; G3-U5-L09; G3-U5-L10,a.g3; a.g3-u5,yes,draft,null,4,,,,Q2; Q38,,D2,B,open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand
 t.g3.book-use,3,fam.choice,identify,g3.12,G3-U5-L05; G3-U5-L06; G3-U5-L07; G3-U5-L08; G3-U5-L09; G3-U5-L10,a.g3; a.g3-u5,yes,draft,null,4,,,,Q2; Q38,,D2,B,open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand
 t.g3.syllabus-character,3,fam.choice,apply-in-context,g3.12,G3-U5-L20,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
+t.g3.syllabus-character-recall,3,fam.choice,apply-in-context,g3.12,G3-U5-L20,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
 t.g3.syllabus-energy,3,fam.choice,apply-in-context,g3.12,G3-U5-L21,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
+t.g3.syllabus-energy-recall,3,fam.choice,apply-in-context,g3.12,G3-U5-L21,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
 t.g3.syllabus-modifiers,3,fam.choice,apply-in-context,g3.12,G3-U5-L22,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
+t.g3.syllabus-modifiers-recall,3,fam.choice,apply-in-context,g3.12,G3-U5-L22,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
 t.g4.time-signature,4,fam.time-signature,identify,g4.01,G4-U1-L03,a.g4; a.g4-u1; a.g5,yes,draft,null,4,packages/engine/test/grade4-answers.test.ts:166,packages/api/test/grade4-course.test.ts:319,docs/handoff/BRIEF_08_COMPLETION.md:9,,,D2,A,
 t.g4.regular-grouping,4,fam.grouping,correct,g4.01,G4-U1-L04,a.g4; a.g4-u1; a.g5,yes,draft,null,4,,,,,,D2,B,no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand
 t.g4.breve-double-dot,4,fam.note-value,identify,g4.02; g4.03,G4-U1-L01; G4-U1-L02,a.g4; a.g4-u1,yes,draft,null,4,,packages/api/test/grade4-course.test.ts:334,,,,D2,B,no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand
@@ -190,10 +198,15 @@ t.g4.technique-use,4,fam.choice,identify,g4.18; g4.16,G4-U5-L03,a.g4; a.g4-u5,ye
 t.g4.book-terms,4,fam.choice,identify,g4.16,G4-U5-L06,a.g4; a.g4-u5,yes,draft,null,4,,,,Q2; Q38,,D2,B,open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand
 t.g4.book-use,4,fam.choice,identify,g4.16,G4-U5-L06,a.g4; a.g4-u5,yes,draft,null,4,,,,Q2; Q38,,D2,B,open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand
 t.g4.syllabus-style,4,fam.choice,apply-in-context,g4.16,G4-U5-L20,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
+t.g4.syllabus-style-recall,4,fam.choice,apply-in-context,g4.16,G4-U5-L20,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
 t.g4.syllabus-pace,4,fam.choice,apply-in-context,g4.16,G4-U5-L21,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
+t.g4.syllabus-pace-recall,4,fam.choice,apply-in-context,g4.16,G4-U5-L21,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
 t.g4.syllabus-french,4,fam.choice,apply-in-context,g4.16,G4-U5-L22,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
+t.g4.syllabus-french-recall,4,fam.choice,apply-in-context,g4.16,G4-U5-L22,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
 t.g4.syllabus-strings,4,fam.choice,apply-in-context,g4.16; g4.18,G4-U5-L23,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
+t.g4.syllabus-strings-recall,4,fam.choice,apply-in-context,g4.16; g4.18,G4-U5-L23,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
 t.g4.syllabus-ornaments,4,fam.choice,apply-in-context,g4.17,G4-U5-L24,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
+t.g4.syllabus-ornaments-recall,4,fam.choice,apply-in-context,g4.17,G4-U5-L24,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
 t.g5.time-signature,5,fam.time-signature,identify,g5.01,G5-U1-L01,a.g5; a.g5-u1,yes,draft,null,4,packages/engine/test/grade5-answers.test.ts:84; packages/engine/test/grade5-extra.test.ts:288; packages/engine/test/question-wording.test.ts:146,,,,,D2,A,
 t.g5.irregular-grouping,5,fam.grouping,correct,g5.01,G5-U1-L02,a.g5; a.g5-u1,yes,draft,null,4,packages/engine/test/engine.test.ts:242; packages/engine/test/grade5-answers.test.ts:95,,,,,D2,A,
 t.g5.irregular-division,5,fam.tuplet,identify,g5.02,G5-U1-L03,a.g5; a.g5-u1,yes,draft,null,4,packages/engine/test/grade5-answers.test.ts:129; packages/engine/test/grade5-extra.test.ts:363,packages/web/e2e/g5.mjs:410,,,,D2,A,
@@ -258,7 +271,12 @@ t.g5.interval-key-identify,5,fam.interval,identify,g5.08,G5-U3-L07,a.g5; a.g5-u3
 t.g5.interval-key-build,5,fam.interval,build,g5.08,G5-U3-L07,a.g5; a.g5-u3,no,draft,null,4,packages/engine/test/grade5-interval-key.test.ts:168; packages/engine/test/question-wording.test.ts:108,packages/api/test/grade5-interval-key-course.test.ts:38; packages/api/test/terminology-course.test.ts:34; packages/web/e2e/wording-shots.mjs:23,,,,D2; D4,A,
 t.g5.rewrite-metre,5,fam.grouping,build,g4.01,,,no,draft,null,0,packages/engine/test/grade5-rewrite.test.ts:7; packages/engine/test/question-wording.test.ts:108,packages/api/test/grade5-interval-key-course.test.ts:49; packages/api/test/terminology-course.test.ts:34,,,Q39,D2; D4,C,no seeded sample in the teacher review pack; optional enrichment only: never assessed
 t.g5.syllabus-expression,5,fam.choice,apply-in-context,g5.12,G5-U5-L20,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
+t.g5.syllabus-expression-recall,5,fam.choice,apply-in-context,g5.12,G5-U5-L20,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
 t.g5.syllabus-sound,5,fam.choice,apply-in-context,g5.12,G5-U5-L21,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
+t.g5.syllabus-sound-recall,5,fam.choice,apply-in-context,g5.12,G5-U5-L21,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
 t.g5.syllabus-german,5,fam.choice,apply-in-context,g5.12,G5-U5-L22,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
+t.g5.syllabus-german-recall,5,fam.choice,apply-in-context,g5.12,G5-U5-L22,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
 t.g5.syllabus-piano,5,fam.choice,apply-in-context,g5.12,G5-U5-L23,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
+t.g5.syllabus-piano-recall,5,fam.choice,apply-in-context,g5.12,G5-U5-L23,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
 t.g5.syllabus-written-ornaments,5,fam.choice,apply-in-context,g5.13,G5-U5-L24,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack
+t.g5.syllabus-written-ornaments-recall,5,fam.choice,apply-in-context,g5.13,G5-U5-L24,,no,draft,null,0,,,,,,D2,C,no seeded sample in the teacher review pack

@@ -41,9 +41,10 @@ for (const grade of grades) {
     const contentFile = `lessons/${nodeId}.json`;
     const conceptId = music.syllabusConceptId(lesson);
     const templateId = music.syllabusTemplateId(lesson);
+    const recallId = music.syllabusRecallTemplateId(lesson);
     const outcomeIds = outcomesFor(lesson);
     const objective = `${lesson.title} and explain what the markings ask a player to do.`;
-    const binding = { templateId, conceptIds: [conceptId], scope: {} };
+    const bindings = [templateId, recallId].map((templateId) => ({ templateId, conceptIds: [conceptId], scope: {} }));
     const entries = lesson.entries.map(([forms, instruction, mark, note]) => ({
       forms: forms.split("|"), instruction, mark, note,
       text: `${forms.split("|").join(" / ")} means ${instruction}.${note ? ` ${note}` : ""}`,
@@ -58,17 +59,19 @@ for (const grade of grades) {
       id: conceptId, grade, domain: "terms", title: lesson.title, summary: objective,
       prerequisiteIds: [prerequisites[grade]], rulesetIds: ["rules.vocabulary.terms"], status: "core", outcomeIds,
     }];
-    templates.templates = [...templates.templates.filter((template) => template.id !== templateId), {
+    const template: ExerciseTemplate = {
       id: templateId, version: 1, familyId: "fam.choice", grade, mode: "apply-in-context", teachingAndReviewOnly: true,
       outcomeIds, conceptIds: [conceptId], promptPattern: "Read a printed marking or recognise the written-out ornament.",
       scope: {}, acceptance: { spellingSensitive: false, octaveSensitive: false, enharmonicPolicy: "not-applicable", multipleValidAnswers: false, alternativesNote: "Equivalent spellings and meanings are shown together." },
       ambiguityChecks: ["Each alternative gives a different instruction. Where usage varies, the question uses a printed context or a meaning that covers the accepted usages."],
       hints: ["Read the complete marking and notice which notes it refers to."], extraMistakeCategories: [], difficulty: 2,
       qa: { status: "draft", reviewRequirements: ["A music teacher reviews the signs, meanings and acceptable equivalent glosses."], reviewedBy: null },
-    }];
+    };
+    templates.templates = [...templates.templates.filter((existing) => existing.id !== templateId && existing.id !== recallId),
+      template, { ...template, id: recallId, promptPattern: "Recall a marking from its meaning or a written-out ornament from its name." }];
     nodes.push({
       id: nodeId, unitId: `G${grade}-U5`, type: "lesson", title: lesson.title, objective, conceptIds: [conceptId], outcomeIds,
-      reviewOutcomeIds: [], exercises: [binding], optional: false, estimatedMinutes: Math.max(5, Math.ceil(independent.length / 2) + 2),
+      reviewOutcomeIds: [], exercises: bindings, optional: false, estimatedMinutes: Math.max(5, Math.ceil(independent.length / 2) + 2),
       contentVersion: 1, contentStatus: "draft", contentRef: contentFile, bookSectionIds: [],
     });
 
@@ -88,7 +91,7 @@ for (const grade of grades) {
       }),
       independent,
       recap: ["Locate the complete marking, including any abbreviation.", "Explain its effect before choosing an answer.", "Use the same reading steps when the marking reappears in Review."],
-      spacedReview: [1, 4, 10].map((afterDays) => ({ templateId, afterDays })),
+      spacedReview: [{ templateId, afterDays: 1 }, { templateId: recallId, afterDays: 4 }, { templateId, afterDays: 10 }],
       mastery: { conceptIds: [conceptId], countsAsEvidence: "independent-steps-only", completion: "Complete the independent questions to finish this lesson." },
       provenance: { authoredBy: "Music Theory Path editorial work", originality: "original", bookSectionIds: [], outcomeIds, notes: "Original definitions, examples and retrieval questions for ABRSM Music Theory Qualification Specification (April 2023), printed pages 17–18. Individual entries await teacher approval." },
     };
@@ -107,7 +110,7 @@ for (const grade of grades) {
 const indexHeading = [
   "# ABRSM terminology and signs review index",
   "",
-  "These original lessons and questions follow the Grades 2–5 columns in the April 2023 qualification specification, printed pp. 17–18. Each form has a fixed independent question. The recall template supplies examples to Review after the lesson is complete. Signed teacher approval is outstanding. [ABRSM specification](https://www.abrsm.org/sites/default/files/2023-09/Music%20Theory%20Qual%20Spec%20April%202023%20%5B2023%20rebrand%5D.pdf)",
+  "These original lessons and questions follow the Grades 2–5 columns in the April 2023 qualification specification, printed pp. 17–18. Each form has a fixed independent question. Review offers both reading a marking and recalling its written form or pattern after the lesson is complete. Signed teacher approval is outstanding. [ABRSM specification](https://www.abrsm.org/sites/default/files/2023-09/Music%20Theory%20Qual%20Spec%20April%202023%20%5B2023%20rebrand%5D.pdf)",
   "",
   "British usage in the course includes *stave* (*staff*), *crotchet* (*quarter note*), *minim* (*half note*), *quaver* (*eighth note*) and *semibreve* (*whole note*). Equivalent English meanings share an option when a direction permits more than one gloss. This material uses selection questions.",
   "",
@@ -120,7 +123,7 @@ for (const grade of grades) {
     for (const [entry, [forms, meaning, , note]] of lesson.entries.entries()) {
       const printed = forms.split("|");
       const items = printed.map((_, form) => `\`${fixedSyllabusQuestion(lesson, nodeId, entry, form).id}\``).join(", ");
-      indexHeading.push(`| ${printed.join(" / ")} | ${meaning}.${note ? ` ${note}` : ""} | [${nodeId}](../../content/lessons/${nodeId}.json) | ${items} | \`${music.syllabusTemplateId(lesson)}\` |`);
+      indexHeading.push(`| ${printed.join(" / ")} | ${meaning}.${note ? ` ${note}` : ""} | [${nodeId}](../../content/lessons/${nodeId}.json) | ${items} | \`${music.syllabusTemplateId(lesson)}\`, \`${music.syllabusRecallTemplateId(lesson)}\` |`);
     }
   }
 }

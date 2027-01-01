@@ -4421,6 +4421,13 @@
             "c.terms.syllabus-g3-character"
           ],
           "scope": {}
+        },
+        {
+          "templateId": "t.g3.syllabus-character-recall",
+          "conceptIds": [
+            "c.terms.syllabus-g3-character"
+          ],
+          "scope": {}
         }
       ],
       "optional": false,
@@ -4450,6 +4457,13 @@
             "c.terms.syllabus-g3-energy"
           ],
           "scope": {}
+        },
+        {
+          "templateId": "t.g3.syllabus-energy-recall",
+          "conceptIds": [
+            "c.terms.syllabus-g3-energy"
+          ],
+          "scope": {}
         }
       ],
       "optional": false,
@@ -4475,6 +4489,13 @@
       "exercises": [
         {
           "templateId": "t.g3.syllabus-modifiers",
+          "conceptIds": [
+            "c.terms.syllabus-g3-modifiers"
+          ],
+          "scope": {}
+        },
+        {
+          "templateId": "t.g3.syllabus-modifiers-recall",
           "conceptIds": [
             "c.terms.syllabus-g3-modifiers"
           ],
