@@ -43,7 +43,7 @@ for (const grade of grades) {
     const templateId = music.syllabusTemplateId(lesson);
     const recallId = music.syllabusRecallTemplateId(lesson);
     const outcomeIds = outcomesFor(lesson);
-    const objective = `${lesson.title} and explain what the markings ask a player to do.`;
+    const objective = `Explain the markings in “${lesson.title}” and apply them in a musical part.`;
     const bindings = [templateId, recallId].map((templateId) => ({ templateId, conceptIds: [conceptId], scope: {} }));
     const entries = lesson.entries.map(([forms, instruction, mark, note]) => ({
       forms: forms.split("|"), instruction, mark, note,
