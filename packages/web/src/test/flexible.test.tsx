@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { canonicalResponse, inputFor } from "@mtp/engine";
 import { api } from "../api/client";
-import { renderApp, startApi } from "./harness";
+import { fixtureAuth, renderApp, startApi } from "./harness";
 
 vi.mock("../lib/audio", async (orig) => ({ ...(await orig<typeof import("../lib/audio")>()), cue: vi.fn(), stopAll: vi.fn(), playPitch: vi.fn(), playTimed: vi.fn() }));
 
@@ -29,7 +29,7 @@ afterEach(() => cleanup());
 
 async function guest(selectedGrade = 1) {
   const h = startApi({ waive: false, real: true });
-  await api.guest();
+  await fixtureAuth.guest();
   await api.patchProfile({ onboarded: true, experience: "new", selectedGrade });
   return h;
 }
@@ -57,7 +57,7 @@ describe("Practise a topic", () => {
     expect(await screen.findByText(/Grade 5 · Six sharps · Question 1 of 5/)).toBeInTheDocument();
     expect(h.calls.filter((c) => c === "POST /api/topic-practice/sessions").length).toBe(before + 1);
     // nothing about the guided path changed
-    expect((await api.me()).profile.selectedGrade).toBe(1);
+    expect((await fixtureAuth.me()).profile.selectedGrade).toBe(1);
     expect((await api.progress()).totals.lessonsCompleted).toBe(0);
   }, 60_000);
 
@@ -101,7 +101,7 @@ describe("Explore lessons", () => {
     const prog = await api.progress();
     expect(prog.nodes["G5-U3-L03"]!.outOfSequence).toBe(true);
     expect(prog.grades[0]!.nextNodeId).toBe("G1-U1-L01");
-    expect((await api.me()).profile.selectedGrade).toBe(1);
+    expect((await fixtureAuth.me()).profile.selectedGrade).toBe(1);
   }, 60_000);
 
   it("a lesson completed through Explore is tagged, and the next lesson's lock names the real missing step, not the explored one", async () => {

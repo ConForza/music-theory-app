@@ -26,7 +26,7 @@ export function Profile() {
       {user.isGuest && (
         <section className="card callout" aria-labelledby="save-h">
           <h2 id="save-h"><Icon name="info" size={22} /> Keep your progress safe</h2>
-          <p>You're using a guest profile. It lives only in this browser, and guest access ends {daysLeft === null ? "after a while" : daysLeft <= 0 ? "today" : daysLeft === 1 ? "tomorrow" : `in ${daysLeft} days`}{endDate ? ` (${endDate})` : ""}. After that, or if this browser's data is cleared, there is no way back to your guest progress.</p>
+          <p>You're using a guest profile. Your progress is stored on the server. This browser keeps your guest sign-in, which ends {daysLeft === null ? "after a while" : daysLeft <= 0 ? "today" : daysLeft === 1 ? "tomorrow" : `in ${daysLeft} days`}{endDate ? ` (${endDate})` : ""}. Signing out or clearing this browser’s data also ends access. Saving to an account keeps your work accessible.</p>
           <p>You don't have to register to keep learning. If you'd like to keep your progress, create a free account and everything you've done so far comes with you, on any device.</p>
           <RegisterForm submitLabel="Create my account" onDone={refreshProgress} />
         </section>
@@ -48,7 +48,7 @@ export function Profile() {
 
       <section className="card" aria-labelledby="privacy-h">
         <h2 id="privacy-h">Your data</h2>
-        <p>We keep only a nickname, your sign-in details and your lesson answers. There are no public profiles, leaderboards or adverts, and you can download or delete everything in Settings. <a href="/privacy">Read the privacy notice</a>.</p>
+        <p>We store your nickname, sign-in details, settings and learning records. You can download your records or delete your profile in Settings. The privacy notice explains what happens to backups. <a href="/privacy">Read the privacy notice</a>.</p>
       </section>
 
       <SignOutButton />

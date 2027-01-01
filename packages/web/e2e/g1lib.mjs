@@ -37,18 +37,26 @@ export async function guest(ctx) {
   await page.goto("/welcome");
   const userId = await page.evaluate(async () => {
     const me = await (await fetch("/api/auth/guest", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })).json();
-    await fetch("/api/me/profile", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ onboarded: true, experience: "new", selectedGrade: 1 }) });
+    await fetch("/api/me/profile", { method: "PATCH", headers: { "content-type": "application/json", "x-learner-session": me.session.binding }, body: JSON.stringify({ onboarded: true, experience: "new", selectedGrade: 1 }) });
     return me.user.id;
   });
   return { page, userId };
 }
 
-export const post = (page, path, body = {}) =>
-  page.evaluate(async ([p, b]) => {
-    const r = await fetch(p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) });
-    return { status: r.status, body: await r.json().catch(() => null) };
-  }, [path, body]);
-export const get = (page, path) => page.evaluate(async (p) => (await fetch(p)).json(), path);
+// Direct setup and assertions use the current session, independently of the app's document scope.
+export const apiCall = (page, method, path, body) => page.evaluate(async ([m, p, b]) => {
+  const who = await fetch("/api/me", { headers: { "x-learner-session": "bootstrap" } });
+  if (m === "GET" && p === "/api/me") return { status: who.status, body: await who.json() };
+  const binding = who.ok ? (await who.json()).session.binding : "signed-out";
+  const r = await fetch(p, {
+    method: m,
+    headers: { "x-learner-session": binding, ...(b === undefined ? {} : { "content-type": "application/json" }) },
+    body: b === undefined ? undefined : JSON.stringify(b),
+  });
+  return { status: r.status, body: await r.json().catch(() => null) };
+}, [method, path, body]);
+export const post = (page, path, body = {}) => apiCall(page, "POST", path, body);
+export const get = async (page, path) => (await apiCall(page, "GET", path)).body;
 
 /** Finish a node (and every playable prerequisite first) through the API, answering correctly. `opts.wrong`: first N session answers wrong. */
 export async function finishViaApi(S, page, userId, nodeId, seen = new Set(), opts = {}) {

@@ -91,6 +91,9 @@ client sends, which would make `MTP_TRUST_PROXY_HOPS=1` right. That contract is 
 2. Railway → Variables:
    * `MTP_PRIVACY_OPERATOR` = how parents know you, e.g. `Jane Smith Piano Studio`
    * `MTP_PRIVACY_CONTACT` = the email parents write to about their child's data
+   * `MTP_PRIVACY_HOSTING` = verified hosting provider and storage region
+   * `MTP_PRIVACY_HOSTING_DETAILS` = verified processor, recipients and applicable transfer information, including any independent backup storage and its retention
+   * `MTP_PRIVACY_LAWFUL_BASIS` = your approved basis for each use described in the notice
    * `MTP_PRIVACY_NOTICE_APPROVED` = `<today's date>/<revision>`, e.g. `2026-12-02/1a2b3c4d`. Setting the operator and contact changes the revision: deploy once with them set, read the page again, then approve the revision it shows.
 3. Class codes, in Railway → the running deployment → **Console**: `cd packages/api && npm run preview:invite -- --class piano-2027`. Append the printed entry to `MTP_PREVIEW_ACCESS` (comma-separated). One code per class, or per family if you want to revoke families separately.
 4. `MTP_AUDIENCE=students` and `MTP_SECURE_COOKIES=1`; deploy. If it refuses, the log lists every missing setting; nothing was opened or changed. The log shows `Preview access gate ON: N class code(s) for students.` and the deploy summary says `student release with an approved privacy notice`.

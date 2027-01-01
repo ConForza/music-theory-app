@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { ApiFailure, previewStatus, type SignOutIntent } from "../api/client";
 import { useApp } from "../state/app";
 
@@ -11,7 +11,7 @@ import { useApp } from "../state/app";
  * a tester on a shared device can also end the device's preview access in the same step.
  */
 export function SignOutButton({ offerLeavePreview = false }: { offerLeavePreview?: boolean }) {
-  const { signOut } = useApp();
+  const { me, signOut } = useApp();
   const nav = useNavigate();
   const { search } = useLocation();
   // What was interrupted by the preview gate: a learner sign-out, or the combined "sign out and leave the preview" (review of the PWA PR).
@@ -19,6 +19,7 @@ export function SignOutButton({ offerLeavePreview = false }: { offerLeavePreview
   const pending: SignOutIntent | null = pendingParam === "signout" || pendingParam === "leave-preview" ? pendingParam : null;
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [guestExit, setGuestExit] = useState<SignOutIntent | null>(null);
   const [preview, setPreview] = useState(false);
   // The student release words the device's access as a class code, not a tester invitation.
   const [students, setStudents] = useState(false);
@@ -36,12 +37,21 @@ export function SignOutButton({ offerLeavePreview = false }: { offerLeavePreview
     };
   }, [offerLeavePreview]);
 
-  async function go(leavePreview: boolean) {
+  function requestExit(intent: SignOutIntent) {
+    if (me?.user.isGuest) {
+      setError(null);
+      setGuestExit(intent);
+    } else {
+      void go(intent);
+    }
+  }
+
+  async function go(intent: SignOutIntent, discardGuestAccess = false) {
     setBusy(true);
     setError(null);
     try {
-      await signOut(leavePreview ? "leave-preview" : "signout");
-      if (leavePreview) {
+      await signOut(intent, discardGuestAccess);
+      if (intent === "leave-preview") {
         // The gate ends this device's preview session and shows its sign-in page. The form lives outside React: signing out may already
         // be taking this page away.
         const form = Object.assign(document.createElement("form"), { method: "post", action: "/preview/signout" });
@@ -71,12 +81,24 @@ export function SignOutButton({ offerLeavePreview = false }: { offerLeavePreview
         </p>
       )}
       {error && <p className="form-error" role="alert">{error}</p>}
-      <button type="button" className={pending ? "btn btn-primary" : "btn btn-quiet"} onClick={() => void go(pending === "leave-preview")} disabled={busy}>
+      {guestExit ? (
+        <section className="card callout" aria-label="Before signing out as a guest">
+          <h2>Keep your guest progress?</h2>
+          <p>Signing out ends your access to this guest profile and its progress. Create an account first to keep learning where you left off.</p>
+          <div className="row">
+            <Link className="btn btn-primary" to="/profile#save-h" onClick={() => setGuestExit(null)}>Save progress to an account</Link>
+            <button type="button" className="btn btn-ghost" onClick={() => setGuestExit(null)} disabled={busy}>Cancel</button>
+            <button type="button" className="btn btn-quiet" onClick={() => void go(guestExit, true)} disabled={busy}>
+              {guestExit === "leave-preview" ? "Discard guest access and leave" : "Discard guest access and sign out"}
+            </button>
+          </div>
+        </section>
+      ) : <button type="button" className={pending ? "btn btn-primary" : "btn btn-quiet"} onClick={() => requestExit(pending ?? "signout")} disabled={busy}>
         {pending === "leave-preview" ? "Finish signing out and leave the preview" : pending ? "Finish signing out" : error ? "Try signing out again" : "Sign out"}
-      </button>
-      {preview && pending !== "leave-preview" && (
+      </button>}
+      {preview && !guestExit && pending !== "leave-preview" && (
         <>
-          <button type="button" className="btn btn-quiet" onClick={() => void go(true)} disabled={busy}>
+          <button type="button" className="btn btn-quiet" onClick={() => requestExit("leave-preview")} disabled={busy}>
             {students ? "Sign out and remove the class code from this device" : "Sign out and leave the preview on this device"}
           </button>
           <p className="muted small">
