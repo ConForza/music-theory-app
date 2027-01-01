@@ -529,6 +529,21 @@ describe("Grade 4 lessons teach without repeating themselves", () => {
   });
 });
 
+it("prints every letter on a sounding stave of the frozen Grade 4 chord passages", () => {
+  const items = course.authoredItems("G4-U4-L05");
+  expect(items).toHaveLength(9);
+  for (const item of items) {
+    const score = item.score!;
+    for (const [index, _measure] of score.staves[0]!.music.measures.entries()) {
+      const letter = "ABCD"[index]!;
+      const events = score.staves.flatMap((staff) => staff.music.measures[index]!.events!);
+      expect(events.flatMap((event) => "label" in event && event.label ? [event.label] : []), item.id).toEqual([letter]);
+      expect(events.find((event) => "label" in event && event.label === letter)?.kind).not.toBe("rest");
+      expect(score.textAlternative, item.id).toMatch(new RegExp(`(?:note|chord) marked ${letter}\\b`));
+    }
+  }
+});
+
 describe("Grade 4 authoring is idempotent", () => {
   const root = join(dirname(fileURLToPath(import.meta.url)), "../../../content");
   const files = () => ["path/grade-4.json", "path/grade-5.json", "assessments/grade-4.json", ...readdirSync(join(root, "lessons")).filter((f) => f.startsWith("G4-")).map((f) => `lessons/${f}`)];

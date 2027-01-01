@@ -48,7 +48,7 @@ const lessonText = (id: string): string => {
 };
 const wholeWord = (w: string) => new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}])`, "u");
 
-const REVISED_LESSONS = new Set(["G2-U4-L01", "G2-U5-L02", "G3-U2-E1", "G3-U5-L03", "G4-U3-L04", "G4-U3-L05", "G4-U5-L06", "G5-U1-L03", "G5-U3-L05", "G5-U5-L06"]);
+const REVISED_LESSONS = new Set(["G2-U4-L01", "G2-U5-L02", "G3-U2-E1", "G3-U5-L03", "G4-U3-L04", "G4-U3-L05", "G4-U4-L05", "G4-U5-L06", "G5-U1-L03", "G5-U3-L05", "G5-U5-L06"]);
 const REVISED_TEMPLATES = new Set(["t.g2.minor-facts", "t.g3.upbeat-facts", "t.g5.division-write"]);
 
 describe("history apart from the documented release corrections is unchanged (question identities, lessons, progression)", () => {

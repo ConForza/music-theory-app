@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "lc.G4-U4-L05",
   "lessonId": "G4-U4-L05",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "locale": "en-GB",
   "objective": {
     "statement": "Name the primary chords in a short passage, in a major or minor key.",
@@ -329,7 +329,8 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "C"
                     }
                   ]
                 },
@@ -351,19 +352,20 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "D"
                     }
                   ],
                   "barline": "final"
                 }
               ],
-              "textAlternative": "Bass stave, key signature of 5 flats, 4/4. Bar 1: a chord of 3 notes: in the 1st space; on the 5th line; on the 2nd ledger line above the stave. Bar 2: a chord of 2 notes: on the 3rd line; in the space above the 2nd ledger line above the stave. Bar 3: a chord of 3 notes: on the 1st line; in the space just above the stave; in the space above the 1st ledger line above the stave. Bar 4: a chord of 3 notes: in the space below the 1st ledger line below the stave; on the 5th line; in the space above the 2nd ledger line above the stave.",
+              "textAlternative": "Bass stave, key signature of 5 flats, 4/4. Bar 1: a chord of 3 notes: in the 1st space; on the 5th line; on the 2nd ledger line above the stave. Bar 2: a chord of 2 notes: on the 3rd line; in the space above the 2nd ledger line above the stave. Bar 3: a chord marked C of 3 notes: on the 1st line; in the space just above the stave; in the space above the 1st ledger line above the stave. Bar 4: a chord marked D of 3 notes: in the space below the 1st ledger line below the stave; on the 5th line; in the space above the 2nd ledger line above the stave.",
               "key": "Db major",
               "timeSignature": "4/4"
             }
           }
         ],
-        "textAlternative": "A 4-bar passage in Db major, with one chord in each bar. Treble stave, key signature of 5 flats, 4/4. Bar 1: a note marked A in the 3rd space. Bar 2: a chord marked B of 2 notes: on the 4th line; on the 1st ledger line above the stave. Bar 3: a semibreve rest. Bar 4: a semibreve rest. Bass stave, key signature of 5 flats, 4/4. Bar 1: a chord of 3 notes: in the 1st space; on the 5th line; on the 2nd ledger line above the stave. Bar 2: a chord of 2 notes: on the 3rd line; in the space above the 2nd ledger line above the stave. Bar 3: a chord of 3 notes: on the 1st line; in the space just above the stave; in the space above the 1st ledger line above the stave. Bar 4: a chord of 3 notes: in the space below the 1st ledger line below the stave; on the 5th line; in the space above the 2nd ledger line above the stave."
+        "textAlternative": "A 4-bar passage in Db major, with one chord in each bar. Treble stave, key signature of 5 flats, 4/4. Bar 1: a note marked A in the 3rd space. Bar 2: a chord marked B of 2 notes: on the 4th line; on the 1st ledger line above the stave. Bar 3: a semibreve rest. Bar 4: a semibreve rest. Bass stave, key signature of 5 flats, 4/4. Bar 1: a chord of 3 notes: in the 1st space; on the 5th line; on the 2nd ledger line above the stave. Bar 2: a chord of 2 notes: on the 3rd line; in the space above the 2nd ledger line above the stave. Bar 3: a chord marked C of 3 notes: on the 1st line; in the space just above the stave; in the space above the 1st ledger line above the stave. Bar 4: a chord marked D of 3 notes: in the space below the 1st ledger line below the stave; on the 5th line; in the space above the 2nd ledger line above the stave."
       },
       "answer": {
         "kind": "choice",
@@ -514,7 +516,8 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "A"
                     }
                   ]
                 },
@@ -561,13 +564,13 @@
                   "barline": "final"
                 }
               ],
-              "textAlternative": "Bass stave, key signature of 1 sharp, 4/4. Bar 1: a chord of 3 notes: on the 3rd line; on the 5th line; in the space above the 2nd ledger line above the stave. Bar 2: a chord of 3 notes: on the 1st line; in the space just above the stave; in the space above the 1st ledger line above the stave. Bar 3: a chord of 2 notes: on the 3rd line; in the space above the 2nd ledger line above the stave.",
+              "textAlternative": "Bass stave, key signature of 1 sharp, 4/4. Bar 1: a chord marked A of 3 notes: on the 3rd line; on the 5th line; in the space above the 2nd ledger line above the stave. Bar 2: a chord of 3 notes: on the 1st line; in the space just above the stave; in the space above the 1st ledger line above the stave. Bar 3: a chord of 2 notes: on the 3rd line; in the space above the 2nd ledger line above the stave.",
               "key": "G major",
               "timeSignature": "4/4"
             }
           }
         ],
-        "textAlternative": "A 3-bar passage in G major, with one chord in each bar. Treble stave, key signature of 1 sharp, 4/4. Bar 1: a semibreve rest. Bar 2: a note marked B on the 4th line. Bar 3: a chord marked C of 2 notes: on the 4th line; on the 1st ledger line above the stave. Bass stave, key signature of 1 sharp, 4/4. Bar 1: a chord of 3 notes: on the 3rd line; on the 5th line; in the space above the 2nd ledger line above the stave. Bar 2: a chord of 3 notes: on the 1st line; in the space just above the stave; in the space above the 1st ledger line above the stave. Bar 3: a chord of 2 notes: on the 3rd line; in the space above the 2nd ledger line above the stave."
+        "textAlternative": "A 3-bar passage in G major, with one chord in each bar. Treble stave, key signature of 1 sharp, 4/4. Bar 1: a semibreve rest. Bar 2: a note marked B on the 4th line. Bar 3: a chord marked C of 2 notes: on the 4th line; on the 1st ledger line above the stave. Bass stave, key signature of 1 sharp, 4/4. Bar 1: a chord marked A of 3 notes: on the 3rd line; on the 5th line; in the space above the 2nd ledger line above the stave. Bar 2: a chord of 3 notes: on the 1st line; in the space just above the stave; in the space above the 1st ledger line above the stave. Bar 3: a chord of 2 notes: on the 3rd line; in the space above the 2nd ledger line above the stave."
       },
       "answer": {
         "kind": "composite",
@@ -770,7 +773,8 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "B"
                     }
                   ]
                 },
@@ -793,7 +797,8 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "C"
                     }
                   ]
                 },
@@ -815,19 +820,20 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "D"
                     }
                   ],
                   "barline": "final"
                 }
               ],
-              "textAlternative": "Bass stave, key signature of 5 flats, 4/4. Bar 1: a chord of 3 notes: on the 2nd line; in the space just above the stave; in the space above the 2nd ledger line above the stave. Bar 2: a chord of 3 notes: on the 1st ledger line below the stave; on the 1st line; on the 2nd line. Bar 3: a chord of 3 notes: in the space just below the stave; in the 2nd space; on the 5th line with a natural sign. Bar 4: a chord of 3 notes: on the 2nd line; on the 4th line; in the space above the 1st ledger line above the stave.",
+              "textAlternative": "Bass stave, key signature of 5 flats, 4/4. Bar 1: a chord of 3 notes: on the 2nd line; in the space just above the stave; in the space above the 2nd ledger line above the stave. Bar 2: a chord marked B of 3 notes: on the 1st ledger line below the stave; on the 1st line; on the 2nd line. Bar 3: a chord marked C of 3 notes: in the space just below the stave; in the 2nd space; on the 5th line with a natural sign. Bar 4: a chord marked D of 3 notes: on the 2nd line; on the 4th line; in the space above the 1st ledger line above the stave.",
               "key": "Bb minor",
               "timeSignature": "4/4"
             }
           }
         ],
-        "textAlternative": "A 4-bar passage in Bb minor, harmonic minor, with one chord in each bar. Treble stave, key signature of 5 flats, 4/4. Bar 1: a note marked A on the 4th line. Bar 2: a semibreve rest. Bar 3: a semibreve rest. Bar 4: a semibreve rest. Bass stave, key signature of 5 flats, 4/4. Bar 1: a chord of 3 notes: on the 2nd line; in the space just above the stave; in the space above the 2nd ledger line above the stave. Bar 2: a chord of 3 notes: on the 1st ledger line below the stave; on the 1st line; on the 2nd line. Bar 3: a chord of 3 notes: in the space just below the stave; in the 2nd space; on the 5th line with a natural sign. Bar 4: a chord of 3 notes: on the 2nd line; on the 4th line; in the space above the 1st ledger line above the stave."
+        "textAlternative": "A 4-bar passage in Bb minor, harmonic minor, with one chord in each bar. Treble stave, key signature of 5 flats, 4/4. Bar 1: a note marked A on the 4th line. Bar 2: a semibreve rest. Bar 3: a semibreve rest. Bar 4: a semibreve rest. Bass stave, key signature of 5 flats, 4/4. Bar 1: a chord of 3 notes: on the 2nd line; in the space just above the stave; in the space above the 2nd ledger line above the stave. Bar 2: a chord marked B of 3 notes: on the 1st ledger line below the stave; on the 1st line; on the 2nd line. Bar 3: a chord marked C of 3 notes: in the space just below the stave; in the 2nd space; on the 5th line with a natural sign. Bar 4: a chord marked D of 3 notes: on the 2nd line; on the 4th line; in the space above the 1st ledger line above the stave."
       },
       "answer": {
         "kind": "choice",
@@ -975,7 +981,8 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "A"
                     }
                   ]
                 },
@@ -1000,7 +1007,8 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "B"
                     }
                   ]
                 },
@@ -1023,19 +1031,20 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "C"
                     }
                   ],
                   "barline": "final"
                 }
               ],
-              "textAlternative": "Bass stave, key signature of 3 flats, 4/4. Bar 1: a chord of 4 notes: on the 1st line; on the 2nd line with a natural sign; on the 3rd line; in the space above the 1st ledger line above the stave. Bar 2: a chord of 4 notes: in the space just below the stave; in the 2nd space; on the 5th line; on the 1st ledger line above the stave. Bar 3: a chord of 3 notes: on the 1st line; on the 2nd line with a natural sign; on the 3rd line.",
+              "textAlternative": "Bass stave, key signature of 3 flats, 4/4. Bar 1: a chord marked A of 4 notes: on the 1st line; on the 2nd line with a natural sign; on the 3rd line; in the space above the 1st ledger line above the stave. Bar 2: a chord marked B of 4 notes: in the space just below the stave; in the 2nd space; on the 5th line; on the 1st ledger line above the stave. Bar 3: a chord marked C of 3 notes: on the 1st line; on the 2nd line with a natural sign; on the 3rd line.",
               "key": "C minor",
               "timeSignature": "4/4"
             }
           }
         ],
-        "textAlternative": "A 3-bar passage in C minor, harmonic minor, with one chord in each bar. Treble stave, key signature of 3 flats, 4/4. Bar 1: a semibreve rest. Bar 2: a semibreve rest. Bar 3: a semibreve rest. Bass stave, key signature of 3 flats, 4/4. Bar 1: a chord of 4 notes: on the 1st line; on the 2nd line with a natural sign; on the 3rd line; in the space above the 1st ledger line above the stave. Bar 2: a chord of 4 notes: in the space just below the stave; in the 2nd space; on the 5th line; on the 1st ledger line above the stave. Bar 3: a chord of 3 notes: on the 1st line; on the 2nd line with a natural sign; on the 3rd line."
+        "textAlternative": "A 3-bar passage in C minor, harmonic minor, with one chord in each bar. Treble stave, key signature of 3 flats, 4/4. Bar 1: a semibreve rest. Bar 2: a semibreve rest. Bar 3: a semibreve rest. Bass stave, key signature of 3 flats, 4/4. Bar 1: a chord marked A of 4 notes: on the 1st line; on the 2nd line with a natural sign; on the 3rd line; in the space above the 1st ledger line above the stave. Bar 2: a chord marked B of 4 notes: in the space just below the stave; in the 2nd space; on the 5th line; on the 1st ledger line above the stave. Bar 3: a chord marked C of 3 notes: on the 1st line; on the 2nd line with a natural sign; on the 3rd line."
       },
       "answer": {
         "kind": "composite",
@@ -1219,7 +1228,8 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "A"
                     }
                   ]
                 },
@@ -1241,7 +1251,8 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "B"
                     }
                   ]
                 },
@@ -1285,19 +1296,20 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "D"
                     }
                   ],
                   "barline": "final"
                 }
               ],
-              "textAlternative": "Bass stave, key signature of 2 sharps, 4/4. Bar 1: a chord of 4 notes: on the 1st line; in the 4th space; in the space just above the stave; in the space above the 1st ledger line above the stave. Bar 2: a chord of 3 notes: in the space below the 1st ledger line below the stave; in the space just below the stave; on the 5th line. Bar 3: a chord of 3 notes: on the 5th line; on the 1st ledger line above the stave; on the 2nd ledger line above the stave. Bar 4: a chord of 3 notes: in the space below the 1st ledger line below the stave; on the 5th line; in the space above the 2nd ledger line above the stave.",
+              "textAlternative": "Bass stave, key signature of 2 sharps, 4/4. Bar 1: a chord marked A of 4 notes: on the 1st line; in the 4th space; in the space just above the stave; in the space above the 1st ledger line above the stave. Bar 2: a chord marked B of 3 notes: in the space below the 1st ledger line below the stave; in the space just below the stave; on the 5th line. Bar 3: a chord of 3 notes: on the 5th line; on the 1st ledger line above the stave; on the 2nd ledger line above the stave. Bar 4: a chord marked D of 3 notes: in the space below the 1st ledger line below the stave; on the 5th line; in the space above the 2nd ledger line above the stave.",
               "key": "D major",
               "timeSignature": "4/4"
             }
           }
         ],
-        "textAlternative": "A 4-bar passage in D major, with one chord in each bar. Treble stave, key signature of 2 sharps, 4/4. Bar 1: a semibreve rest. Bar 2: a semibreve rest. Bar 3: a note marked C in the 4th space. Bar 4: a semibreve rest. Bass stave, key signature of 2 sharps, 4/4. Bar 1: a chord of 4 notes: on the 1st line; in the 4th space; in the space just above the stave; in the space above the 1st ledger line above the stave. Bar 2: a chord of 3 notes: in the space below the 1st ledger line below the stave; in the space just below the stave; on the 5th line. Bar 3: a chord of 3 notes: on the 5th line; on the 1st ledger line above the stave; on the 2nd ledger line above the stave. Bar 4: a chord of 3 notes: in the space below the 1st ledger line below the stave; on the 5th line; in the space above the 2nd ledger line above the stave."
+        "textAlternative": "A 4-bar passage in D major, with one chord in each bar. Treble stave, key signature of 2 sharps, 4/4. Bar 1: a semibreve rest. Bar 2: a semibreve rest. Bar 3: a note marked C in the 4th space. Bar 4: a semibreve rest. Bass stave, key signature of 2 sharps, 4/4. Bar 1: a chord marked A of 4 notes: on the 1st line; in the 4th space; in the space just above the stave; in the space above the 1st ledger line above the stave. Bar 2: a chord marked B of 3 notes: in the space below the 1st ledger line below the stave; in the space just below the stave; on the 5th line. Bar 3: a chord of 3 notes: on the 5th line; on the 1st ledger line above the stave; on the 2nd ledger line above the stave. Bar 4: a chord marked D of 3 notes: in the space below the 1st ledger line below the stave; on the 5th line; in the space above the 2nd ledger line above the stave."
       },
       "answer": {
         "kind": "choice",
@@ -1459,7 +1471,8 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "B"
                     }
                   ]
                 },
@@ -1484,19 +1497,20 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "C"
                     }
                   ],
                   "barline": "final"
                 }
               ],
-              "textAlternative": "Bass stave, key signature of 5 flats, 4/4. Bar 1: a chord of 2 notes: on the 5th line; on the 2nd ledger line above the stave. Bar 2: a chord of 3 notes: in the space below the 1st ledger line below the stave; on the 4th line; on the 5th line. Bar 3: a chord of 4 notes: in the 1st space; in the 2nd space; in the 3rd space; on the 2nd ledger line above the stave.",
+              "textAlternative": "Bass stave, key signature of 5 flats, 4/4. Bar 1: a chord of 2 notes: on the 5th line; on the 2nd ledger line above the stave. Bar 2: a chord marked B of 3 notes: in the space below the 1st ledger line below the stave; on the 4th line; on the 5th line. Bar 3: a chord marked C of 4 notes: in the 1st space; in the 2nd space; in the 3rd space; on the 2nd ledger line above the stave.",
               "key": "Db major",
               "timeSignature": "4/4"
             }
           }
         ],
-        "textAlternative": "A 3-bar passage in Db major, with one chord in each bar. Treble stave, key signature of 5 flats, 4/4. Bar 1: a note marked A in the 3rd space. Bar 2: a semibreve rest. Bar 3: a semibreve rest. Bass stave, key signature of 5 flats, 4/4. Bar 1: a chord of 2 notes: on the 5th line; on the 2nd ledger line above the stave. Bar 2: a chord of 3 notes: in the space below the 1st ledger line below the stave; on the 4th line; on the 5th line. Bar 3: a chord of 4 notes: in the 1st space; in the 2nd space; in the 3rd space; on the 2nd ledger line above the stave."
+        "textAlternative": "A 3-bar passage in Db major, with one chord in each bar. Treble stave, key signature of 5 flats, 4/4. Bar 1: a note marked A in the 3rd space. Bar 2: a semibreve rest. Bar 3: a semibreve rest. Bass stave, key signature of 5 flats, 4/4. Bar 1: a chord of 2 notes: on the 5th line; on the 2nd ledger line above the stave. Bar 2: a chord marked B of 3 notes: in the space below the 1st ledger line below the stave; on the 4th line; on the 5th line. Bar 3: a chord marked C of 4 notes: in the 1st space; in the 2nd space; in the 3rd space; on the 2nd ledger line above the stave."
       },
       "answer": {
         "kind": "composite",
@@ -1677,7 +1691,8 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "A"
                     }
                   ]
                 },
@@ -1746,19 +1761,20 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "D"
                     }
                   ],
                   "barline": "final"
                 }
               ],
-              "textAlternative": "Bass stave, key signature of 2 sharps, 4/4. Bar 1: a chord of 3 notes: on the 1st line; on the 3rd line; in the space just above the stave. Bar 2: a chord of 3 notes: in the 1st space; in the 3rd space; on the 2nd ledger line above the stave. Bar 3: a chord of 3 notes: in the space below the 1st ledger line below the stave; on the 5th line; in the space above the 2nd ledger line above the stave. Bar 4: a chord of 4 notes: on the 1st line; on the 3rd line; in the space just above the stave; in the space above the 1st ledger line above the stave.",
+              "textAlternative": "Bass stave, key signature of 2 sharps, 4/4. Bar 1: a chord marked A of 3 notes: on the 1st line; on the 3rd line; in the space just above the stave. Bar 2: a chord of 3 notes: in the 1st space; in the 3rd space; on the 2nd ledger line above the stave. Bar 3: a chord of 3 notes: in the space below the 1st ledger line below the stave; on the 5th line; in the space above the 2nd ledger line above the stave. Bar 4: a chord marked D of 4 notes: on the 1st line; on the 3rd line; in the space just above the stave; in the space above the 1st ledger line above the stave.",
               "key": "D major",
               "timeSignature": "4/4"
             }
           }
         ],
-        "textAlternative": "A 4-bar passage in D major, with one chord in each bar. Treble stave, key signature of 2 sharps, 4/4. Bar 1: a semibreve rest. Bar 2: a note marked B in the 3rd space. Bar 3: a note marked C on the 4th line. Bar 4: a semibreve rest. Bass stave, key signature of 2 sharps, 4/4. Bar 1: a chord of 3 notes: on the 1st line; on the 3rd line; in the space just above the stave. Bar 2: a chord of 3 notes: in the 1st space; in the 3rd space; on the 2nd ledger line above the stave. Bar 3: a chord of 3 notes: in the space below the 1st ledger line below the stave; on the 5th line; in the space above the 2nd ledger line above the stave. Bar 4: a chord of 4 notes: on the 1st line; on the 3rd line; in the space just above the stave; in the space above the 1st ledger line above the stave."
+        "textAlternative": "A 4-bar passage in D major, with one chord in each bar. Treble stave, key signature of 2 sharps, 4/4. Bar 1: a semibreve rest. Bar 2: a note marked B in the 3rd space. Bar 3: a note marked C on the 4th line. Bar 4: a semibreve rest. Bass stave, key signature of 2 sharps, 4/4. Bar 1: a chord marked A of 3 notes: on the 1st line; on the 3rd line; in the space just above the stave. Bar 2: a chord of 3 notes: in the 1st space; in the 3rd space; on the 2nd ledger line above the stave. Bar 3: a chord of 3 notes: in the space below the 1st ledger line below the stave; on the 5th line; in the space above the 2nd ledger line above the stave. Bar 4: a chord marked D of 4 notes: on the 1st line; on the 3rd line; in the space just above the stave; in the space above the 1st ledger line above the stave."
       },
       "answer": {
         "kind": "choice",
@@ -1902,7 +1918,8 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "A"
                     }
                   ]
                 },
@@ -1947,19 +1964,20 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "C"
                     }
                   ],
                   "barline": "final"
                 }
               ],
-              "textAlternative": "Bass stave, key signature of 3 sharps, 4/4. Bar 1: a chord of 3 notes: in the 2nd space; in the 4th space; on the 2nd ledger line above the stave with a sharp sign. Bar 2: a chord of 2 notes: in the space just above the stave; in the space above the 2nd ledger line above the stave. Bar 3: a chord of 4 notes: on the 2nd ledger line below the stave; on the 1st line; in the 2nd space; in the 3rd space with a sharp sign.",
+              "textAlternative": "Bass stave, key signature of 3 sharps, 4/4. Bar 1: a chord marked A of 3 notes: in the 2nd space; in the 4th space; on the 2nd ledger line above the stave with a sharp sign. Bar 2: a chord of 2 notes: in the space just above the stave; in the space above the 2nd ledger line above the stave. Bar 3: a chord marked C of 4 notes: on the 2nd ledger line below the stave; on the 1st line; in the 2nd space; in the 3rd space with a sharp sign.",
               "key": "F# minor",
               "timeSignature": "4/4"
             }
           }
         ],
-        "textAlternative": "A 3-bar passage in F# minor, harmonic minor, with one chord in each bar. Treble stave, key signature of 3 sharps, 4/4. Bar 1: a semibreve rest. Bar 2: a note marked B on the 4th line. Bar 3: a semibreve rest. Bass stave, key signature of 3 sharps, 4/4. Bar 1: a chord of 3 notes: in the 2nd space; in the 4th space; on the 2nd ledger line above the stave with a sharp sign. Bar 2: a chord of 2 notes: in the space just above the stave; in the space above the 2nd ledger line above the stave. Bar 3: a chord of 4 notes: on the 2nd ledger line below the stave; on the 1st line; in the 2nd space; in the 3rd space with a sharp sign."
+        "textAlternative": "A 3-bar passage in F# minor, harmonic minor, with one chord in each bar. Treble stave, key signature of 3 sharps, 4/4. Bar 1: a semibreve rest. Bar 2: a note marked B on the 4th line. Bar 3: a semibreve rest. Bass stave, key signature of 3 sharps, 4/4. Bar 1: a chord marked A of 3 notes: in the 2nd space; in the 4th space; on the 2nd ledger line above the stave with a sharp sign. Bar 2: a chord of 2 notes: in the space just above the stave; in the space above the 2nd ledger line above the stave. Bar 3: a chord marked C of 4 notes: on the 2nd ledger line below the stave; on the 1st line; in the 2nd space; in the 3rd space with a sharp sign."
       },
       "answer": {
         "kind": "composite",
@@ -2141,7 +2159,8 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "A"
                     }
                   ]
                 },
@@ -2163,7 +2182,8 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "B"
                     }
                   ]
                 },
@@ -2188,7 +2208,8 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "C"
                     }
                   ]
                 },
@@ -2210,19 +2231,20 @@
                       "duration": {
                         "value": "semibreve",
                         "dots": 0
-                      }
+                      },
+                      "label": "D"
                     }
                   ],
                   "barline": "final"
                 }
               ],
-              "textAlternative": "Bass stave, key signature of 1 sharp, 4/4. Bar 1: a chord of 4 notes: on the 2nd ledger line below the stave; on the 1st line; in the 3rd space; on the 1st ledger line above the stave. Bar 2: a chord of 3 notes: on the 3rd line; on the 5th line; in the space above the 2nd ledger line above the stave. Bar 3: a chord of 4 notes: on the 2nd ledger line below the stave; in the 2nd space; in the 4th space; on the 2nd ledger line above the stave. Bar 4: a chord of 3 notes: on the 1st line; on the 3rd line; in the space just above the stave.",
+              "textAlternative": "Bass stave, key signature of 1 sharp, 4/4. Bar 1: a chord marked A of 4 notes: on the 2nd ledger line below the stave; on the 1st line; in the 3rd space; on the 1st ledger line above the stave. Bar 2: a chord marked B of 3 notes: on the 3rd line; on the 5th line; in the space above the 2nd ledger line above the stave. Bar 3: a chord marked C of 4 notes: on the 2nd ledger line below the stave; in the 2nd space; in the 4th space; on the 2nd ledger line above the stave. Bar 4: a chord marked D of 3 notes: on the 1st line; on the 3rd line; in the space just above the stave.",
               "key": "G major",
               "timeSignature": "4/4"
             }
           }
         ],
-        "textAlternative": "A 4-bar passage in G major, with one chord in each bar. Treble stave, key signature of 1 sharp, 4/4. Bar 1: a semibreve rest. Bar 2: a semibreve rest. Bar 3: a semibreve rest. Bar 4: a semibreve rest. Bass stave, key signature of 1 sharp, 4/4. Bar 1: a chord of 4 notes: on the 2nd ledger line below the stave; on the 1st line; in the 3rd space; on the 1st ledger line above the stave. Bar 2: a chord of 3 notes: on the 3rd line; on the 5th line; in the space above the 2nd ledger line above the stave. Bar 3: a chord of 4 notes: on the 2nd ledger line below the stave; in the 2nd space; in the 4th space; on the 2nd ledger line above the stave. Bar 4: a chord of 3 notes: on the 1st line; on the 3rd line; in the space just above the stave."
+        "textAlternative": "A 4-bar passage in G major, with one chord in each bar. Treble stave, key signature of 1 sharp, 4/4. Bar 1: a semibreve rest. Bar 2: a semibreve rest. Bar 3: a semibreve rest. Bar 4: a semibreve rest. Bass stave, key signature of 1 sharp, 4/4. Bar 1: a chord marked A of 4 notes: on the 2nd ledger line below the stave; on the 1st line; in the 3rd space; on the 1st ledger line above the stave. Bar 2: a chord marked B of 3 notes: on the 3rd line; on the 5th line; in the space above the 2nd ledger line above the stave. Bar 3: a chord marked C of 4 notes: on the 2nd ledger line below the stave; in the 2nd space; in the 4th space; on the 2nd ledger line above the stave. Bar 4: a chord marked D of 3 notes: on the 1st line; on the 3rd line; in the space just above the stave."
       },
       "answer": {
         "kind": "choice",

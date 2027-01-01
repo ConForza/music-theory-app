@@ -46,7 +46,7 @@ const items = everyItem();
 const revisedTemplates = new Set(["t.g4.degree-name", "t.g4.chord-in-passage", "t.g4.chord-passage-pick",
   "t.g2.melody", "t.g2.melodic-preview", "t.g2.minor-facts", "t.g3.melody", "t.g3.upbeat-facts",
   "t.g4.chromatic-scale", "t.g4.chromatic-judge", "t.g5.division-write"]);
-const revisedLessons = new Set(["G2-U4-L01", "G2-U5-L02", "G3-U2-E1", "G3-U5-L03", "G4-U3-L04", "G4-U3-L05", "G4-U5-L06", "G5-U1-L03", "G5-U3-L05", "G5-U5-L06"]);
+const revisedLessons = new Set(["G2-U4-L01", "G2-U5-L02", "G3-U2-E1", "G3-U5-L03", "G4-U3-L04", "G4-U3-L05", "G4-U4-L05", "G4-U5-L06", "G5-U1-L03", "G5-U3-L05", "G5-U5-L06"]);
 
 describe("question identity is unchanged by the wording audit", () => {
   it("every binding and every lesson file has the identity digest it had before", () => {
