@@ -234,7 +234,10 @@ describe("P1b: an operation begun for one learner is never sent, or retried, as 
     const outcome = sent.then(() => "sent", (e: ApiFailure) => e.code);
     await waitFor(() => expect(h.calls.filter((c) => /POST .*\/attempts/.test(c))).toHaveLength(1));
     // the learner changes (A leaves, B signs in) while that retry is pending, as with SPA navigation
-    await act(async () => probe().setMe(null));
+    await act(async () => {
+      await fixtureAuth.logout();
+      probe().setMe(null);
+    });
     await act(async () => probe().setMe(await fixtureAuth.login(creds(BEN))));
     await act(async () => void (await new Promise((r) => setTimeout(r, 1500)))); // longer than the retry backoff
     expect(await outcome).toBe("aborted");
