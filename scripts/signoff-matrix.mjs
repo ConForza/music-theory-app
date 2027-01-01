@@ -314,7 +314,7 @@ const tally = (rows) => ["a", "b", "c"].map((c) => `${c.toUpperCase()}=${rows.fi
 function mdOutcomes() {
   const lines = [
     HEADER("Statuses describe the amount of existing evidence only; they are not approvals."),
-    "# Outcome evidence matrix (80 syllabus outcome records)",
+    `# Outcome evidence matrix (${orows.length} syllabus outcome records)`,
     "",
     `Release metadata: status \`${release.status}\`, teacherReview \`${release.teacherReview.status}\`, publishedAt \`${release.publishedAt}\`. Every outcome is \`teacherReview: pending\` (${outcomes.filter((o) => o.teacherReview === "pending").length} of ${outcomes.length}); nothing here changes that.`,
     "",
@@ -332,7 +332,7 @@ function mdOutcomes() {
 function mdTemplates() {
   const lines = [
     HEADER("Statuses describe the amount of existing evidence only; they are not approvals."),
-    "# Template evidence matrix (245 exercise template records)",
+    `# Template evidence matrix (${trows.length} exercise template records)`,
     "",
     `Every template is \`qa.status: ${[...new Set(trows.map((r) => r.qaStatus))].join(", ")}\` with \`reviewedBy: null\`; nothing here changes that.`,
     "",
