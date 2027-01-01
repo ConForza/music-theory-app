@@ -1,4 +1,4 @@
-import type { Measure, NotationFragment, NotationEvent } from "../schema.ts";
+import type { NotationEvent, NotationFragment } from "../schema.ts";
 import type { SyllabusMark } from "./syllabus-terms.ts";
 
 type Note = Extract<NotationEvent, { kind: "note" }>;
