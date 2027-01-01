@@ -43,7 +43,7 @@ describe("the whole of Grade 5 is playable", () => {
     expect([count("lesson"), count("practice"), count("review"), count("unit_challenge"), count("grade_assessment"), count("enrichment")]).toEqual([31, 5, 5, 5, 1, 4]);
     expect(G5.filter((n) => n.type === "lesson").every((n) => course.lesson(n.id))).toBe(true);
     expect(G5.filter((n) => SESSION.includes(n.type)).every((n) => course.sessionKind(n.id))).toBe(true);
-    // exactly the four enrichment nodes are optional; the other 42 are required
+    // exactly the four enrichment nodes are optional; the other 47 are required
     expect(G5.filter((n) => n.optional).map((n) => n.id).sort()).toEqual(["G5-U1-E1", "G5-U4-E1", "G5-U4-E2", "G5-U5-E1"]);
     expect(G5.filter((n) => !n.optional)).toHaveLength(47);
   });

@@ -251,7 +251,7 @@ await test("complete progression to the Grade 4 assessment: below the pass mark 
   await shot(page, "g4-12-assessment-passed");
   const prog = await get(page, "/api/progress");
   assert.equal(prog.nodes["G4-A"].state, "completed");
-  assert.equal(prog.grades.find((g) => g.grade === 4).completedNodes, 42);
+  assert.equal(prog.grades.find((g) => g.grade === 4).completedNodes, g4.requiredNodes);
   assert.equal((await get(page, "/api/achievements")).achievements.find((b) => b.id === "g4.grade-complete").earned, true);
   const results = (await get(page, "/api/results")).results.filter((r) => r.nodeId === "G4-A");
   assert.deepEqual(results.map((r) => r.passed).sort(), [false, true], "both results are recorded; the retake did not overwrite the first");

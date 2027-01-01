@@ -208,7 +208,7 @@ await test("complete progression to the Grade 2 assessment: below the pass mark 
   await shot(page, "g2-12-assessment-passed");
   const prog = await get(page, "/api/progress");
   assert.equal(prog.nodes["G2-A"].state, "completed");
-  assert.equal(prog.grades.find((g) => g.grade === 2).completedNodes, 44);
+  assert.equal(prog.grades.find((g) => g.grade === 2).completedNodes, g2.requiredNodes);
   assert.equal((await get(page, "/api/achievements")).achievements.find((b) => b.id === "g2.grade-complete").earned, true);
   // the preview is optional: still not completed, playable now, and it changes nothing about the grade
   assert.notEqual(prog.nodes["G2-U4-E1"].state, "completed");
