@@ -970,9 +970,9 @@ const scoreObservation: Gen = (c) => {
   if (!ts) return null;
   const clef = clefOf(c);
   const metre = music.classifyTimeSignature(ts);
-  const { bottom } = music.parseTimeSignature(ts);
-  const beats = metre.beats;
+  const { top, bottom } = music.parseTimeSignature(ts);
   const compound = metre.metre === "compound";
+  const beats = compound ? top / 3 : top;
   const triplet = c.template.id === "t.g2.melody" && bottom === 4 && (c.scope.tuplets ?? []).includes("triplet");
   const beatValue = compound || bottom === 4 ? "crotchet" : bottom === 8 ? "quaver" : "minim";
   const split = compound || triplet;
