@@ -2,6 +2,10 @@
  * Brief 10: practice examinations end to end on the real course: coverage and variation, marking, timed and untimed behaviour,
  * independence from hints and coaching, persistence, duplicate protection, interruption and isolation between accounts.
  */
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { openDb } from "../src/db.ts";
 import { canonicalResponse, gradeItem, wrongResponse } from "@mtp/engine";
 import { beforeAll, describe, expect, it } from "vitest";
 import { DEFAULT_PREP, type PrepConfig } from "../src/prep-config.ts";
@@ -370,27 +374,37 @@ describe("technical review: placement start, admission, resume", () => {
 
 describe("practice mode is for learning and never becomes independent evidence", () => {
   it("D02: every saved practice miss has the same feedback when retried after restart", async () => {
-    const { db, app } = boot();
-    const { c, userId } = await learner(app);
-    const start = await c.post("/api/exams/1/start", { mode: "practice", seed: 111 });
-    const id = start.body.id as string;
-    const target = app.prep.internalItems(userId, id)[0]!;
-    const wrong = wrongResponse(course.ix, target.item, target.scope);
-    expect(wrong).not.toBeNull();
-    const endpoint = `/api/prep/attempts/${id}/answers`;
-    const sent = [];
-    for (let n = 1; n <= 3; n++) {
-      const body = { attemptId: cmd(), itemId: target.item.id, response: wrong };
-      const ack = await c.post(endpoint, body);
-      expect(ack.body).toMatchObject({ correct: false, replayed: false, attemptNumber: n });
-      sent.push({ body, result: ack.body });
+    const directory = mkdtempSync(join(tmpdir(), "mtp-practice-retry-"));
+    const path = join(directory, "practice.sqlite");
+    let db = openDb(path);
+    try {
+      const { app } = boot({ db });
+      const { c, userId } = await learner(app);
+      const start = await c.post("/api/exams/1/start", { mode: "practice", seed: 111 });
+      const id = start.body.id as string;
+      const target = app.prep.internalItems(userId, id)[0]!;
+      const wrong = wrongResponse(course.ix, target.item, target.scope);
+      expect(wrong).not.toBeNull();
+      const endpoint = `/api/prep/attempts/${id}/answers`;
+      const sent = [];
+      for (let n = 1; n <= 3; n++) {
+        const body = { attemptId: cmd(), itemId: target.item.id, response: wrong };
+        const ack = await c.post(endpoint, body);
+        expect(ack.body).toMatchObject({ correct: false, replayed: false, attemptNumber: n });
+        sent.push({ body, result: ack.body });
+      }
+      expect(sent[2]!.result.solution).toBeTruthy();
+      db.close();
+      db = openDb(path);
+      const restarted = boot({ db });
+      const resumed = new Client(restarted.app);
+      resumed.cookie = c.cookie;
+      for (const { body, result } of sent) expect((await resumed.post(endpoint, body)).body).toEqual({ ...result, replayed: true });
+      expect(db.prepare("SELECT COUNT(*) AS n FROM prep_responses WHERE attempt_id = ?").get(id)).toEqual({ n: 3 });
+    } finally {
+      db.close();
+      rmSync(directory, { recursive: true, force: true });
     }
-    expect(sent[2]!.result.solution).toBeTruthy();
-    const restarted = boot({ db });
-    const resumed = new Client(restarted.app);
-    resumed.cookie = c.cookie;
-    for (const { body, result } of sent) expect((await resumed.post(endpoint, body)).body).toEqual({ ...result, replayed: true });
-    expect(db.prepare("SELECT COUNT(*) AS n FROM prep_responses WHERE attempt_id = ?").get(id)).toEqual({ n: 3 });
   }, 90_000);
 
   it("gives hints and immediate feedback; its score and levels are labelled as practice and add nothing to readiness", async () => {
