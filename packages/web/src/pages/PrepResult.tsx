@@ -82,13 +82,13 @@ function ExamResult({ result, summary: s, readiness }: { result: Result; summary
 
       <section aria-labelledby="out-h">
         <h2 id="out-h">By syllabus outcome</h2>
-        <p className="muted small">{mock ? "Each outcome had two questions. Right both times means both were right on your own. With only two questions an outcome can look better or worse than it is, so treat each as a pointer, not a verdict." : "Practice-mode levels: your first try, with any hints you used."}</p>
+        <p className="muted small">{mock ? "Topics have different numbers of questions. Earlier learning may have just one question per topic. Use the counts to decide what to revisit." : "Practice-mode levels: your first try, with any hints you used."}</p>
         <ul className="plain concept-list" data-testid="outcomes">
           {s.outcomes.map((o) => {
             const level = mock ? o.level : o.practiceLevel;
             return (
               <li key={o.outcomeId} className="concept-row" data-outcome={o.outcomeId} data-level={level}>
-                <div className="concept-head"><strong>{o.statement}</strong><Level level={level} /></div>
+                <div className="concept-head"><strong>{o.statement}</strong><Level level={level} label={level === "developing" && o.asked === 1 && (mock ? o.independentCorrect : o.correct) === 1 ? "Correct on this sample" : undefined} /></div>
                 <p className="muted small">{mock ? `${o.independentCorrect} of ${o.independentAsked} right on your own` : `${o.correct} of ${o.asked} right first try`}</p>
                 {["needs_review", "developing"].includes(level) && o.revisit[0] && <p className="small"><Link to={`/lesson/${o.revisit[0]}`}>Revisit: {title(o.revisit[0])}</Link></p>}
               </li>

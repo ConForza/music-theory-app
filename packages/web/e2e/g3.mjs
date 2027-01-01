@@ -149,8 +149,8 @@ for (const [lesson, label] of [["G3-U2-L02", "beaming demisemiquavers"], ["G3-U3
 for (const unit of ["G3-U2", "G3-U3", "G3-U4", "G3-U5"]) {
   await test(`practice in the browser: ${unit}`, async () => {
     const { ctx, page, userId } = await grade3Learner(profiles.desktop);
-    const last = G3.filter((n) => n.unitId === unit && n.type === "lesson").at(-1).id;
-    await finishViaApi(S, page, userId, last);
+    const practice = S.course.ix.nodeById.get(`${unit}-P1`);
+    for (const prerequisite of practice.resolvedUnlockAfter) await finishViaApi(S, page, userId, prerequisite);
     await playNodeInBrowser(page, S, userId, `${unit}-P1`);
     await page.getByRole("heading", { name: "Practice complete" }).waitFor();
     await noOverflow(page, `${unit} practice done`);

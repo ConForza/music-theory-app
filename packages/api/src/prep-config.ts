@@ -53,7 +53,7 @@ export interface PrepConfig {
     window: number;
     /** Qualifying attempts needed before "Consistently secure" can be shown. */
     minAttemptsForOnTrack: number;
-    /** An outcome with this share of its independent questions right is "Right both times" (needs at least two). */
+    /** An outcome with this share of its independent questions right is strong on the sample (needs at least two). */
     outcomeMasteredRatio: number;
   };
   revision: {

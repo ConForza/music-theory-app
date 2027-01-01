@@ -203,7 +203,9 @@ describe("generation fingerprints", () => {
         others++;
       }
     }
-    expect(others).toBeGreaterThan(230);
+    const unchanged = [...ix.templates.values()].filter((t) => !TEMPLATE_REVISIONS[t.id] && !music.isBookTemplate(t.id));
+    expect(others).toBe(unchanged.length);
+    expect(others).toBeGreaterThan(200);
   });
 });
 

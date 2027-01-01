@@ -353,9 +353,17 @@ describe("Opus review: credit, wording and coverage", () => {
     expect(seen).toBeGreaterThan(0);
   }, 600_000);
 
-  it("Grade 3 terms evidence is the six new terms only, in lessons, practice, review, challenge and assessment", () => {
+  it("Grade 3 terms cover the established six terms and the syllabus lesson adds con forza", () => {
     const six = ["andantino", "prestissimo", "tempo-primo", "espressivo", "sostenuto", "con-moto"];
-    for (const n of G3.filter((x) => x.type === "lesson")) for (const it of course.authoredItems(n.id)) if (it.templateId === "t.g3.terms" || it.templateId === "t.g3.term-use") expect(six, `${n.id} ${it.id}`).toContain((it.answer as { correctOptionIds: string[] }).correctOptionIds[0]);
+    for (const n of G3.filter((x) => x.type === "lesson")) {
+      for (const it of course.authoredItems(n.id)) {
+        if (!["t.g3.terms", "t.g3.term-use"].includes(it.templateId)) continue;
+        if (it.id === "i.g3-u5-l03.syllabus-term-1" && it.answer.kind === "choice") {
+          const answer = it.answer;
+          expect(answer.options.find((o) => answer.correctOptionIds.includes(o.id))?.label).toBe("With force");
+        } else expect(six, `${n.id} ${it.id}`).toContain((it.answer as { correctOptionIds: string[] }).correctOptionIds[0]);
+      }
+    }
     let seen = 0;
     for (const { nodeId, it } of generated(["G3-U5-P1", "G3-U5-C", "G3-U5-R1", "G3-A"], "T")) {
       if (!["t.g3.terms", "t.g3.term-use"].includes(it.item.templateId)) continue;

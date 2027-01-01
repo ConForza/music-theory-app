@@ -214,7 +214,7 @@ export function recommendPlacement(results: StageResult[], cfg: PrepConfig): Pla
 // ---- results and readiness ----------------------------------------------------------------------------------------------
 
 export type OutcomeLevel = "mastered" | "developing" | "needs_review" | "not_assessed";
-export const LEVEL_LABEL: Record<OutcomeLevel, string> = { mastered: "Right both times", developing: "Developing", needs_review: "Needs review", not_assessed: "Not yet assessed" };
+export const LEVEL_LABEL: Record<OutcomeLevel, string> = { mastered: "Strong on this sample", developing: "Developing", needs_review: "Needs review", not_assessed: "Not yet assessed" };
 
 /**
  * One outcome in one attempt. Only INDEPENDENT answers (mock mode, no hints, a question not previously seen with help) count: a

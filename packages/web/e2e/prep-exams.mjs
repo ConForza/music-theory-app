@@ -75,8 +75,14 @@ for (const grade of [1, 2, 3, 4, 5]) {
     // outcomes, levels and an estimate that is cautious after a single attempt
     assert.equal(await page.getByTestId("outcomes").locator("li").count(), bp.sections.filter((s) => s.outcomeId).length);
     assert.ok((await page.locator('[data-level="needs_review"]').count()) + (await page.locator('[data-level="developing"]').count()) >= 1, "the outcome answered wrongly is flagged");
-    // every wrong answer lowers at most one outcome below Mastered
-    assert.ok((await page.locator('[data-level="mastered"]').count()) >= bp.sections.filter((s) => s.outcomeId).length - wrongSent);
+    // A cumulative section has one question. Its result gives feedback without earning the stronger two-question classification.
+    const wrongIds = new Set(S.db.prepare("SELECT item_id FROM prep_responses WHERE user_id = ? AND attempt_id = ? AND correct = 0").all(userId, id).map((row) => row.item_id));
+    const wrongOutcomes = new Set(S.app.prep.internalItems(userId, id).filter(({ planned }) => wrongIds.has(planned.itemId)).map(({ planned }) => planned.outcomeId));
+    for (const section of bp.sections.filter((s) => s.outcomeId && !wrongOutcomes.has(s.outcomeId))) {
+      const outcome = page.locator(`[data-outcome="${section.outcomeId}"]`);
+      assert.equal(await outcome.getAttribute("data-level"), section.itemCount === 1 ? "developing" : "mastered");
+      if (section.itemCount === 1) await outcome.getByText("Correct on this sample").waitFor();
+    }
     // The readiness release gate is OFF by default: the score and the independent percentage stay, no classification is shown.
     assert.equal(await page.getByTestId("readiness").count(), 0, "no readiness classification while the gate is off");
     await page.getByTestId("readiness-gated").waitFor();

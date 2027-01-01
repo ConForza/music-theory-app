@@ -177,7 +177,7 @@ describe("the new lessons teach before they ask", () => {
     expect(lessons).toHaveLength(11);
     for (const { l, raw } of lessons) {
       const lesson = course.lesson(l.node)!;
-      expect(lesson.objective.successCriteria.length, l.node).toBe(3);
+      expect(lesson.objective.successCriteria.length, l.node).toBe(l.node === "G4-U5-L06" ? 4 : 3);
       expect(lesson.explanation.length, l.node).toBeGreaterThanOrEqual(4);
       expect(lesson.explanation.some((b) => b.kind === "notation"), `${l.node} shows notation`).toBe(true);
       expect(lesson.demonstration.steps.length, l.node).toBeGreaterThanOrEqual(3);
@@ -192,7 +192,8 @@ describe("the new lessons teach before they ask", () => {
 
   it("asks about every term of the lesson at least once in an independent step, and never about another lesson's term", () => {
     for (const { l, raw } of lessons) {
-      const targets = raw.independent.map((i) => (i.answer as { correctOptionIds: string[] }).correctOptionIds[0]!);
+      const bookQuestions = raw.independent.filter((i) => !i.id.includes(".syllabus-term-"));
+      const targets = bookQuestions.map((i) => (i.answer as { correctOptionIds: string[] }).correctOptionIds[0]!);
       for (const id of l.termIds) expect(targets, `${l.node} never asks ${id}`).toContain(id);
       for (const t of [...targets, ...raw.guided.map((i) => (i.answer as { correctOptionIds: string[] }).correctOptionIds[0]!)]) expect(l.termIds, l.node).toContain(t);
     }
@@ -214,7 +215,7 @@ describe("the new lessons teach before they ask", () => {
   it("shows only taught words in the options of every lesson question", () => {
     const old = new Map([...music.TERMS, ...music.TERMS_G4].map((t) => [t.id, t as { firstGrade?: number }]));
     for (const { l, i, raw } of lessons) {
-      for (const it of [...raw.guided, ...raw.independent]) {
+      for (const it of [...raw.guided, ...raw.independent].filter((i) => !i.id.includes(".syllabus-term-"))) {
         for (const o of (it.answer as { options: Array<{ id: string }> }).options) {
           const at = music.BOOK_LESSONS.findIndex((x) => x.termIds.includes(o.id));
           if (at >= 0) expect(at, `${l.node}: ${o.id} in “${it.prompt}”`).toBeLessThanOrEqual(i);
