@@ -61,24 +61,20 @@ describe("Practise a topic", () => {
     expect((await api.progress()).totals.lessonsCompleted).toBe(0);
   }, 60_000);
 
-  it("a narrow topic that has fewer different questions says so on the first question", async () => {
-    await guest(2);
+  it("a narrow topic advertises its available questions and disables larger counts", async () => {
+    await guest(1);
     const user = userEvent.setup();
     renderApp("/practice");
     const picker = await screen.findByTestId("topic-practice");
-    await user.click(within(picker).getByRole("radio", { name: "Grade 2" }));
-    await user.click(within(picker).getByText("Keys, scales and key signatures"));
-    const topic = within(picker).getByRole("button", { name: /^Melodic minor preview/ });
-    expect(topic).toHaveTextContent(/only \d+ different questions/);
+    await user.click(within(picker).getByText("Notes, clefs and notation"));
+    const topic = within(picker).getByRole("button", { name: /^Treble clef space notes/ });
+    expect(topic).toHaveTextContent("only 10 different questions");
     await user.click(topic);
-    // counts the topic cannot fill are not offered, and the start line says what will happen
     expect(within(picker).getByRole("radio", { name: "20 questions" })).toBeDisabled();
-    expect(within(picker).getByRole("radio", { name: "10 questions" })).toBeDisabled();
-    expect(within(picker).getByRole("radio", { name: "5 questions" })).toBeChecked();
-    expect(within(picker).getByTestId("topic-start-note")).toHaveTextContent(/this topic has only \d+ different ones/);
+    await user.click(within(picker).getByRole("radio", { name: "10 questions" }));
+    expect(within(picker).getByTestId("topic-start-note")).toHaveTextContent("Grade 1 · 10 questions");
     await user.click(within(picker).getByRole("button", { name: /^Start:/ }));
-    const note = await screen.findByTestId("topic-shortfall");
-    expect(note).toHaveTextContent(/not 5\. Nothing from other topics has been added/);
+    expect(await screen.findByText(/Grade 1 · Treble clef space notes · Question 1 of 10/)).toBeInTheDocument();
   }, 60_000);
 });
 

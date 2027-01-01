@@ -143,7 +143,7 @@ for (const g of grades) {
     exercises: lessonBindings(l),
     optional: false,
     estimatedMinutes: 6,
-    contentVersion: 1,
+    contentVersion: keep.get(l.node)?.contentVersion ?? 1,
     contentStatus: "draft",
     bookSectionIds: [SECTION[g]],
     // The first new lesson of Grades 3 and 4 also waits for the last new lesson of the grade before: its questions show that grade's new words as wrong
@@ -205,7 +205,7 @@ for (const g of [1, 2, 3, 4, 5]) {
     if (has) {
       const base = BASE_BLUEPRINT_VERSION[a.id as string];
       if (base === undefined) throw new Error(`${a.id as string} lists terms but has no recorded base version`);
-      if (a.version !== base + 1) { a.version = base + 1; touched = true; changed.add(a.id as string); }
+      if (Number(a.version) < base + 1) { a.version = base + 1; touched = true; changed.add(a.id as string); }
     }
   }
   if (touched) wr(file, doc);
@@ -279,6 +279,7 @@ for (const g of grades) {
   const doc = rd(file);
   for (const { spec, lesson } of built.filter((x) => x.spec.node.startsWith(`G${g}-`))) {
     const n = (doc.nodes as PathNode[]).find((x) => x.id === spec.node)!;
+    if (Number(n.contentVersion ?? 0) > spec.version) continue;
     put(`lessons/${spec.node}.json`, JSON.stringify(lesson, null, 2) + "\n");
     n.contentRef = `lessons/${spec.node}.json`;
     n.contentStatus = "draft";

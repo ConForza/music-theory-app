@@ -6,7 +6,7 @@
 // Run: npm run build && node --import tsx e2e/flexible.mjs   (SHOTS=dir saves screenshots; ONLY=text runs matching tests)
 import assert from "node:assert/strict";
 import { chromium, devices } from "playwright";
-import { answerOnScreen, axe, get, guest, noOverflow, playLessonInBrowser, reachableCanonical, serve, shot } from "./preplib.mjs";
+import { answerOnScreen, axe, get, guest, noOverflow, playLessonInBrowser, post, reachableCanonical, serve, shot } from "./preplib.mjs";
 import { questionKey } from "@mtp/api";
 
 const S = await serve({ waive: false });
@@ -159,17 +159,23 @@ await test("Practise a topic: a narrow topic with fewer different questions says
   const { page, userId } = await guest(ctx);
   await page.goto("/practice");
   const picker = page.getByTestId("topic-practice");
-  await picker.getByRole("radio", { name: "Grade 2" }).check();
-  await picker.locator("details[data-area=keys] summary").click();
-  await picker.getByRole("button", { name: /^Melodic minor preview/ }).click();
+  await picker.locator("details[data-area=notation] summary").click();
+  const topic = picker.getByRole("button", { name: /^Treble clef space notes/ });
+  assert.match(await topic.innerText(), /only 10 different questions/);
+  await topic.click();
   assert.equal(await picker.getByRole("radio", { name: "20 questions" }).isDisabled(), true, "a count the topic cannot fill is not offered");
-  assert.match(await page.getByTestId("topic-start-note").innerText(), /only \d+ different/);
-  await page.getByTestId("topic-start").click();
-  await page.getByTestId("topic-shortfall").waitFor();
-  const id = new URL(page.url()).pathname.split("/").pop();
-  const items = S.app.topics.internalItems(userId, id);
-  assert.ok(items.length < 5);
-  assert.ok(items.every((x) => x.conceptId === "c.scales.minor-melodic-preview"));
+
+  // A request for an older preference still opens the right topic with an explicit shortfall.
+  const conceptId = "c.clefs.treble-spaces";
+  const { status, body } = await post(page, "/api/topic-practice/sessions", { grade: 1, kind: "topic", id: conceptId, count: 20 });
+  assert.equal(status, 200);
+  await page.goto(`/practice/topic/${body.session.id}`);
+  const shortfall = page.getByTestId("topic-shortfall");
+  await shortfall.waitFor();
+  assert.match(await shortfall.innerText(), /10, not 20/);
+  const items = S.app.topics.internalItems(userId, body.session.id);
+  assert.equal(items.length, 10);
+  assert.ok(items.every((x) => x.conceptId === conceptId));
   await ctx.close();
 });
 

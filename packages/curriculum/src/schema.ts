@@ -764,6 +764,8 @@ export const Measure = z
   .object({
     events: z.array(NotationEvent).min(1).optional(),
     voices: z.array(Voice).min(2).optional(),
+    /** A single-voice opening measure shorter than the printed metre. */
+    pickup: z.literal(true).optional(),
     barline: z.enum(["single", "double", "final", "repeat-start", "repeat-end"]).optional(),
   })
   .strict()
@@ -1109,7 +1111,7 @@ export type ExerciseItem = z.infer<typeof ExerciseItem>;
 export const ExplanationBlock = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("text"), text: NonEmpty }).strict(),
   z.object({ kind: z.literal("tip"), text: NonEmpty }).strict(),
-  z.object({ kind: z.literal("notation"), music: NotationFragment, caption: NonEmpty }).strict(),
+  z.object({ kind: z.literal("notation"), music: NotationFragment, caption: NonEmpty, concertPitchOffset: z.number().int().min(-24).max(24).optional() }).strict(),
 ]);
 
 export const LessonContent = z

@@ -2,7 +2,7 @@
 // clock; the learner's actions go through the real controls. Covers: a learner arriving from Grade 2, the first lesson (with a wrong
 // answer and its explanation), Unit 1 end to end (all five lessons, practice, review and a challenge in the browser, XP once, revision
 // days later), a representative lesson from every unit, practice for each later unit, resuming after interruption, the complete
-// progression to the Grade 3 assessment (a below-pass result with what to revisit, then a retake that passes), the optional upbeat
+// progression to the Grade 3 assessment (a below-pass result with what to revisit, then a retake that passes), the required upbeat
 // lesson, and the responsive / accessibility / preference matrix, including multi-bar compound rhythms on narrow screens.
 // Run: npm run build && node --import tsx e2e/g3.mjs   (SHOTS=dir saves screenshots)
 import assert from "node:assert/strict";
@@ -149,8 +149,8 @@ for (const [lesson, label] of [["G3-U2-L02", "beaming demisemiquavers"], ["G3-U3
 for (const unit of ["G3-U2", "G3-U3", "G3-U4", "G3-U5"]) {
   await test(`practice in the browser: ${unit}`, async () => {
     const { ctx, page, userId } = await grade3Learner(profiles.desktop);
-    const last = G3.filter((n) => n.unitId === unit && n.type === "lesson").at(-1).id;
-    await finishViaApi(S, page, userId, last);
+    const practice = S.course.ix.nodeById.get(`${unit}-P1`);
+    for (const prerequisite of practice.resolvedUnlockAfter) await finishViaApi(S, page, userId, prerequisite);
     await playNodeInBrowser(page, S, userId, `${unit}-P1`);
     await page.getByRole("heading", { name: "Practice complete" }).waitFor();
     await noOverflow(page, `${unit} practice done`);
@@ -180,7 +180,7 @@ await test("resumes after an interruption: part-way through a lesson and part-wa
   await ctx.close();
 });
 
-await test("complete progression to the Grade 3 assessment: below the pass mark with what to revisit, then a retake that passes and earns the grade badge; the upbeat lesson stays optional", async () => {
+await test("complete progression to the Grade 3 assessment: below the pass mark with what to revisit, then a retake that passes and earns the grade badge; the upbeat lesson is required", async () => {
   const { ctx, page, userId } = await grade3Learner(profiles.desktop);
   for (const n of G3.filter((x) => x.type === "unit_challenge")) await finishViaApi(S, page, userId, n.id);
   await finishViaApi(S, page, userId, "G3-U5-R1");
@@ -213,16 +213,11 @@ await test("complete progression to the Grade 3 assessment: below the pass mark 
   await shot(page, "g3-12-assessment-passed");
   const prog = await get(page, "/api/progress");
   assert.equal(prog.nodes["G3-A"].state, "completed");
-  assert.equal(prog.grades.find((g) => g.grade === 3).completedNodes, 41);
+  assert.equal(prog.grades.find((g) => g.grade === 3).completedNodes, 42);
   assert.equal((await get(page, "/api/achievements")).achievements.find((b) => b.id === "g3.grade-complete").earned, true);
   const results = (await get(page, "/api/results")).results.filter((r) => r.nodeId === "G3-A");
   assert.deepEqual(results.map((r) => r.passed).sort(), [false, true], "both results are recorded; the retake did not overwrite the first");
-  // the upbeat lesson is optional: still not completed, playable now, and it changes nothing about the grade
-  assert.notEqual(prog.nodes["G3-U2-E1"].state, "completed");
-  await playLessonInBrowser(page, S, "G3-U2-E1");
-  await page.getByRole("heading", { name: "Lesson complete!" }).waitFor();
-  await shot(page, "g3-13-optional-upbeat-complete");
-  assert.equal((await get(page, "/api/progress")).grades.find((g) => g.grade === 3).requiredNodes, 41);
+  assert.equal(prog.nodes["G3-U2-E1"].state, "completed");
   await page.goto("/progress");
   await page.getByRole("heading", { level: 1 }).waitFor();
   await noOverflow(page, "progress");

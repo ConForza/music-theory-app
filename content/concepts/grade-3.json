@@ -144,8 +144,10 @@
       "rulesetIds": [
         "rules.duration.rational"
       ],
-      "status": "supporting",
-      "outcomeIds": []
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g3.02"
+      ]
     },
     {
       "id": "c.pitch.ledger-extended",

@@ -769,7 +769,8 @@ export const minorFacts: Gen = (c) => {
     return {
       prompt: `The tonic triad of ${noteLabel(key.tonic)} major includes ${noteLabel(majorThird)}. Which note replaces it in the tonic triad of ${noteLabel(key.tonic)} minor?`,
       answer: { kind: "choice", options: opts, correctOptionIds: [noteId(minorThird)], diagnoses: dg },
-      hints: ["The minor triad has a lower middle note: three semitones above the tonic instead of four."],
+      ownHints: true,
+      hints: ["Compare the middle note of the major triad with the middle note of the minor triad. Use a keyboard to count the semitones from the tonic."],
     };
   }
   if (!(c.scope.minorForms ?? []).includes("harmonic")) return null;
@@ -778,7 +779,8 @@ export const minorFacts: Gen = (c) => {
     return {
       prompt: `In the ${noteLabel(key.tonic)} harmonic minor scale, which note of the key signature's scale is raised by a semitone?`,
       answer: { kind: "choice", options: optsOf(ids, (x) => `The ${ORD(Number(x))} note`), correctOptionIds: ["7"], diagnoses: { "6": diag("wrong-minor-form", "The 6th is raised in the melodic minor, which you meet in Grade 3. In the harmonic minor only the 7th note is raised."), "3": diag("wrong-minor-form", "The 3rd stays as it is: it is the note that makes the scale minor."), "5": diag("wrong-minor-form", "The 5th is never changed in a minor scale. Only the 7th is raised in the harmonic form.") } },
-      hints: ["The harmonic minor raises the 7th note, which becomes the leading note."],
+      ownHints: true,
+      hints: ["Find the tonic at the top of the scale. Which note leads into it?"],
     };
   }
   if (mode === "raised-note") {
@@ -792,6 +794,7 @@ export const minorFacts: Gen = (c) => {
     return {
       prompt: `In the ${noteLabel(key.tonic)} harmonic minor scale, which note is the raised 7th (the leading note)?`,
       answer: { kind: "choice", options, correctOptionIds: [noteId(raised)], diagnoses: dg },
+      ownHints: true,
       hints: ["Find the 7th note of the scale, then raise it by one semitone."],
     };
   }
@@ -799,7 +802,8 @@ export const minorFacts: Gen = (c) => {
   return {
     prompt: `In the ${noteLabel(key.tonic)} harmonic minor scale, which step is the biggest: three semitones, larger than a tone?`,
     answer: { kind: "choice", options: optsOf(ids, (x) => { const [lo, hi] = x.split("-").map(Number); return `Between the ${ORD(lo!)} and ${ORD(hi!)} notes`; }), correctOptionIds: ["6-7"], diagnoses: { "7-8": diag("semitone-misplaced", "Raising the 7th makes the step up to the tonic a semitone. The gap is below it."), "5-6": diag("semitone-misplaced", "The step from the 5th to the 6th is a semitone."), "2-3": diag("semitone-misplaced", "The step from the 2nd to the 3rd is a semitone.") } },
-    hints: ["The raised 7th leaves a gap of one and a half tones just below it."],
+    ownHints: true,
+    hints: ["Write the two pitches at each end of the offered steps and count the semitones between them."],
   };
 };
 

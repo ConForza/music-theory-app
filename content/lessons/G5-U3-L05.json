@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "lc.G5-U3-L05",
   "lessonId": "G5-U3-L05",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "locale": "en-GB",
   "objective": {
     "statement": "Tell written pitch from concert pitch and say which way, and by how much, each kind of transposing instrument moves a note.",
@@ -74,7 +74,8 @@
         "timeSignature": "4/4",
         "key": "A major"
       },
-      "caption": "The written clarinet part in A major. It sounds a tone lower, in G major."
+      "caption": "The B♭ clarinet reads A major and sounds a tone lower, in concert G major. Tapping the stave plays the written pitches. Use the concert-pitch button to hear the sounding notes.",
+      "concertPitchOffset": -2
     },
     {
       "kind": "text",

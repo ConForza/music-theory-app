@@ -32,7 +32,7 @@ describe("the whole of Grade 3 is playable", () => {
     expect(G3.filter((n) => !course.isPlayable(n.id)).map((n) => n.id)).toEqual([]);
     expect(G3.filter((n) => n.contentStatus === "planned")).toEqual([]);
     const count = (t: string) => G3.filter((n) => n.type === t).length;
-    expect([count("lesson"), count("practice"), count("review"), count("unit_challenge"), count("enrichment"), count("grade_assessment")]).toEqual([25, 5, 5, 5, 1, 1]);
+    expect([count("lesson"), count("practice"), count("review"), count("unit_challenge"), count("enrichment"), count("grade_assessment")]).toEqual([26, 5, 5, 5, 0, 1]);
     expect(G3.filter((n) => ["lesson", "enrichment"].includes(n.type)).every((n) => course.lesson(n.id))).toBe(true);
     expect(G3.filter((n) => SESSION.includes(n.type)).every((n) => course.sessionKind(n.id))).toBe(true);
   });
@@ -58,10 +58,9 @@ describe("the whole of Grade 3 is playable", () => {
     for (const n of G3.filter((x) => x.type === "unit_challenge")) await ensureDone(c, app, userId, n.id);
     const prog = (await c.get("/api/progress")).body;
     const g3 = prog.grades.find((g: { grade: number }) => g.grade === 3);
-    // the optional upbeat lesson is not a required node
-    expect(g3.requiredNodes).toBe(41);
-    expect(g3.completedNodes).toBe(41);
-    expect(prog.nodes["G3-U2-E1"].state).not.toBe("completed");
+    expect(g3.requiredNodes).toBe(42);
+    expect(g3.completedNodes).toBe(42);
+    expect(prog.nodes["G3-U2-E1"].state).toBe("completed");
     const results = (await c.get("/api/results")).body.results as Array<{ nodeId: string; passed: boolean }>;
     expect(results.filter((r) => r.nodeId === "G3-A" && r.passed)).toHaveLength(1);
     expect(results.filter((r) => /^G3-U\d-C$/.test(r.nodeId) && r.passed)).toHaveLength(5);
@@ -72,24 +71,15 @@ describe("the whole of Grade 3 is playable", () => {
     expect(((await c.get("/api/xp")).body.total as number) - xp0).toBeGreaterThan(0);
   }, 1_200_000);
 
-  it("keeps the optional upbeat lesson out of required work: playable, rewarded modestly, never assessed", async () => {
+  it("requires the upbeat lesson before unit practice", async () => {
     const { app, c, userId } = await learner();
-    await ensureDone(c, app, userId, "G3-U2-L01");
-    const before = (await c.get("/api/xp")).body.total as number;
+    await ensureDone(c, app, userId, "G3-U2-L02");
+    const before = (await c.get("/api/progress")).body;
+    expect(before.nodes["G3-U2-P1"].state).toBe("locked");
+    expect(before.nodes["G3-U2-P1"].lockedBy).toContain("G3-U2-E1");
     await ensureDone(c, app, userId, "G3-U2-E1");
-    expect(((await c.get("/api/xp")).body.total as number) - before).toBe(5);
-    // it never gates anything: the next unit's first lesson does not wait for it
-    const first3 = course.ix.nodeById.get("G3-U3-L01")!;
-    expect(course.ix.nodeById.get("G3-U2-E1")!.optional).toBe(true);
-    void first3;
-    // no blueprint, practice or review binding refers to its template or concept
-    const used = new Set<string>();
-    for (const bp of course.ix.assessments.values()) for (const s of bp.sections) for (const t of s.templateIds) used.add(t);
-    for (const n of G3.filter((x) => x.type !== "enrichment")) for (const b of n.exercises) used.add(b.templateId);
-    expect(used.has("t.g3.upbeat-facts")).toBe(false);
-    expect(G3.filter((n) => n.type !== "enrichment").some((n) => n.conceptIds?.includes("c.metre.anacrusis"))).toBe(false);
-    // and the assessment's eligibility ignores it: Grade 3 required nodes exclude it
-    expect(G3.filter((n) => !n.optional)).toHaveLength(41);
+    expect((await c.get("/api/progress")).body.nodes["G3-U2-P1"].state).toBe("available");
+    expect(course.ix.concepts.get("c.metre.anacrusis")!.status).toBe("core");
   }, 300_000);
 
   it("never lets a failed challenge or assessment complete a node or pay completion XP, and allows a retake", async () => {
@@ -363,9 +353,17 @@ describe("Opus review: credit, wording and coverage", () => {
     expect(seen).toBeGreaterThan(0);
   }, 600_000);
 
-  it("Grade 3 terms evidence is the six new terms only, in lessons, practice, review, challenge and assessment", () => {
+  it("Grade 3 terms cover the established six terms and the syllabus lesson adds con forza", () => {
     const six = ["andantino", "prestissimo", "tempo-primo", "espressivo", "sostenuto", "con-moto"];
-    for (const n of G3.filter((x) => x.type === "lesson")) for (const it of course.authoredItems(n.id)) if (it.templateId === "t.g3.terms" || it.templateId === "t.g3.term-use") expect(six, `${n.id} ${it.id}`).toContain((it.answer as { correctOptionIds: string[] }).correctOptionIds[0]);
+    for (const n of G3.filter((x) => x.type === "lesson")) {
+      for (const it of course.authoredItems(n.id)) {
+        if (!["t.g3.terms", "t.g3.term-use"].includes(it.templateId)) continue;
+        if (it.id === "i.g3-u5-l03.syllabus-term-1" && it.answer.kind === "choice") {
+          const answer = it.answer;
+          expect(answer.options.find((o) => answer.correctOptionIds.includes(o.id))?.label).toBe("With force");
+        } else expect(six, `${n.id} ${it.id}`).toContain((it.answer as { correctOptionIds: string[] }).correctOptionIds[0]);
+      }
+    }
     let seen = 0;
     for (const { nodeId, it } of generated(["G3-U5-P1", "G3-U5-C", "G3-U5-R1", "G3-A"], "T")) {
       if (!["t.g3.terms", "t.g3.term-use"].includes(it.item.templateId)) continue;
