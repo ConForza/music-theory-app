@@ -89,10 +89,13 @@ export function syllabusExample(form: string, mark?: SyllabusMark, variant = 0):
     }
     case "acciaccatura":
     case "appoggiatura":
-    case "grace-notes":
-      replace(full({ grace: { kind: mark === "acciaccatura" ? mark : "appoggiatura", pitches: [above] } }),
-        `A small note with ${mark === "acciaccatura" ? "a stroke through" : "no stroke through"} its stem appears before the full-sized note.`);
+    case "grace-notes": {
+      const plural = mark === "grace-notes" && form === "grace notes";
+      replace(full({ grace: { kind: mark === "acciaccatura" ? mark : "appoggiatura", pitches: plural ? [below, above] : [above] } }),
+        plural ? "Two small notes appear before the full-sized note."
+          : `A small note with ${mark === "acciaccatura" ? "a stroke through" : "no stroke through"} its stem appears before the full-sized note.`);
       break;
+    }
     case "pedal":
       fragment.referenceMark = mark;
       fragment.textAlternative = "The letters Ped. and a star are printed at different points below the piano stave.";

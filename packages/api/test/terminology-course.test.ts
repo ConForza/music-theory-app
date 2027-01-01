@@ -304,6 +304,10 @@ describe("a learner only meets a new word after completing the lessons that teac
       const userId = me.body.user.id as string;
       completeRowsFor(db, userId, "G2-U5-L04", (n) => NEW.has(n.id));
       for (const l of music.BOOK_LESSONS.filter((x) => x.grade === 2)) expect((await playLesson(c, course, l.node)).status, l.node).toBe(200);
+      for (const lesson of music.SYLLABUS_TERM_LESSONS.filter((x) => x.grade === 2)) {
+        const id = music.syllabusNodeId(lesson);
+        expect((await playLesson(c, course, id)).status, id).toBe(200);
+      }
       for (const node of ["G2-U5-P1", "G2-U5-R1"]) {
         expect((await c.post(`/api/nodes/${node}/start`)).status, node).toBe(200);
         const all = app.nodes.internalItems(userId, node);
@@ -419,13 +423,13 @@ describe("a returning learner is only shown words from lessons they have complet
     for (let k = 0; k < 6; k++) {
       // the odd historical state: Grade 3's new lessons completed, Grade 2's not
       const a = await register_(10 + k);
-      completeRows(a.db, a.userId, "G3-U5-L04", (id) => g2.has(id) || (NEW.has(id) && !g3.has(id)) || id === "G3-U5-P1");
+      completeRows(a.db, a.userId, "G3-U5-P1", (id) => g2.has(id) || NEW.has(id) || id === "G3-U5-P1");
       for (const id of g3) a.db.prepare(`INSERT OR REPLACE INTO lesson_progress (user_id,node_id,run,run_open,phase,content_version,curriculum_version,started_at,updated_at,completed_at,completed_content_version) VALUES (?,?,1,0,'questions',1,?,?,?,?,1)`).run(a.userId, id, course.version, "2026-01-01", "2026-01-01", "2026-01-01");
       expect((await a.c.post("/api/nodes/G3-U5-P1/start")).status).toBe(200);
       expect(bookOf(a.app.nodes.internalItems(a.userId, "G3-U5-P1")), `legacy-${k}`).toEqual([]);
       // both grades completed
       const b = await register_(20 + k);
-      completeRows(b.db, b.userId, "G3-U5-L04", (id) => id === "G3-U5-P1");
+      completeRows(b.db, b.userId, "G3-U5-P1", (id) => id === "G3-U5-P1");
       expect((await b.c.post("/api/nodes/G3-U5-P1/start")).status).toBe(200);
       const items = bookOf(b.app.nodes.internalItems(b.userId, "G3-U5-P1"));
       seen += items.length;

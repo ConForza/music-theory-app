@@ -148,7 +148,8 @@ for (const [lesson, label] of [["G2-U2-L03", "rests in a four-beat bar"], ["G2-U
 for (const unit of ["G2-U2", "G2-U3", "G2-U4", "G2-U5"]) {
   await test(`practice in the browser: ${unit}`, async () => {
     const { ctx, page, userId } = await grade2Learner(profiles.desktop);
-    await finishViaApi(S, page, userId, `${unit}-L0${unit === "G2-U4" ? 5 : unit === "G2-U5" ? 4 : unit === "G2-U3" ? 4 : 6}`);
+    const practice = S.course.ix.nodeById.get(`${unit}-P1`);
+    for (const prerequisite of practice.resolvedUnlockAfter) await finishViaApi(S, page, userId, prerequisite);
     await playNodeInBrowser(page, S, userId, `${unit}-P1`);
     await page.getByRole("heading", { name: "Practice complete" }).waitFor();
     await noOverflow(page, `${unit} practice done`);

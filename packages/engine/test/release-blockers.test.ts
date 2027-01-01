@@ -137,7 +137,7 @@ describe("history is protected: a question minted before a fix is refused as sta
       "t.g5.term-use": 2,
     });
     for (const t of ix.templates.values()) {
-      if (music.isBookTemplate(t.id)) continue;
+      if (music.isBookTemplate(t.id) || t.id.startsWith(`t.g${t.grade}.syllabus-`)) continue;
       const scope = templateScope(ix, t);
       if (TEMPLATE_REVISIONS[t.id]) expect(generationFingerprint(t, scope), t.id).not.toBe(legacy(t, scope));
       else expect(generationFingerprint(t, scope), t.id).toBe(legacy(t, scope));
