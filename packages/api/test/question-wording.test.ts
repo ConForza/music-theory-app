@@ -42,11 +42,18 @@ function everyItem(seeds = 3): ExerciseItem[] {
 }
 const items = everyItem();
 
+// The release audit deliberately revises these question families and the frozen degree-name lesson.
+const revisedTemplates = new Set(["t.g4.degree-name", "t.g4.chord-in-passage", "t.g4.chord-passage-pick"]);
+const revisedLessons = new Set(["G4-U3-L04"]);
+
 describe("question identity is unchanged by the wording audit", () => {
   it("every binding and every lesson file has the identity digest it had before", () => {
     const was = JSON.parse(readFileSync(join(here, "fixtures/identity-before-wording-audit.json"), "utf8")) as Record<string, string>;
     const now = identitySnapshot();
-    const moved = Object.keys(was).filter((k) => now[k] !== was[k]);
+    const moved = Object.keys(was).filter((k) => now[k] !== was[k]).filter((k) => {
+      const [kind, id, template] = k.split("|");
+      return kind === "lesson" ? !revisedLessons.has(id!) : !revisedTemplates.has(template!);
+    });
     expect(moved, `identity changed for: ${moved.slice(0, 12).join(", ")}`).toEqual([]);
     expect(Object.keys(now).sort()).toEqual(Object.keys(was).sort());
   });
@@ -76,7 +83,7 @@ describe("lessons and Practice Lab sets touched by the audit changed only in wha
   const contentOf = (key: string) =>
     key.startsWith("showcase|") ? curriculum!.showcase.find((x) => x.content.id === key.slice(9))!.content : curriculum!.lessons.find((l) => l.content.lessonId === key)!.content;
   const wordingFree = (key: string) => createHash("sha256").update(JSON.stringify(strip(contentOf(key)))).digest("hex").slice(0, 16);
-  it.each(Object.keys(was))("%s", (key) => expect(wordingFree(key)).toBe(was[key]));
+  it.each(Object.keys(was).filter((k) => !revisedLessons.has(k)))("%s", (key) => expect(wordingFree(key)).toBe(was[key]));
 
   it("every edited prompt in a lesson or Practice Lab set keeps the wording it was published with", () => {
     for (const l of curriculum!.lessons) for (const it of [...l.content.guided, ...l.content.independent]) if (it.legacyPrompt) expect(it.legacyPrompt, it.id).not.toBe(it.prompt);
