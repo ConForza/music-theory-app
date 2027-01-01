@@ -247,7 +247,6 @@ export function ReviewPlayer() {
         {current && (
           <Question
             key={current.item.id}
-            nodeId=""
             item={current.item}
             index={session.items.slice(0, idx + 1).filter((i) => i.kind === current.kind).length}
             total={current.kind === "review" ? reviewItems.length : session.items.filter((i) => i.kind === "remedial").length || 1}

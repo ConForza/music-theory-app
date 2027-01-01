@@ -48,6 +48,11 @@ export const apiCall = (page, method, path, body) => page.evaluate(async ([m, p,
   const who = await fetch("/api/me", { headers: { "x-learner-session": "bootstrap" } });
   if (m === "GET" && p === "/api/me") return { status: who.status, body: await who.json() };
   const binding = who.ok ? (await who.json()).session.binding : "signed-out";
+  const lesson = /^\/api\/lessons\/([^/]+)\/(attempts|hint|phase|complete)$/.exec(p);
+  if (lesson && !b?.run) {
+    const current = await fetch(`/api/lessons/${lesson[1]}?explore=1`, { headers: { "x-learner-session": binding } });
+    if (current.ok) b = { ...b, ...(await current.json()).currentRun };
+  }
   const r = await fetch(p, {
     method: m,
     headers: { "x-learner-session": binding, ...(b === undefined ? {} : { "content-type": "application/json" }) },

@@ -112,9 +112,9 @@ describe("Explore lessons", () => {
     for (const it of h.course.authoredItems(node)) {
       const scope = h.course.scopeFor(node, it);
       const response = it.answer.kind === "pitch" && inputFor(h.course.ix, it, scope).kind === "pitch-letter" ? { kind: "pitch-letter" as const, letter: it.answer.accepted[0]!.charAt(0) as "A" } : canonicalResponse(h.course.ix, it, scope);
-      await api.attempt(node, crypto.randomUUID(), it.id, response as never);
+      await api.attempt(node, crypto.randomUUID(), it.id, response as never, (await api.lesson(node, true)).currentRun!);
     }
-    await api.complete(node);
+    await api.complete(node, (await api.lesson(node, true)).currentRun!);
     renderApp("/unit/G1-U1");
     const done = await screen.findByText("Explored", { selector: `[data-node="${node}"] .pill` });
     expect(done).toBeInTheDocument();
@@ -136,9 +136,9 @@ describe("Explore lessons", () => {
       for (const it of h.course.authoredItems(node)) {
         const scope = h.course.scopeFor(node, it);
         const response = it.answer.kind === "pitch" && inputFor(h.course.ix, it, scope).kind === "pitch-letter" ? { kind: "pitch-letter" as const, letter: it.answer.accepted[0]!.charAt(0) as "A" } : canonicalResponse(h.course.ix, it, scope);
-        await api.attempt(node, crypto.randomUUID(), it.id, response as never);
+        await api.attempt(node, crypto.randomUUID(), it.id, response as never, (await api.lesson(node, true)).currentRun!);
       }
-      await api.complete(node);
+      await api.complete(node, (await api.lesson(node, true)).currentRun!);
     }
     renderApp("/learn");
     const card = await screen.findByTestId("guided-blocked");

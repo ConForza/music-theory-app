@@ -2,6 +2,7 @@ import type { CourseView, LearnerLesson, ProgressService, RunState, CompletionSu
 import type { LearnerResponse } from "@mtp/engine";
 
 export type { CourseView, LearnerLesson, RunState, CompletionSummary };
+export type LessonRun = Pick<RunState, "run" | "contentVersion">;
 export type Overview = ReturnType<ProgressService["overview"]>;
 export type NodeProgress = Overview["nodes"][string];
 export type CourseNode = CourseView["worlds"][number]["nodes"][number];
@@ -335,11 +336,12 @@ export const api = {
     const sc = scope;
     return retrying(sc, () => request<RunState>("POST", `${L(id)}/start`, explore ? { explore: true } : {}, { scope: sc }));
   },
-  setPhase: (id: string, phase: string) => request<unknown>("PUT", `${L(id)}/phase`, { phase }, { scope }),
-  hint: (id: string, itemId: string, level: number) => request<{ hint: string; level: number }>("POST", `${L(id)}/hint`, { itemId, level }, { scope }),
-  attempt: (id: string, attemptId: string, itemId: string, response: AnswerResponse) => {
+  setPhase: (id: string, phase: string, { run, contentVersion }: LessonRun) => request<unknown>("PUT", `${L(id)}/phase`, { phase, run, contentVersion }, { scope }),
+  hint: (id: string, itemId: string, level: number, { run, contentVersion }: LessonRun) =>
+    request<{ hint: string; level: number }>("POST", `${L(id)}/hint`, { itemId, level, run, contentVersion }, { scope }),
+  attempt: (id: string, attemptId: string, itemId: string, response: AnswerResponse, { run, contentVersion }: LessonRun) => {
     const sc = scope;
-    return retrying(sc, () => request<AttemptResult>("POST", `${L(id)}/attempts`, { attemptId, itemId, response }, { scope: sc }));
+    return retrying(sc, () => request<AttemptResult>("POST", `${L(id)}/attempts`, { attemptId, itemId, response, run, contentVersion }, { scope: sc }));
   },
   // Practice lab (Brief 03): same account binding as lessons, so a delayed practice request or retry from one learner
   // can never be dispatched under the next learner's session.
@@ -395,6 +397,10 @@ export const api = {
     return retrying(sc, () => request<PrepAttempt>("POST", "/api/placement/start", {}, { scope: sc }));
   },
   prepAttempt: (id: string) => request<PrepAttempt>("GET", `/api/prep/attempts/${encodeURIComponent(id)}`, undefined, { scope }),
+  startExamTimer: (id: string) => {
+    const sc = scope;
+    return retrying(sc, () => request<PrepAttempt>("POST", `/api/prep/attempts/${encodeURIComponent(id)}/timer`, {}, { scope: sc }));
+  },
   prepResult: (id: string) => request<PrepResult>("GET", `/api/prep/attempts/${encodeURIComponent(id)}/result`, undefined, { scope }),
   prepHint: (id: string, itemId: string, level: number) => request<{ hint: string; level: number }>("POST", `/api/prep/attempts/${encodeURIComponent(id)}/hint`, { itemId, level }, { scope }),
   prepAnswer: (id: string, attemptId: string, itemId: string, response: AnswerResponse) => {
@@ -437,9 +443,9 @@ export const api = {
     return retrying(sc, () => request<TopicSummary>("POST", `/api/topic-practice/sessions/${encodeURIComponent(id)}/complete`, {}, { scope: sc }));
   },
   abandonRevision: (id: string) => request<{ ok: true }>("POST", `/api/revision/sessions/${encodeURIComponent(id)}/abandon`, {}, { scope }),
-  complete: (id: string) => {
+  complete: (id: string, { run, contentVersion }: LessonRun) => {
     const sc = scope;
-    return retrying(sc, () => request<CompletionSummary & { alreadyComplete: boolean }>("POST", `${L(id)}/complete`, {}, { scope: sc }));
+    return retrying(sc, () => request<CompletionSummary & { alreadyComplete: boolean }>("POST", `${L(id)}/complete`, { run, contentVersion }, { scope: sc }));
   },
 };
 

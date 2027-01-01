@@ -420,14 +420,28 @@ export class PrepService {
       const seed = opts.seed ?? newSeed();
       const items = this.planExam(userId, grade, seed);
       const limit = opts.timed ? Math.ceil(items.length * this.cfg.exam.secondsPerQuestion * (1 + extra / 100)) : null;
-      const deadline = limit ? new Date(this.clock.now().getTime() + limit * 1000).toISOString() : null;
+      // Preparing the paper and reading its instructions take no time off the learner's clock.
       const newId = crypto.randomUUID();
       this.db
         .prepare("INSERT INTO prep_attempts (user_id,id,kind,mode,grade,status,seed,timed,extra_time_percent,time_limit_seconds,deadline_at,started_at,curriculum_version,blueprint_version,rubric_version,items,rubric) VALUES (?,?,?,?,?,'open',?,?,?,?,?,?,?,?,?,?,?)")
-        .run(userId, newId, "exam", opts.mode, grade, seed, opts.timed ? 1 : 0, extra, limit, deadline, t, this.course.version, this.cfg.blueprintVersion, this.cfg.rubricVersion, JSON.stringify(items), JSON.stringify(this.cfg));
+        .run(userId, newId, "exam", opts.mode, grade, seed, opts.timed ? 1 : 0, extra, limit, null, t, this.course.version, this.cfg.blueprintVersion, this.cfg.rubricVersion, JSON.stringify(items), JSON.stringify(this.cfg));
       return newId;
     });
     return this.view(userId, id);
+  }
+
+  /** A timed mock has one durable start, even if a reply is lost or another tab starts it. */
+  startTimer(userId: string, attemptId: string) {
+    const row = this.row(userId, attemptId);
+    if (!row.timed || !row.time_limit_seconds) throw new ApiError(409, "untimed", "This paper has no timer.");
+    if (row.status !== "open") throw new ApiError(409, "session_closed", "This attempt has finished.");
+    if (!row.deadline_at) {
+      const now = this.clock.now();
+      const deadline = new Date(now.getTime() + row.time_limit_seconds * 1000).toISOString();
+      this.db.prepare("UPDATE prep_attempts SET started_at = ?, deadline_at = ? WHERE user_id = ? AND id = ? AND status = 'open' AND deadline_at IS NULL")
+        .run(now.toISOString(), deadline, userId, attemptId);
+    }
+    return this.view(userId, attemptId);
   }
 
   startPlacement(userId: string, seed?: number) {
@@ -519,14 +533,26 @@ export class PrepService {
   answer(userId: string, attemptId: string, commandId: string, itemId: string, response: Response) {
     const row = this.row(userId, attemptId);
     const blind = row.mode !== "practice";
-    const prior = this.db.prepare("SELECT attempt_id, item_id, response, correct, mistake_category, attempt_number FROM prep_responses WHERE user_id = ? AND id = ?").get(userId, commandId) as
-      | { attempt_id: string; item_id: string; response: string; correct: number; mistake_category: string | null; attempt_number: number }
+    const prior = this.db.prepare("SELECT attempt_id, item_id, response, correct, mistake_category, attempt_number, feedback_json FROM prep_responses WHERE user_id = ? AND id = ?").get(userId, commandId) as
+      | { attempt_id: string; item_id: string; response: string; correct: number; mistake_category: string | null; attempt_number: number; feedback_json: string | null }
       | undefined;
     if (prior) {
       if (prior.attempt_id !== attemptId || prior.item_id !== itemId || prior.response !== JSON.stringify(response)) throw new ApiError(409, "attempt_conflict", "That attempt id was already used for a different answer. Check again to send a new one.");
-      return this.answerReply(userId, row, prior.correct === 1, prior.mistake_category, prior.attempt_number, true, null);
+      if (!blind && prior.feedback_json) {
+        const feedback = JSON.parse(prior.feedback_json) as ReturnType<PrepService["practiceAnswerReply"]>;
+        return { ...feedback, replayed: true };
+      }
+      if (!blind) {
+        // Old rows did not store their feedback. Reconstruct only from the same delivered generation.
+        const planned = (JSON.parse(row.items) as PlannedPrepItem[]).find((i) => i.itemId === itemId);
+        const resolved = planned && this.resolve(planned);
+        const graded = resolved && gradeResponse(this.course.ix, resolved.item, response, resolved.scope);
+        return this.practiceAnswerReply(prior.correct === 1, prior.mistake_category, prior.attempt_number, true, graded && resolved ? { ...resolved, graded } : null);
+      }
+      return this.blindAnswerReply(userId, row.id, prior.attempt_number, true);
     }
     if (row.status !== "open") throw new ApiError(409, "session_closed", "This attempt has finished.");
+    if (row.timed && !row.deadline_at) throw new ApiError(409, "timer_not_started", "Start the timer before answering.");
     if (row.deadline_at && this.clock.now().getTime() > new Date(row.deadline_at).getTime() + this.cfg.exam.graceSeconds * 1000) {
       throw new ApiError(409, "time_up", "Time is up. Your earlier answers are saved: finish to see your result.");
     }
@@ -541,22 +567,23 @@ export class PrepService {
       const n = (this.db.prepare("SELECT COALESCE(MAX(attempt_number),0) AS n FROM prep_responses WHERE user_id = ? AND attempt_id = ? AND item_id = ?").get(userId, attemptId, itemId) as { n: number }).n + 1;
       if (n > 1 && blind) throw new ApiError(409, "already_answered", "You've already answered this question. Your first answer counts.");
       const hints = this.hintCount(userId, attemptId, itemId);
+      const feedback = blind ? null : this.practiceAnswerReply(graded.correct, graded.category, n, false, { ...r, graded });
       this.db
-        .prepare("INSERT INTO prep_responses (user_id,id,attempt_id,item_id,template_id,template_version,seed,response,correct,mistake_category,hints_used,attempt_number,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)")
-        .run(userId, commandId, attemptId, itemId, si.templateId, si.templateVersion, si.seed, JSON.stringify(response), graded.correct ? 1 : 0, graded.category, hints, n, lt.iso);
+        .prepare("INSERT INTO prep_responses (user_id,id,attempt_id,item_id,template_id,template_version,seed,response,correct,mistake_category,hints_used,attempt_number,created_at,feedback_json) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+        .run(userId, commandId, attemptId, itemId, si.templateId, si.templateVersion, si.seed, JSON.stringify(response), graded.correct ? 1 : 0, graded.category, hints, n, lt.iso, feedback ? JSON.stringify(feedback) : null);
       // Practice mode shows feedback, so the question is now one the learner has seen with help: it can never again be fresh independent evidence.
       if (!blind) exposeItem(this.db, userId, r.item, "practice-attempt", lt.iso);
-      const more = row.kind === "placement" ? this.advancePlacement(userId, cur) : false;
-      return { n, more };
+      if (row.kind === "placement") this.advancePlacement(userId, cur);
+      return { n, feedback };
     });
-    return this.answerReply(userId, row, graded.correct, graded.category, out.n, false, { graded, item: r.item, scope: r.scope, more: out.more });
+    return out.feedback ?? this.blindAnswerReply(userId, row.id, out.n, false);
   }
 
-  private answerReply(userId: string, row: AttemptRow, correct: boolean, category: string | null, attemptNumber: number, replayed: boolean, live: { graded: ReturnType<typeof gradeResponse>; item: ExerciseItem; scope: MusicScope; more: boolean } | null) {
-    // Independent attempts never say whether an answer was right: only that it was saved (and how many questions there are now,
-    // because a placement check can grow).
-    if (row.mode !== "practice") return { recorded: true as const, replayed, attemptNumber, itemsPlanned: (JSON.parse(this.row(userId, row.id).items) as unknown[]).length };
-    // Practice: the verdict, why, and (after repeated misses) the worked answer.
+  private blindAnswerReply(userId: string, attemptId: string, attemptNumber: number, replayed: boolean) {
+    return { recorded: true as const, replayed, attemptNumber, itemsPlanned: (JSON.parse(this.row(userId, attemptId).items) as unknown[]).length };
+  }
+
+  private practiceAnswerReply(correct: boolean, category: string | null, attemptNumber: number, replayed: boolean, live: { graded: ReturnType<typeof gradeResponse>; item: ExerciseItem; scope: MusicScope } | null) {
     const graded = live?.graded;
     const solution = live ? revealSolution(this.course.ix, live.item, live.scope, correct, attemptNumber) : undefined;
     return {
