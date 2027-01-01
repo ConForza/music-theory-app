@@ -106,7 +106,7 @@ describe("review hub grouping", () => {
   it("does not call a topic nearly mastered when the question pool is what limits it", async () => {
     const { api } = await signedIn();
     await completeSampleLesson(api.course);
-    const uid = (await (await fetch("/api/me")).json()).user.id as string;
+    const uid = (await fixtureAuth.me()).user.id as string;
     // Burn the line-note questions so the topic cannot reach mastered (see the API capacity tests).
     const { generateItem } = await import("@mtp/engine");
     const { effectiveScope } = await import("@mtp/curriculum");

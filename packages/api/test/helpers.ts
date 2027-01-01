@@ -24,6 +24,7 @@ export class Client {
   binding?: string;
   constructor(public app: App) {}
   async call(method: string, path: string, body?: unknown, headers: Record<string, string> = {}) {
+    if (this.cookie && !this.binding && !(method === "GET" && path === "/api/me")) await this.get("/api/me");
     const res = await this.app.fetch(
       new Request(`http://test.local${path}`, {
         method,
