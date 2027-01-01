@@ -310,7 +310,9 @@
       ],
       "feedback": {
         "correct": "The upbeat leads into the first downbeat, which begins the first full bar.",
-        "mistakes": {},
+        "mistakes": {
+          "evidence-misread": "Count the upbeat before the bar-line. The strong beat after that bar-line is the first downbeat."
+        },
         "fallback": "The upbeat leads into the first downbeat, which begins the first full bar."
       }
     }
@@ -544,7 +546,9 @@
       ],
       "feedback": {
         "correct": "A whole bar has six quavers. One at the start and five at the end make six.",
-        "mistakes": {},
+        "mistakes": {
+          "evidence-misread": "The top number gives six quavers for the whole bar. Subtract the one in the opening."
+        },
         "fallback": "A whole bar has six quavers. One at the start and five at the end make six."
       }
     },
@@ -580,7 +584,9 @@
       ],
       "feedback": {
         "correct": "Three crotchets fill a bar of 3/4, so this is a full opening bar.",
-        "mistakes": {},
+        "mistakes": {
+          "evidence-misread": "An upbeat would leave part of the bar empty. The three crotchets already fill it."
+        },
         "fallback": "Three crotchets fill a bar of 3/4, so this is a full opening bar."
       }
     }
