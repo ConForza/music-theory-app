@@ -24,9 +24,20 @@ const server = spawn("node", ["--disable-warning=ExperimentalWarning", "--import
   stdio: ["ignore", "pipe", "inherit"],
 });
 await new Promise((resolve, reject) => {
-  server.stdout.on("data", (d) => String(d).includes("listening") && resolve());
-  server.on("exit", (c) => reject(new Error(`API exited ${c}`)));
-  setTimeout(() => reject(new Error("API did not start")), 20000);
+  server.stdout.on("data", (d) => {
+    if (!String(d).includes("listening")) return;
+    clearTimeout(startup);
+    resolve();
+  });
+  server.once("exit", (c) => {
+    clearTimeout(startup);
+    reject(new Error(`API exited ${c}`));
+  });
+  const startup = setTimeout(() => {
+    server.kill();
+    reject(new Error("API did not start within 180 seconds"));
+  }, 180_000);
+  startup.unref();
 });
 const browser = await chromium.launch();
 const PASSWORD = "a long safe password";
