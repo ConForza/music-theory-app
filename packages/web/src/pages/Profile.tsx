@@ -1,4 +1,5 @@
-import { Link } from "react-router";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router";
 import { Icon } from "../components/Icon";
 import { SignOutButton } from "../components/SignOutButton";
 import { useApp, useCourseData } from "../state/app";
@@ -7,6 +8,10 @@ import { RegisterForm } from "./AccountForm";
 
 export function Profile() {
   const { me, refreshProgress } = useApp();
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash === "#save-h") document.getElementById("save-h")?.focus();
+  }, [hash]);
   const data = useCourseData();
   const { user, profile } = me!;
   const world = data.status === "ready" ? data.course.worlds[profile.selectedGrade - 1] : undefined;
@@ -25,7 +30,7 @@ export function Profile() {
 
       {user.isGuest && (
         <section className="card callout" aria-labelledby="save-h">
-          <h2 id="save-h"><Icon name="info" size={22} /> Keep your progress safe</h2>
+          <h2 id="save-h" tabIndex={-1}><Icon name="info" size={22} /> Keep your progress safe</h2>
           <p>You're using a guest profile. Your progress is stored on the server. This browser keeps your guest sign-in, which ends {daysLeft === null ? "after a while" : daysLeft <= 0 ? "today" : daysLeft === 1 ? "tomorrow" : `in ${daysLeft} days`}{endDate ? ` (${endDate})` : ""}. Signing out or clearing this browser’s data also ends access. Saving to an account keeps your work accessible.</p>
           <p>You don't have to register to keep learning. If you'd like to keep your progress, create a free account and everything you've done so far comes with you, on any device.</p>
           <RegisterForm submitLabel="Create my account" onDone={refreshProgress} />
