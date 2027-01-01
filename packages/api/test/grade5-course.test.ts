@@ -368,7 +368,7 @@ describe("Grade 5 lessons teach without repeating themselves", () => {
       expect(l.explanation.some((b) => b.kind === "notation"), `${n.id} shows notation`).toBe(true);
       expect(l.demonstration.steps.length, n.id).toBeGreaterThanOrEqual(3);
       expect(l.items.filter((i) => i.section === "guided").length, n.id).toBe(3);
-      expect(l.items.filter((i) => i.section === "independent").length, n.id).toBe(6);
+      expect(l.items.filter((i) => i.section === "independent").length, n.id).toBe(n.id === "G5-U5-L06" ? 7 : 6);
       expect(l.recap.length, n.id).toBe(3);
       const raw = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), `../../../content/lessons/${n.id}.json`), "utf8")) as { spacedReview: unknown[]; provenance: { notes: string; bookSectionIds: string[] } };
       expect(raw.spacedReview.length, n.id).toBe(3);

@@ -277,6 +277,42 @@
         },
         "fallback": "Not quite. When the ending complements the upbeat, the opening upbeat and the last bar together add up to one full bar."
       }
+    },
+    {
+      "id": "i.g3-u2-e1.guided-3",
+      "templateId": "t.g3.upbeat-facts",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "learning",
+      "prompt": "An upbeat starts a tune before its first full bar. Where is the first downbeat?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "opening",
+            "label": "On the first note of the upbeat"
+          },
+          {
+            "id": "full",
+            "label": "On the first beat of the first full bar"
+          },
+          {
+            "id": "middle",
+            "label": "In the middle of the first full bar"
+          }
+        ],
+        "correctOptionIds": [
+          "full"
+        ]
+      },
+      "hints": [
+        "Find the strong beat that begins a complete bar."
+      ],
+      "feedback": {
+        "correct": "The upbeat leads into the first downbeat, which begins the first full bar.",
+        "mistakes": {},
+        "fallback": "The upbeat leads into the first downbeat, which begins the first full bar."
+      }
     }
   ],
   "independent": [
@@ -471,11 +507,88 @@
         },
         "fallback": "Not quite. When the ending complements the upbeat, the opening upbeat and the last bar together add up to one full bar."
       }
+    },
+    {
+      "id": "i.g3-u2-e1.ind-5",
+      "templateId": "t.g3.upbeat-facts",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "A piece in 6/8 opens with one quaver. Its final bar complements the opening. How many quavers does the final bar contain?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "1",
+            "label": "One"
+          },
+          {
+            "id": "3",
+            "label": "Three"
+          },
+          {
+            "id": "5",
+            "label": "Five"
+          },
+          {
+            "id": "6",
+            "label": "Six"
+          }
+        ],
+        "correctOptionIds": [
+          "5"
+        ]
+      },
+      "hints": [
+        "Count the quavers in a whole bar, then take away the opening quaver."
+      ],
+      "feedback": {
+        "correct": "A whole bar has six quavers. One at the start and five at the end make six.",
+        "mistakes": {},
+        "fallback": "A whole bar has six quavers. One at the start and five at the end make six."
+      }
+    },
+    {
+      "id": "i.g3-u2-e1.ind-6",
+      "templateId": "t.g3.upbeat-facts",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "A piece in 3/4 opens with three crotchets before the first bar-line. What kind of bar is this?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "upbeat",
+            "label": "A partial bar with an upbeat"
+          },
+          {
+            "id": "full",
+            "label": "A full bar"
+          },
+          {
+            "id": "over",
+            "label": "A bar with too many beats"
+          }
+        ],
+        "correctOptionIds": [
+          "full"
+        ]
+      },
+      "hints": [
+        "Compare the length of the opening with the time signature."
+      ],
+      "feedback": {
+        "correct": "Three crotchets fill a bar of 3/4, so this is a full opening bar.",
+        "mistakes": {},
+        "fallback": "Three crotchets fill a bar of 3/4, so this is a full opening bar."
+      }
     }
   ],
   "recap": [
     "An upbeat is a partial opening bar. The first downbeat starts the next bar.",
-    "If the final bar complements the upbeat, together they make a full bar."
+    "If the final bar complements the upbeat, together they make a full bar.",
+    "The first downbeat starts the first full bar. The last bar may complement the upbeat when the music calls for it."
   ],
   "spacedReview": [
     {

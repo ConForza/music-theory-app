@@ -65,7 +65,7 @@ Evidence classes: A=148, B=89, C=8. Rules are in [EVIDENCE_INVENTORY.md](../EVID
 | t.g2.degree | identify | g2.11 | 4 | 0/0 | - | - | B | no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g2.interval-number | identify | g2.12 | 4 | 1/0 | - | - | A | - |
 | t.g2.terms | identify | g2.13 | 4 | 0/0 | Q2, Q38 | - | B | open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
-| t.g2.melody | apply-in-context | g1.21, g2.01, g2.03, g2.05, g2.09, g2.12, g2.13 | 4 | 0/1 | - | D1, D2, D3, D4 | B | Grade 1-level generator reused at this grade (decision 3); no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
+| t.g2.melody | apply-in-context | g1.21, g2.01, g2.03, g2.05, g2.09, g2.12, g2.13 | 4 | 0/2 | - | D1, D2, D3, D4 | B | Grade 1-level generator reused at this grade (decision 3); no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g2.beat-facts | identify | g2.01 | 4 | 1/1 | - | - | A | - |
 | t.g2.bar-judge | identify | g2.01, g2.02 | 4 | 1/0 | - | - | A | - |
 | t.g2.triplet-facts | identify | g2.03 | 4 | 1/0 | - | - | A | - |
@@ -103,7 +103,7 @@ Evidence classes: A=148, B=89, C=8. Rules are in [EVIDENCE_INVENTORY.md](../EVID
 | t.g3.degree | identify | g3.10 | 4 | 0/0 | - | D2 | B | no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g3.interval-quality | identify | g3.11 | 4 | 0/1 | - | D2 | B | no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g3.terms | identify | g3.12 | 4 | 0/1 | Q2, Q38 | D2 | B | open convention question Q2; open convention question Q38; no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
-| t.g3.melody | apply-in-context | g1.21, g3.01, g3.02, g3.04, g3.07, g3.11, g3.12 | 4 | 0/1 | - | D1, D2, D3, D4 | B | Grade 1-level generator reused at this grade (decision 3); no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
+| t.g3.melody | apply-in-context | g1.21, g3.01, g3.02, g3.04, g3.07, g3.11, g3.12 | 4 | 0/2 | - | D1, D2, D3, D4 | B | Grade 1-level generator reused at this grade (decision 3); no engine test names this template (only the generic self-consistency gate): teacher to check the sampled answers by hand |
 | t.g3.compound-facts | identify | g3.01 | 4 | 1/0 | - | D2 | A | - |
 | t.g3.compound-judge | identify | g3.02 | 4 | 1/0 | - | D2 | A | - |
 | t.g3.compound-rest-judge | identify | g3.02 | 4 | 1/0 | - | D2 | A | - |

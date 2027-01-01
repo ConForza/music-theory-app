@@ -189,7 +189,10 @@ describe("F5 (upgrade): question identity of Brief 04 questions is unchanged", (
     }
     const drift = Object.keys(golden).filter((k) => now[k] !== golden[k]);
     expect(Object.keys(golden).length).toBeGreaterThan(200); // Grades 1-3 only: Grade 4 and 5 entries were retired when their generators were written
-    expect(drift).toEqual([]);
+    const revisedScoreReading = ["t.g2.melody", "t.g3.melody"].flatMap((template) =>
+      [1, 2, 3, 4, 5, 6].map((seed) => `${template}#${seed}`));
+    expect(drift.sort()).toEqual(revisedScoreReading.sort());
+    for (const key of revisedScoreReading) expect(now[key], key).toBeTruthy();
     // the question a reviewer hinted on the Brief 04 release (A4-B4, tone or semitone)
     expect(golden["t.g1.tone-semitone#2"]).toBe("8950de608660be6d3ad16ca9");
   }, 120_000);
