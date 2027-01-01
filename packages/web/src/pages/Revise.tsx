@@ -269,7 +269,6 @@ export function RevisionPlayer() {
           <>
             <Question
               key={item.item.id}
-              nodeId=""
               item={item.item}
               index={idx + 1}
               total={total}

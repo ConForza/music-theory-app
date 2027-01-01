@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { api, ApiFailure, type AnswerResponse, type AttemptResult, type CompletionSummary, type LearnerItem, type LearnerLesson } from "../api/client";
+import { ApiFailure, type AnswerResponse, type AttemptResult, type CompletionSummary, type LearnerItem, type LearnerLesson } from "../api/client";
 import { Icon } from "../components/Icon";
 import { RewardPanel } from "../components/Engagement";
 import { Keyboard } from "../components/Keyboard";
@@ -147,7 +147,6 @@ export interface QuestionApi {
 }
 
 export function Question({
-  nodeId,
   item,
   index,
   total,
@@ -159,13 +158,12 @@ export function Question({
   final: finalProp = false,
   blind = false,
 }: {
-  nodeId: string;
   item: LearnerItem;
   index: number;
   total: number;
   onCorrect: () => void;
-  /** Where answers go (defaults to the lesson attempts API). */
-  source?: QuestionApi;
+  /** The session that issued this question owns its answers and hints. */
+  source: QuestionApi;
   eyebrow?: string;
   continueLabel?: string;
   /** An extra way forward after a wrong answer (review: go to the similar question). Retrying is always still offered. */
@@ -176,7 +174,7 @@ export function Question({
   blind?: boolean;
 }) {
   const final = finalProp || blind;
-  const send: QuestionApi = source ?? { attempt: (id, itemId, r) => api.attempt(nodeId, id, itemId, r), hint: (itemId, level) => api.hint(nodeId, itemId, level) };
+  const send = source;
   const [response, setResponse] = useState<AnswerResponse | null>(null);
   const [result, setResult] = useState<AttemptResult | null>(null);
   const [hints, setHints] = useState<string[]>([]);

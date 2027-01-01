@@ -27,6 +27,9 @@ export interface RunState {
   items: Record<string, ItemRunState>;
 }
 
+/** The run and content the learner actually saw when they made a change. */
+export type LessonRun = Pick<RunState, "run" | "contentVersion">;
+
 export interface CompletionSummary {
   /** What finishing earned (XP, goal, badges, concept evidence). Engagement only: never an input to unlocking. */
   rewards?: ReturnType<Engagement["rewardsFor"]>;
@@ -149,7 +152,8 @@ export class ProgressService {
     const states = this.states(userId);
     const st = states.get(nodeId)!;
     const outOfSequence = st.state === "locked" || st.outOfSequence;
-    return { ...lesson, access: { mode: outOfSequence ? ("explore" as const) : ("guided" as const), outOfSequence, foundations: outOfSequence ? this.foundations(nodeId, states) : [] } };
+    const current = this.row(userId, nodeId);
+    return { ...lesson, currentRun: current ? { run: current.run, contentVersion: current.content_version } : null, access: { mode: outOfSequence ? ("explore" as const) : ("guided" as const), outOfSequence, foundations: outOfSequence ? this.foundations(nodeId, states) : [] } };
   }
 
   private foundations(nodeId: string, states: Map<string, NodeProgress>): Array<{ nodeId: string; title: string; grade: number }> {
@@ -225,23 +229,27 @@ export class ProgressService {
     return { nodeId, run: row.run, phase: row.phase, contentVersion: row.content_version, items };
   }
 
-  private openRun(userId: string, nodeId: string) {
+  private requireRun(userId: string, nodeId: string, expected: LessonRun, open = true) {
     const row = this.row(userId, nodeId);
-    if (!row || !row.run_open) throw new ApiError(409, "not_started", "Start the lesson first.");
+    if (!row) throw new ApiError(409, "not_started", "Start the lesson first.");
+    if (row.run !== expected.run || (open && !row.run_open)) throw new ApiError(409, "stale_run", "This lesson run has ended. Reopen the lesson to continue.");
+    if (row.content_version !== expected.contentVersion || this.course.lesson(nodeId)?.contentVersion !== expected.contentVersion) {
+      throw new ApiError(409, "stale_lesson", "This lesson was updated. Reload to continue.");
+    }
     return row;
   }
 
-  setPhase(userId: string, nodeId: string, phase: Phase) {
+  setPhase(userId: string, nodeId: string, phase: Phase, expected: LessonRun) {
     this.openableLesson(userId, nodeId);
-    const row = this.openRun(userId, nodeId);
+    const row = this.requireRun(userId, nodeId, expected);
     // Phase only records where to resume the teaching steps; it never affects completion.
     this.db.prepare("UPDATE lesson_progress SET phase = ?, updated_at = ? WHERE user_id = ? AND node_id = ?").run(phase, this.now(), userId, nodeId);
     return { phase, run: row.run };
   }
 
-  hint(userId: string, nodeId: string, itemId: string, level: number): { hint: string; level: number } {
+  hint(userId: string, nodeId: string, itemId: string, level: number, expected: LessonRun): { hint: string; level: number } {
     this.openableLesson(userId, nodeId);
-    const row = this.openRun(userId, nodeId);
+    const row = this.requireRun(userId, nodeId, expected);
     const item = this.course.authoredItems(nodeId).find((i) => i.id === itemId);
     if (!item) throw new ApiError(404, "not_found", "Unknown question.");
     if (item.evidence === "independent" || item.hints.length === 0) throw new ApiError(409, "no_hints", "Hints are not available for this question.");
@@ -253,26 +261,26 @@ export class ProgressService {
   }
 
   /** Grade server-side and record. Replaying the same attemptId returns the stored result and records nothing new. */
-  attempt(userId: string, nodeId: string, attemptId: string, itemId: string, response: Response) {
+  attempt(userId: string, nodeId: string, attemptId: string, itemId: string, response: Response, expected: LessonRun) {
     const lesson = this.openableLesson(userId, nodeId);
-    const row = this.openRun(userId, nodeId);
-    if (row.content_version !== lesson.contentVersion) throw new ApiError(409, "stale_lesson", "This lesson was updated. Reload to continue.");
-    const item = this.course.authoredItems(nodeId).find((i) => i.id === itemId);
-    if (!item) throw new ApiError(404, "not_found", "Unknown question.");
+    if (expected.contentVersion !== lesson.contentVersion) throw new ApiError(409, "stale_lesson", "This lesson was updated. Reload to continue.");
 
     const prior = this.db.prepare("SELECT * FROM attempts WHERE user_id = ? AND id = ?").get(userId, attemptId) as
-      | { node_id: string; item_id: string; run: number; response: string; correct: number; mistake_category: string | null; attempt_number: number }
+      | { node_id: string; item_id: string; run: number; content_version: number; response: string; correct: number; mistake_category: string | null; attempt_number: number }
       | undefined;
+    if (prior && (prior.node_id !== nodeId || prior.item_id !== itemId || prior.run !== expected.run ||
+      prior.content_version !== expected.contentVersion || prior.response !== JSON.stringify(response))) {
+      throw new ApiError(409, "attempt_conflict", "That attempt id was already used for a different answer. Check again to send a new one.");
+    }
+    const item = this.course.authoredItems(nodeId).find((i) => i.id === itemId);
+    if (!item) throw new ApiError(404, "not_found", "Unknown question.");
     if (prior) {
-      // An id is an immutable command: same question, same run, same answer. Anything else is a client bug or a replay attack.
-      if (prior.node_id !== nodeId || prior.item_id !== itemId || prior.run !== row.run || prior.response !== JSON.stringify(response)) {
-        throw new ApiError(409, "attempt_conflict", "That attempt id was already used for a different answer. Check again to send a new one.");
-      }
       // Grading is deterministic, so the explanation can be recomputed; the stored verdict stays authoritative.
       const again = gradeResponse(this.course.ix, item, response, this.course.scopeFor(nodeId, item));
       return this.result(item, prior.correct === 1, prior.mistake_category, prior.attempt_number, true, again, nodeId);
     }
 
+    const row = this.requireRun(userId, nodeId, expected);
     const graded: GradeResult = gradeResponse(this.course.ix, item, response, this.course.scopeFor(nodeId, item));
     const number = tx(this.db, () => {
       const n =
@@ -318,18 +326,13 @@ export class ProgressService {
    * The server decides completion: every playable question must have a correct attempt in the current run.
    * Idempotent: completing a closed run returns the stored summary.
    */
-  complete(userId: string, nodeId: string) {
+  complete(userId: string, nodeId: string, expected: LessonRun) {
     const lesson = this.openableLesson(userId, nodeId);
     const closed = tx(this.db, () => {
-      const row = this.row(userId, nodeId);
-      if (!row) throw new ApiError(409, "not_started", "Start the lesson first.");
+      const row = this.requireRun(userId, nodeId, expected, false);
       if (!row.run_open) {
         const stored = this.db.prepare("SELECT last_stats FROM lesson_progress WHERE user_id = ? AND node_id = ?").get(userId, nodeId) as { last_stats: string };
         return { ...(JSON.parse(stored.last_stats) as Omit<CompletionSummary, "nextNodeId">), alreadyComplete: true, run: row.run };
-      }
-      // The open run must belong to the lesson as it is served now; old answers never complete newer material.
-      if (row.content_version !== lesson.contentVersion) {
-        throw new ApiError(409, "stale_lesson", "This lesson was updated since you started it. Reload to begin the new version.");
       }
       const run = this.runState(userId, nodeId);
       const missing = lesson.items.filter((i) => !run.items[i.id]?.correct).map((i) => i.id);

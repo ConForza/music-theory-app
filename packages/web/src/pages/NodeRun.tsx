@@ -137,7 +137,6 @@ export function NodeRun({ nodeId }: { nodeId: string }) {
         {item && (
           <Question
             key={item.item.id}
-            nodeId={nodeId}
             item={item.item}
             index={idx + 1}
             total={total}

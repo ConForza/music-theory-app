@@ -230,7 +230,7 @@ describe("P1b: an operation begun for one learner is never sent, or retried, as 
       return exp.attempts.length;
     })();
     breakIt(h);
-    const sent = api.attempt(LESSON, crypto.randomUUID(), firstItem(h), G); // fails once; a retry is now waiting out its backoff
+    const sent = api.attempt(LESSON, crypto.randomUUID(), firstItem(h), G, { run: 1, contentVersion: 1 }); // fails once; a retry is now waiting out its backoff
     const outcome = sent.then(() => "sent", (e: ApiFailure) => e.code);
     await waitFor(() => expect(h.calls.filter((c) => /POST .*\/attempts/.test(c))).toHaveLength(1));
     // the learner changes (A leaves, B signs in) while that retry is pending, as with SPA navigation
@@ -255,7 +255,7 @@ describe("P1b: an operation begun for one learner is never sent, or retried, as 
     await api.start(LESSON);
     h.loseNext(/POST .*\/attempts/, 1); // committed, reply lost
     const id = crypto.randomUUID();
-    const r = await api.attempt(LESSON, id, firstItem(h), G);
+    const r = await api.attempt(LESSON, id, firstItem(h), G, { run: 1, contentVersion: 1 });
     expect(r.correct).toBe(true);
     expect(((await api.exportData()) as { attempts: unknown[] }).attempts).toHaveLength(1);
   });
@@ -521,26 +521,37 @@ describe("P3/P4: choosing a grade or a start never navigates before it is saved"
   });
 
   describe("onboarding for someone already signed in (\"New to music theory\" and the grade picker)", () => {
-    async function signedInNotOnboarded(user: User, h: ReturnType<typeof startApi>) {
-      await fixtureAuth.guest(); // a session exists but onboarding was never finished
+    const onboardingPatches = (h: ReturnType<typeof startApi>) => h.profilePatches.filter((p) => p.onboarded === true);
+    async function signedInNotOnboarded() {
+      await fixtureAuth.guest();
+      await api.patchProfile({ timezone: Intl.DateTimeFormat().resolvedOptions().timeZone });
       renderApp("/");
       await screen.findByRole("heading", { name: "How much music theory do you know?" });
-      void user;
-      void h;
     }
+
+    it("synchronises the device zone independently of onboarding", async () => {
+      const h = startApi();
+      const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const differentZone = deviceZone === "Europe/London" ? "UTC" : "Europe/London";
+      await fixtureAuth.guest();
+      await api.patchProfile({ timezone: differentZone });
+      renderApp("/");
+      await waitFor(() => expect(h.profilePatches).toContainEqual({ timezone: deviceZone }));
+      expect(onboardingPatches(h)).toEqual([]);
+    });
     it("'New to music theory': failure is reported with a retry, no unhandled rejection, and one save per attempt", async () => {
       const h = startApi();
       const unhandled = vi.fn();
       process.on("unhandledRejection", unhandled);
       const user = userEvent.setup();
-      await signedInNotOnboarded(user, h);
+      await signedInNotOnboarded();
       h.failNext(/PATCH \/api\/me\/profile/, 1);
       await user.click(screen.getByRole("button", { name: /New to music theory/ }));
       expect(await screen.findByRole("alert")).toHaveTextContent(/wasn't saved/i);
       expect(screen.getByRole("heading", { name: "How much music theory do you know?" })).toBeInTheDocument();
       await user.click(screen.getByRole("button", { name: "Try again" }));
       await screen.findByRole("region", { name: /Treble clef: notes on the lines/ });
-      expect(patches(h)).toBe(2);
+      expect(onboardingPatches(h)).toHaveLength(2);
       await flush();
       process.off("unhandledRejection", unhandled);
       expect(unhandled).not.toHaveBeenCalled();
@@ -549,7 +560,7 @@ describe("P3/P4: choosing a grade or a start never navigates before it is saved"
     it("double taps while saving make one request", async () => {
       const h = startApi();
       const user = userEvent.setup();
-      await signedInNotOnboarded(user, h);
+      await signedInNotOnboarded();
       const slow = h.hold(/PATCH \/api\/me\/profile/);
       const btn = screen.getByRole("button", { name: /New to music theory/ });
       await user.click(btn);
@@ -557,13 +568,13 @@ describe("P3/P4: choosing a grade or a start never navigates before it is saved"
       await user.click(btn);
       slow.release();
       await screen.findByRole("region", { name: /Treble clef: notes on the lines/ });
-      expect(patches(h)).toBe(1);
+      expect(onboardingPatches(h)).toHaveLength(1);
     });
 
     it("the grade picker keeps the chosen answers while the save is retried", async () => {
       const h = startApi();
       const user = userEvent.setup();
-      await signedInNotOnboarded(user, h);
+      await signedInNotOnboarded();
       await user.click(screen.getByRole("button", { name: /I already know some theory/ }));
       h.setOffline(true);
       await user.click(await screen.findByRole("button", { name: /^Grade 4:/ }));

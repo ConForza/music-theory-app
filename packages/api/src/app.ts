@@ -436,22 +436,26 @@ export function createApp(opts: AppOptions) {
     return progress.start(ctx.user!.id, nodeParam(ctx.params[0]!), { explore: b.explore === true });
   });
 
+  const lessonRun = z.object({ run: z.number().int().positive(), contentVersion: z.number().int().positive() }).strict();
   route("PUT", "/api/lessons/:nodeId/phase", true, async (ctx) => {
-    const { phase } = parse(z.object({ phase: z.enum(PHASES) }).strict(), await ctx.body());
-    return progress.setPhase(ctx.user!.id, nodeParam(ctx.params[0]!), phase);
+    const b = parse(lessonRun.extend({ phase: z.enum(PHASES) }), await ctx.body());
+    return progress.setPhase(ctx.user!.id, nodeParam(ctx.params[0]!), b.phase, b);
   });
 
   route("POST", "/api/lessons/:nodeId/hint", true, async (ctx) => {
-    const b = parse(z.object({ itemId: z.string().min(1).max(100), level: z.number().int().min(1).max(10) }).strict(), await ctx.body());
-    return progress.hint(ctx.user!.id, nodeParam(ctx.params[0]!), b.itemId, b.level);
+    const b = parse(lessonRun.extend({ itemId: z.string().min(1).max(100), level: z.number().int().min(1).max(10) }), await ctx.body());
+    return progress.hint(ctx.user!.id, nodeParam(ctx.params[0]!), b.itemId, b.level, b);
   });
 
   route("POST", "/api/lessons/:nodeId/attempts", true, async (ctx) => {
-    const b = parse(AttemptBody, await ctx.body());
-    return progress.attempt(ctx.user!.id, nodeParam(ctx.params[0]!), b.attemptId, b.itemId, b.response);
+    const b = parse(AttemptBody.merge(lessonRun), await ctx.body());
+    return progress.attempt(ctx.user!.id, nodeParam(ctx.params[0]!), b.attemptId, b.itemId, b.response, b);
   });
 
-  route("POST", "/api/lessons/:nodeId/complete", true, (ctx) => progress.complete(ctx.user!.id, nodeParam(ctx.params[0]!)));
+  route("POST", "/api/lessons/:nodeId/complete", true, async (ctx) => {
+    const b = parse(lessonRun, await ctx.body());
+    return progress.complete(ctx.user!.id, nodeParam(ctx.params[0]!), b);
+  });
 
   // ---- practice, review, challenge and assessment runs (Brief 05) ----------------------------------------------------
   route("POST", "/api/nodes/:nodeId/start", true, (ctx) => nodes.start(ctx.user!.id, nodeParam(ctx.params[0]!)));
@@ -520,6 +524,7 @@ export function createApp(opts: AppOptions) {
     return prep.startPlacement(ctx.user!.id, b.seed);
   });
   route("GET", "/api/prep/attempts/:id", true, (ctx) => prep.view(ctx.user!.id, ctx.params[0]!));
+  route("POST", "/api/prep/attempts/:id/timer", true, (ctx) => prep.startTimer(ctx.user!.id, ctx.params[0]!));
   route("GET", "/api/prep/attempts/:id/result", true, (ctx) => prep.result(ctx.user!.id, ctx.params[0]!));
   route("POST", "/api/prep/attempts/:id/hint", true, async (ctx) => {
     const b = parse(z.object({ itemId: z.string().min(1).max(100), level: z.number().int().min(1).max(10) }).strict(), await ctx.body());
