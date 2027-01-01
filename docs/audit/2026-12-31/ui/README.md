@@ -74,6 +74,8 @@ Fixed teaching example, no seed or marked response. Open G5-U3-L05, [written A m
 
 `content/lessons/G5-U3-L05.json:28–77`, `pages/LessonSteps.tsx:46–56,87–92,116–121`, `components/notation/layout.ts:714–750`, `lib/audio.ts:30–38,111–132`. Playback follows the fragment without a sounding transposition. Label written playback or provide explicit written and concert options. Verify a tuner reference for B♭, A and F examples where applicable, including octave boundaries, with one highlight per onset.
 
+The existing passing test at `packages/web/e2e/g5.mjs:418–438` uses an AudioContext substitute and the later **Play all** demonstration, which already has a concert G major fragment in this lesson. Its transposition-ratio assertion calculates both sides from a constant A4. It never measures the earlier **Listen** control or compares those two lesson views. A useful new test would record both controls on one device and check their labels and frequencies against an independent written-to-concert pair.
+
 Second click scheduled four further attacks. Chromium was running at scheduling. WebKit initially reported suspended and was running by 400 ms after interaction. The code cancels pending work and releases voices on replay and when hidden. This measures Web Audio scheduling only. Test acoustic output, mute switch, Bluetooth route changes, calls, locking, backgrounding, denied autoplay and repeated taps on hardware.
 
 ## Accessibility and hardware gate

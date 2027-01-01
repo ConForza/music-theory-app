@@ -9,6 +9,13 @@ def summary(i):
 def groups(a):
     yield a
     for x in a.get('parts',[]):yield from groups(x['answer'])
+def tuplet_sizes(x):
+    if isinstance(x,dict):
+        if x.get('kind')=='tuplet':
+            yield (x.get('actual'),'/'.join(sorted(set(e['duration']['value'] for e in x['events']))))
+        for v in x.values():yield from tuplet_sizes(v)
+    elif isinstance(x,list):
+        for v in x:yield from tuplet_sizes(v)
 outcomes=read('syllabus/abrsm-2020-outcomes')['outcomes']
 for g in range(1,6):
     gid='grade-'+str(g)
@@ -34,6 +41,7 @@ for g in range(1,6):
                         counts['repeat']+=1
                     seen[s]=i['id']
     print('Grade',g,len(lessons),'lessons including optional,',len(templates),'templates',dict(counts))
+    print('Tuplet objects in fixed lesson JSON',dict(collections.Counter(tuplet_sizes(lessons))))
     for o in outcomes:
         if o['grade']!=g:continue
         key=o['id']

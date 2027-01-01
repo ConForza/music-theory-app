@@ -47,6 +47,8 @@ Teach pickup recognition on the main path and ask for the missing time or the do
 
 **Other boundary checks for the same syllabus review.** Grade 1 teaches degree 8 (`G1-U5-L07.json:10,18,107`), but `families.ts:398–415` offers 1–7 for an isolated pitch. `grade2.ts:848–867` asks for 2–7 by name. Neither demonstrates recognition above an octave or below a specified tonic. Use a visible tonic and test 1 versus 8, displaced notes in Grade 2 and notes below in Grade 3. Include Grade 2 3/8 (present in G2-U2-L02), all prescribed triplet sizes and Grade 3 triplet demisemiquavers. A dotted minim rest in 12/8 is discussed at `G3-U1-L04.json:117` before the detailed Grade 4 listing for 6/4 and 9/4. Distinguish additional conventions from required material. Do the same for nonuplets versus Grade 5 quintuplets and sextuplets. These are scope cautions, not assertions of invalid music.
 
+The fixed lesson inventory counted 27 Grade 2 triplet objects, covering semiquaver through minim values, including mixed groups. In Grade 3 all six triplet objects used quavers. Compare G3-U1-L05 lines 18–105 and the quaver-specific templates in `packages/engine/src/generate/grade3.ts:303–374`. A triplet of demisemiquavers occupies one ordinary semiquaver. No such written group was found in the fixed Grade 3 lessons. Grade 4 had 13 quaver and one crotchet duplet objects, with no semiquaver duplet object. Counted objects include any duplicate representation and are not unique exercises. For each missing size check a new written example against beat totals, beaming, timing and a plausible wrong value. These observations concern authored content only.
+
 <a id="c03"></a>
 
 ### C03 · P2 · Whole-syllabus claim exceeds the examination blueprint · All grades
@@ -58,8 +60,8 @@ This consolidates outstanding decisions 1–3 in [the owner's record](../../sign
 | 1 | 46 | 21 | 4% | 8 rhythm, 6 metre, 2 intervals, 2 chords |
 | 2 | 30 | 13 | 6% | 8 scales, 2 terms, 4 context |
 | 3 | 28 | 12 | 1% | 8 scales, 2 rhythm, 4 context |
-| 4 | 40 | 18 | 2% | Four designated score items plus outcome sections |
-| 5 | 36 | 16 | 2% | Four designated score items plus outcome sections |
+| 4 | 40 | 18 | 2% | 6 scales, 4 chords, 2 intervals, 4 context |
+| 5 | 36 | 16 | 2% | 2 scales, 2 intervals, 4 cadences, 6 context |
 
 Six fresh-learner seeds per grade (11, 23, 37, 53, 71, 89), 30 papers, all targeted tags present, no within-paper duplicates reported. See [domain counts](../../curriculum/PRACTICE_EXAM_COVERAGE.md). Official section maxima in order are 15/15/15/10/10/5/5 then 10/10/15/10/10/10/10 for Grades 4–5, out of 75. These are marks. App domain labels, item counts and multi-part demands cannot be compared one-for-one.
 
