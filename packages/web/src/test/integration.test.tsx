@@ -72,7 +72,10 @@ describe("practice calls are bound to the learner who began them", () => {
     breakIt(h);
     const outcome = api.practiceAttempt(crypto.randomUUID(), item.id, ANSWER).then(() => "sent", (e: ApiFailure) => e.code);
     await waitFor(() => expect(sentAttempts(h)).toHaveLength(1));
-    await act(async () => probe().setMe(null)); // A signs out ...
+    await act(async () => {
+      await fixtureAuth.logout();
+      probe().setMe(null);
+    }); // A signs out ...
     await act(async () => probe().setMe(await fixtureAuth.login(creds(BEN)))); // ... B signs in while the retry waits out its backoff
     await act(async () => void (await new Promise((r) => setTimeout(r, 1500))));
     expect(await outcome).toBe("aborted");
@@ -110,7 +113,10 @@ describe("practice calls are bound to the learner who began them", () => {
       api.practice(), api.practiceHint(item.id, 1), api.generate("t.g1.note-read"),
     ].map((p) => p.then(() => "done", (e: ApiFailure) => e.code));
     await waitFor(() => slow.forEach((s) => expect(s.seen()).toBe(1)));
-    await act(async () => probe().setMe(null));
+    await act(async () => {
+      await fixtureAuth.logout();
+      probe().setMe(null);
+    });
     await act(async () => probe().setMe(await fixtureAuth.login(creds(BEN))));
     slow.forEach((s) => s.release());
     expect(await Promise.all(results)).toEqual(["aborted", "aborted", "aborted"]);
@@ -124,8 +130,8 @@ describe("Brief 02 hint and feedback announcements also hold in the practice lab
     const { default: userEvent } = await import("@testing-library/user-event");
     const { renderApp } = await import("./harness");
     const h = startApi();
-    await fetch("/api/auth/guest", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
-    await fetch("/api/me/profile", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ onboarded: true, experience: "new" }) });
+    await fixtureAuth.guest();
+    await api.patchProfile({ onboarded: true, experience: "new" });
     const user = userEvent.setup();
     renderApp(`/practice/${SET}`);
     await screen.findByRole("heading", { level: 1 });

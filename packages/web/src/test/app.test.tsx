@@ -270,6 +270,7 @@ describe("sign-out is honest (review R1)", () => {
     await gotoSettings(user);
     breakIt(api);
     await user.click(screen.getByRole("button", { name: "Sign out" }));
+    await user.click(screen.getByRole("button", { name: "Discard guest access and sign out" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(/still signed in/);
     expect(screen.getByRole("heading", { name: "Settings" })).toBeInTheDocument();
     // reconnect and refresh: the account is still open (the server never closed it), and the UI never claimed otherwise
@@ -278,6 +279,7 @@ describe("sign-out is honest (review R1)", () => {
     renderApp("/settings");
     expect(await screen.findByRole("heading", { name: "Settings" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Sign out" }));
+    await user.click(screen.getByRole("button", { name: "Discard guest access and sign out" }));
     expect(await screen.findByRole("heading", { name: /Learn music theory/ })).toBeInTheDocument();
     expect((await fetch("/api/me")).status).toBe(401);
   });
@@ -291,8 +293,9 @@ describe("sign-out is honest (review R1)", () => {
     await screen.findByText("Guest profile");
     api.setOffline(true);
     await user.click(screen.getByRole("button", { name: "Sign out" }));
+    await user.click(screen.getByRole("button", { name: "Discard guest access and sign out" }));
     expect(await screen.findByRole("alert", undefined, { timeout: 3000 })).toHaveTextContent(/still signed in/);
-    expect(screen.getByRole("button", { name: "Try signing out again" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Discard guest access and sign out" })).toBeInTheDocument();
   });
 });
 
@@ -315,7 +318,8 @@ describe("a lost response never lends its result to a different answer (review R
     expect(await screen.findByText("Not quite")).toBeInTheDocument();
     expect(screen.queryByText("Correct!")).toBeNull();
     // an unchanged retry still reuses its id: only the G attempt and the A attempt exist
-    const exported = (await (await fetch("/api/me/export")).json()) as { attempts: Array<{ response: string }> };
+    const { api: learnerApi } = await import("../api/client");
+    const exported = await learnerApi.exportData() as { attempts: Array<{ response: string }> };
     expect(exported.attempts.map((a) => JSON.parse(a.response).letter)).toEqual(["G", "A"]);
   });
 });
