@@ -2,14 +2,15 @@
   "schemaVersion": 1,
   "id": "lc.G5-U5-L06",
   "lessonId": "G5-U5-L06",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "locale": "en-GB",
   "objective": {
     "statement": "Know the Italian, German and French terms and directions of Grade 5 and use them.",
     "successCriteria": [
       "I know the Italian terms of Grade 5.",
       "I can translate simple German and French directions such as sehr langsam or très lent.",
-      "I know the piano pedal and hand directions."
+      "I know the piano pedal and hand directions.",
+      "I can explain con spirito."
     ]
   },
   "explanation": [
@@ -78,7 +79,7 @@
     },
     {
       "kind": "text",
-      "text": "Learn a term with its meaning in a short phrase, and notice words you already know. Terms with similar meanings (for example dolente and piangevole) are never offered as wrong answers for each other, so the right answer is always the only one that fits."
+      "text": "Learn a term with its meaning in a short phrase, and notice words you already know. Terms with similar meanings (for example dolente and piangevole) are never offered as wrong answers for each other, so the right answer is always the only one that fits. “con spirito” means with spirit."
     },
     {
       "kind": "tip",
@@ -677,6 +678,62 @@
           "wrong-category": "That answer belongs to a different kind of instruction. Ask yourself: is this about speed, volume, or how the notes are played?"
         },
         "fallback": "Not quite. Read the explanation, then try a similar question."
+      }
+    },
+    {
+      "id": "i.g5-u5-l06.syllabus-term-1",
+      "templateId": "t.g5.terms",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "A part is marked “con spirito”. How should the player perform it?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "2",
+            "label": "Very quietly"
+          },
+          {
+            "id": "4",
+            "label": "Short and detached"
+          },
+          {
+            "id": "3",
+            "label": "Repeat from the beginning"
+          },
+          {
+            "id": "1",
+            "label": "With spirit"
+          }
+        ],
+        "correctOptionIds": [
+          "1"
+        ],
+        "diagnoses": {
+          "2": {
+            "category": "wrong-category",
+            "reason": "“Very quietly” describes another direction. “con spirito” means with spirit."
+          },
+          "4": {
+            "category": "wrong-category",
+            "reason": "“Short and detached” describes another direction. “con spirito” means with spirit."
+          },
+          "3": {
+            "category": "wrong-category",
+            "reason": "“Repeat from the beginning” describes another direction. “con spirito” means with spirit."
+          }
+        }
+      },
+      "hints": [
+        "Say what the word asks the player to change about the speed or character."
+      ],
+      "feedback": {
+        "correct": "“con spirito” means with spirit.",
+        "mistakes": {
+          "wrong-category": "Look for the English instruction that matches the original direction."
+        },
+        "fallback": "Look for the direction that means with spirit."
       }
     }
   ],

@@ -2,14 +2,15 @@
   "schemaVersion": 1,
   "id": "lc.G4-U5-L06",
   "lessonId": "G4-U5-L06",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "locale": "en-GB",
   "objective": {
     "statement": "Learn two more Grade 4 words: veloce and voce.",
     "successCriteria": [
       "I know veloce means swift.",
       "I know voce means voice.",
-      "I can explain sotto voce as in an undertone."
+      "I can explain sotto voce as in an undertone.",
+      "I can explain animé, douce, lent, modéré, retenu, vite."
     ]
   },
   "explanation": [
@@ -100,6 +101,10 @@
     {
       "kind": "tip",
       "text": "Veloce = swift. Voce = voice, as in sotto voce."
+    },
+    {
+      "kind": "text",
+      "text": "“animé” means lively. “douce” means sweet or gentle. “lent” means slow. “modéré” means at a moderate speed. “retenu” means held back. “vite” means quick."
     }
   ],
   "demonstration": {
@@ -967,6 +972,342 @@
           "wrong-category": "That answer belongs to a different kind of instruction. Ask yourself: is this about speed, volume, or how the notes are played?"
         },
         "fallback": "Not quite. Read the explanation, then try a similar question."
+      }
+    },
+    {
+      "id": "i.g4-u5-l06.syllabus-term-1",
+      "templateId": "t.g4.book-terms",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "A part is marked “animé”. How should the player perform it?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "2",
+            "label": "Very quietly"
+          },
+          {
+            "id": "4",
+            "label": "Short and detached"
+          },
+          {
+            "id": "3",
+            "label": "Repeat from the beginning"
+          },
+          {
+            "id": "1",
+            "label": "Lively"
+          }
+        ],
+        "correctOptionIds": [
+          "1"
+        ],
+        "diagnoses": {
+          "2": {
+            "category": "wrong-category",
+            "reason": "“Very quietly” describes another direction. “animé” means lively."
+          },
+          "4": {
+            "category": "wrong-category",
+            "reason": "“Short and detached” describes another direction. “animé” means lively."
+          },
+          "3": {
+            "category": "wrong-category",
+            "reason": "“Repeat from the beginning” describes another direction. “animé” means lively."
+          }
+        }
+      },
+      "hints": [
+        "Say what the word asks the player to change about the speed or character."
+      ],
+      "feedback": {
+        "correct": "“animé” means lively.",
+        "mistakes": {
+          "wrong-category": "Look for the English instruction that matches the original direction."
+        },
+        "fallback": "Look for the direction that means lively."
+      }
+    },
+    {
+      "id": "i.g4-u5-l06.syllabus-term-2",
+      "templateId": "t.g4.book-terms",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "A part is marked “douce”. How should the player perform it?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "3",
+            "label": "Short and detached"
+          },
+          {
+            "id": "1",
+            "label": "Sweet or gentle"
+          },
+          {
+            "id": "4",
+            "label": "At a steady march"
+          },
+          {
+            "id": "2",
+            "label": "Repeat from the beginning"
+          }
+        ],
+        "correctOptionIds": [
+          "1"
+        ],
+        "diagnoses": {
+          "3": {
+            "category": "wrong-category",
+            "reason": "“Short and detached” describes another direction. “douce” means sweet or gentle."
+          },
+          "4": {
+            "category": "wrong-category",
+            "reason": "“At a steady march” describes another direction. “douce” means sweet or gentle."
+          },
+          "2": {
+            "category": "wrong-category",
+            "reason": "“Repeat from the beginning” describes another direction. “douce” means sweet or gentle."
+          }
+        }
+      },
+      "hints": [
+        "Say what the word asks the player to change about the speed or character."
+      ],
+      "feedback": {
+        "correct": "“douce” means sweet or gentle.",
+        "mistakes": {
+          "wrong-category": "Look for the English instruction that matches the original direction."
+        },
+        "fallback": "Look for the direction that means sweet or gentle."
+      }
+    },
+    {
+      "id": "i.g4-u5-l06.syllabus-term-3",
+      "templateId": "t.g4.book-terms",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "A part is marked “lent”. How should the player perform it?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "2",
+            "label": "Short and detached"
+          },
+          {
+            "id": "4",
+            "label": "Gradually louder"
+          },
+          {
+            "id": "3",
+            "label": "At a steady march"
+          },
+          {
+            "id": "1",
+            "label": "Slow"
+          }
+        ],
+        "correctOptionIds": [
+          "1"
+        ],
+        "diagnoses": {
+          "2": {
+            "category": "wrong-category",
+            "reason": "“Short and detached” describes another direction. “lent” means slow."
+          },
+          "4": {
+            "category": "wrong-category",
+            "reason": "“Gradually louder” describes another direction. “lent” means slow."
+          },
+          "3": {
+            "category": "wrong-category",
+            "reason": "“At a steady march” describes another direction. “lent” means slow."
+          }
+        }
+      },
+      "hints": [
+        "Say what the word asks the player to change about the speed or character."
+      ],
+      "feedback": {
+        "correct": "“lent” means slow.",
+        "mistakes": {
+          "wrong-category": "Look for the English instruction that matches the original direction."
+        },
+        "fallback": "Look for the direction that means slow."
+      }
+    },
+    {
+      "id": "i.g4-u5-l06.syllabus-term-4",
+      "templateId": "t.g4.book-terms",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "A part is marked “modéré”. How should the player perform it?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "3",
+            "label": "Gradually louder"
+          },
+          {
+            "id": "1",
+            "label": "At a moderate speed"
+          },
+          {
+            "id": "4",
+            "label": "Smooth and joined"
+          },
+          {
+            "id": "2",
+            "label": "At a steady march"
+          }
+        ],
+        "correctOptionIds": [
+          "1"
+        ],
+        "diagnoses": {
+          "3": {
+            "category": "wrong-category",
+            "reason": "“Gradually louder” describes another direction. “modéré” means at a moderate speed."
+          },
+          "4": {
+            "category": "wrong-category",
+            "reason": "“Smooth and joined” describes another direction. “modéré” means at a moderate speed."
+          },
+          "2": {
+            "category": "wrong-category",
+            "reason": "“At a steady march” describes another direction. “modéré” means at a moderate speed."
+          }
+        }
+      },
+      "hints": [
+        "Say what the word asks the player to change about the speed or character."
+      ],
+      "feedback": {
+        "correct": "“modéré” means at a moderate speed.",
+        "mistakes": {
+          "wrong-category": "Look for the English instruction that matches the original direction."
+        },
+        "fallback": "Look for the direction that means at a moderate speed."
+      }
+    },
+    {
+      "id": "i.g4-u5-l06.syllabus-term-5",
+      "templateId": "t.g4.book-terms",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "A part is marked “retenu”. How should the player perform it?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "2",
+            "label": "Gradually louder"
+          },
+          {
+            "id": "4",
+            "label": "Very quietly"
+          },
+          {
+            "id": "3",
+            "label": "Smooth and joined"
+          },
+          {
+            "id": "1",
+            "label": "Held back"
+          }
+        ],
+        "correctOptionIds": [
+          "1"
+        ],
+        "diagnoses": {
+          "2": {
+            "category": "wrong-category",
+            "reason": "“Gradually louder” describes another direction. “retenu” means held back."
+          },
+          "4": {
+            "category": "wrong-category",
+            "reason": "“Very quietly” describes another direction. “retenu” means held back."
+          },
+          "3": {
+            "category": "wrong-category",
+            "reason": "“Smooth and joined” describes another direction. “retenu” means held back."
+          }
+        }
+      },
+      "hints": [
+        "Say what the word asks the player to change about the speed or character."
+      ],
+      "feedback": {
+        "correct": "“retenu” means held back.",
+        "mistakes": {
+          "wrong-category": "Look for the English instruction that matches the original direction."
+        },
+        "fallback": "Look for the direction that means held back."
+      }
+    },
+    {
+      "id": "i.g4-u5-l06.syllabus-term-6",
+      "templateId": "t.g4.book-terms",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "A part is marked “vite”. How should the player perform it?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "3",
+            "label": "Very quietly"
+          },
+          {
+            "id": "1",
+            "label": "Quick"
+          },
+          {
+            "id": "4",
+            "label": "Repeat from the beginning"
+          },
+          {
+            "id": "2",
+            "label": "Smooth and joined"
+          }
+        ],
+        "correctOptionIds": [
+          "1"
+        ],
+        "diagnoses": {
+          "3": {
+            "category": "wrong-category",
+            "reason": "“Very quietly” describes another direction. “vite” means quick."
+          },
+          "4": {
+            "category": "wrong-category",
+            "reason": "“Repeat from the beginning” describes another direction. “vite” means quick."
+          },
+          "2": {
+            "category": "wrong-category",
+            "reason": "“Smooth and joined” describes another direction. “vite” means quick."
+          }
+        }
+      },
+      "hints": [
+        "Say what the word asks the player to change about the speed or character."
+      ],
+      "feedback": {
+        "correct": "“vite” means quick.",
+        "mistakes": {
+          "wrong-category": "Look for the English instruction that matches the original direction."
+        },
+        "fallback": "Look for the direction that means quick."
       }
     }
   ],

@@ -51,7 +51,8 @@ export interface GeneratedItem {
   };
 }
 
-const generatorFor = (t: ExerciseTemplate) => GRADE1_GENERATORS[t.id] ?? GRADE2_GENERATORS[t.id] ?? GRADE3_GENERATORS[t.id] ?? GRADE4_GENERATORS[t.id] ?? GRADE5_GENERATORS[t.id] ?? BOOK_GENERATORS[t.id] ?? GENERATORS[t.familyId]?.(t);
+const fixedOnly = new Set(["t.g2.melodic-preview"]);
+const generatorFor = (t: ExerciseTemplate) => fixedOnly.has(t.id) ? undefined : GRADE1_GENERATORS[t.id] ?? GRADE2_GENERATORS[t.id] ?? GRADE3_GENERATORS[t.id] ?? GRADE4_GENERATORS[t.id] ?? GRADE5_GENERATORS[t.id] ?? BOOK_GENERATORS[t.id] ?? GENERATORS[t.familyId]?.(t);
 export const generatorTemplateIds = (ix: CurriculumIndex): string[] => [...ix.templates.values()].filter((t) => generatorFor(t) !== undefined).map((t) => t.id);
 
 /**
@@ -70,6 +71,13 @@ export const GENERATOR_REVISION = 1;
  */
 export const TEMPLATE_REVISIONS: Record<string, number> = {
   "t.g1.middle-c-find": 2,
+  "t.g2.minor-facts": 2,
+  "t.g2.melody": 2,
+  "t.g3.melody": 2,
+  "t.g3.upbeat-facts": 2,
+  "t.g4.chromatic-scale": 2,
+  "t.g4.chromatic-judge": 2,
+  "t.g5.division-write": 2,
   "t.g4.degree-name": 2,
   "t.g4.chord-in-passage": 2,
   "t.g4.chord-passage-pick": 2,

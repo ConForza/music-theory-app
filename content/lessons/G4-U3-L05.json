@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "id": "lc.G4-U3-L05",
   "lessonId": "G4-U3-L05",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "locale": "en-GB",
   "objective": {
     "statement": "Write chromatic scales with correct spelling, and judge written ones.",
     "successCriteria": [
       "I know a chromatic scale moves only by semitones.",
-      "I know every letter name is used once or twice, never three times, and none is missing.",
+      "I know each letter name occurs once or twice before the final return to the starting letter.",
       "I can write a correct chromatic scale up or down from any starting note."
     ]
   },
@@ -144,7 +144,7 @@
     },
     {
       "kind": "text",
-      "text": "There is no single correct spelling. These are the rules for a good one: move by a semitone each time; use every letter name at least once, and no letter more than twice; and do not use more accidentals than you need. Going up it is usual to use sharps for the black keys, and coming down flats, but any spelling that follows the rules is right."
+      "text": "There is no single correct spelling. These are the rules for a good one: move by a semitone each time; use every letter name at least once, and no letter more than twice, in the first twelve notes; and do not use more accidentals than you need. Going up it is usual to use sharps for the black keys, and coming down flats, but any spelling that follows the rules is right. Use each of the seven letter names once or twice in the first twelve notes. The thirteenth note returns to the starting spelling an octave away and is outside that count."
     },
     {
       "kind": "notation",
@@ -273,11 +273,11 @@
     },
     {
       "kind": "text",
-      "text": "Check a scale like this: (1) is every step a semitone? (2) is each letter used once or twice, with none missing? (3) are there double accidentals you do not need? A scale such as C, C♯, D♭, D ... fails at once: C♯ and D♭ are the same sound, so that step is not a semitone."
+      "text": "Check a scale like this: (1) is every step a semitone? (2) before the final note, is each letter used once or twice, with none missing? (3) are there double accidentals you do not need? A scale such as C, C♯, D♭, D ... fails at once: C♯ and D♭ are the same sound, so that step is not a semitone."
     },
     {
       "kind": "tip",
-      "text": "Semitones only. Every letter once or twice. No double accidentals. Sharps going up and flats coming down is the usual choice, but any spelling that follows the rules is correct."
+      "text": "Semitones only. Every letter once or twice before the final note. No double accidentals. Sharps going up and flats coming down is the usual choice, but any spelling that follows the rules is correct."
     }
   ],
   "demonstration": {
@@ -389,7 +389,7 @@
         "diagnoses": {
           "w0": {
             "category": "letter-used-three-times",
-            "reason": "One letter name is used three times. In a one-octave chromatic scale each letter is used once or twice."
+            "reason": "One letter name is used three times. In a one-octave chromatic scale each letter is used once or twice before the returning note."
           },
           "w2": {
             "category": "not-all-semitones",
@@ -408,7 +408,7 @@
       "feedback": {
         "correct": "Yes: that scale follows the rules.",
         "mistakes": {
-          "letter-used-three-times": "Each letter name can appear at most twice in a chromatic scale.",
+          "letter-used-three-times": "Count letter names before the final return. Each appears once or twice.",
           "letter-missing": "Every letter name must appear at least once.",
           "not-all-semitones": "Every step in a chromatic scale is a semitone. Check where the gap is bigger.",
           "unnecessary-accidentals": "Use the simplest spelling that keeps each letter name once or twice."
@@ -422,7 +422,7 @@
       "templateVersion": 1,
       "seed": null,
       "evidence": "learning",
-      "prompt": "Write a chromatic scale ascending from E, one octave, in the treble clef. Use every letter name at least once and no more than twice.",
+      "prompt": "Write a chromatic scale ascending from E, one octave, in the treble clef. Before the returning note, use every letter name at least once and no more than twice.",
       "answer": {
         "kind": "pitch-sequence",
         "clef": "treble",
@@ -456,7 +456,7 @@
       "feedback": {
         "correct": "Right: semitones only, every letter once or twice.",
         "mistakes": {
-          "letter-used-three-times": "Each letter name can appear at most twice in a chromatic scale.",
+          "letter-used-three-times": "Count letter names before the final return. Each appears once or twice.",
           "letter-missing": "Every letter name must appear at least once.",
           "not-all-semitones": "Every step in a chromatic scale is a semitone. Check where the gap is bigger.",
           "unnecessary-accidentals": "That's correct but harder to read. With this key signature, choose spellings that need fewer accidentals."
@@ -501,7 +501,7 @@
           },
           "w0": {
             "category": "letter-used-three-times",
-            "reason": "One letter name is used three times. In a one-octave chromatic scale each letter is used once or twice."
+            "reason": "One letter name is used three times. In a one-octave chromatic scale each letter is used once or twice before the returning note."
           },
           "w1": {
             "category": "not-all-semitones",
@@ -516,7 +516,7 @@
       "feedback": {
         "correct": "Yes.",
         "mistakes": {
-          "letter-used-three-times": "Each letter name can appear at most twice in a chromatic scale.",
+          "letter-used-three-times": "Count letter names before the final return. Each appears once or twice.",
           "letter-missing": "Every letter name must appear at least once.",
           "not-all-semitones": "Every step in a chromatic scale is a semitone. Check where the gap is bigger.",
           "unnecessary-accidentals": "Use the simplest spelling that keeps each letter name once or twice."
@@ -532,7 +532,7 @@
       "templateVersion": 1,
       "seed": null,
       "evidence": "independent",
-      "prompt": "Write a chromatic scale descending from B, one octave, in the bass clef. Use every letter name at least once and no more than twice.",
+      "prompt": "Write a chromatic scale descending from B, one octave, in the bass clef. Before the returning note, use every letter name at least once and no more than twice.",
       "answer": {
         "kind": "pitch-sequence",
         "clef": "bass",
@@ -566,7 +566,7 @@
       "feedback": {
         "correct": "Correct scale.",
         "mistakes": {
-          "letter-used-three-times": "Each letter name can appear at most twice in a chromatic scale.",
+          "letter-used-three-times": "Count letter names before the final return. Each appears once or twice.",
           "letter-missing": "Every letter name must appear at least once.",
           "not-all-semitones": "Every step in a chromatic scale is a semitone. Check where the gap is bigger.",
           "unnecessary-accidentals": "That's correct but harder to read. With this key signature, choose spellings that need fewer accidentals."
@@ -611,7 +611,7 @@
           },
           "w1": {
             "category": "letter-used-three-times",
-            "reason": "One letter name is used three times. In a one-octave chromatic scale each letter is used once or twice."
+            "reason": "One letter name is used three times. In a one-octave chromatic scale each letter is used once or twice before the returning note."
           },
           "w0": {
             "category": "letter-missing",
@@ -626,7 +626,7 @@
       "feedback": {
         "correct": "Correct.",
         "mistakes": {
-          "letter-used-three-times": "Each letter name can appear at most twice in a chromatic scale.",
+          "letter-used-three-times": "Count letter names before the final return. Each appears once or twice.",
           "letter-missing": "Every letter name must appear at least once.",
           "not-all-semitones": "Every step in a chromatic scale is a semitone. Check where the gap is bigger.",
           "unnecessary-accidentals": "Use the simplest spelling that keeps each letter name once or twice."
@@ -640,7 +640,7 @@
       "templateVersion": 1,
       "seed": null,
       "evidence": "independent",
-      "prompt": "Write a chromatic scale ascending from C, one octave, in the bass clef. Use every letter name at least once and no more than twice.",
+      "prompt": "Write a chromatic scale ascending from C, one octave, in the bass clef. Before the returning note, use every letter name at least once and no more than twice.",
       "answer": {
         "kind": "pitch-sequence",
         "clef": "bass",
@@ -674,7 +674,7 @@
       "feedback": {
         "correct": "Correct.",
         "mistakes": {
-          "letter-used-three-times": "Each letter name can appear at most twice in a chromatic scale.",
+          "letter-used-three-times": "Count letter names before the final return. Each appears once or twice.",
           "letter-missing": "Every letter name must appear at least once.",
           "not-all-semitones": "Every step in a chromatic scale is a semitone. Check where the gap is bigger.",
           "unnecessary-accidentals": "That's correct but harder to read. With this key signature, choose spellings that need fewer accidentals."
@@ -719,7 +719,7 @@
           },
           "w0": {
             "category": "letter-used-three-times",
-            "reason": "One letter name is used three times. In a one-octave chromatic scale each letter is used once or twice."
+            "reason": "One letter name is used three times. In a one-octave chromatic scale each letter is used once or twice before the returning note."
           },
           "w2": {
             "category": "letter-missing",
@@ -734,7 +734,7 @@
       "feedback": {
         "correct": "Correct.",
         "mistakes": {
-          "letter-used-three-times": "Each letter name can appear at most twice in a chromatic scale.",
+          "letter-used-three-times": "Count letter names before the final return. Each appears once or twice.",
           "letter-missing": "Every letter name must appear at least once.",
           "not-all-semitones": "Every step in a chromatic scale is a semitone. Check where the gap is bigger.",
           "unnecessary-accidentals": "Use the simplest spelling that keeps each letter name once or twice."
@@ -748,7 +748,7 @@
       "templateVersion": 1,
       "seed": null,
       "evidence": "independent",
-      "prompt": "Write a chromatic scale ascending from F, one octave, in the bass clef. Use every letter name at least once and no more than twice.",
+      "prompt": "Write a chromatic scale ascending from F, one octave, in the bass clef. Before the returning note, use every letter name at least once and no more than twice.",
       "answer": {
         "kind": "pitch-sequence",
         "clef": "bass",
@@ -782,7 +782,7 @@
       "feedback": {
         "correct": "Correct.",
         "mistakes": {
-          "letter-used-three-times": "Each letter name can appear at most twice in a chromatic scale.",
+          "letter-used-three-times": "Count letter names before the final return. Each appears once or twice.",
           "letter-missing": "Every letter name must appear at least once.",
           "not-all-semitones": "Every step in a chromatic scale is a semitone. Check where the gap is bigger.",
           "unnecessary-accidentals": "That's correct but harder to read. With this key signature, choose spellings that need fewer accidentals."
@@ -831,7 +831,7 @@
           },
           "w1": {
             "category": "letter-used-three-times",
-            "reason": "One letter name is used three times. In a one-octave chromatic scale each letter is used once or twice."
+            "reason": "One letter name is used three times. In a one-octave chromatic scale each letter is used once or twice before the returning note."
           }
         }
       },
@@ -842,7 +842,7 @@
       "feedback": {
         "correct": "Correct.",
         "mistakes": {
-          "letter-used-three-times": "Each letter name can appear at most twice in a chromatic scale.",
+          "letter-used-three-times": "Count letter names before the final return. Each appears once or twice.",
           "letter-missing": "Every letter name must appear at least once.",
           "not-all-semitones": "Every step in a chromatic scale is a semitone. Check where the gap is bigger.",
           "unnecessary-accidentals": "Use the simplest spelling that keeps each letter name once or twice."

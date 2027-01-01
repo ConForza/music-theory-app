@@ -743,7 +743,8 @@ export function playbackEvents(f: NotationFragment, bpm = 84, transposeSemitones
         else tieCarry.delete(vi);
       });
     });
-    barStart += bar ? secondsPer(bar) : longest;
+    // A pickup sounds immediately before the first downbeat. The missing time is not an implicit rest.
+    barStart += bar && bi !== 0 ? secondsPer(bar) : longest;
   });
   return out.sort((a, b) => a.at - b.at);
 }

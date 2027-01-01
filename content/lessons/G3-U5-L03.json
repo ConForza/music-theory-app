@@ -2,14 +2,15 @@
   "schemaVersion": 1,
   "id": "lc.G3-U5-L03",
   "lessonId": "G3-U5-L03",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "locale": "en-GB",
   "objective": {
     "statement": "Learn six more performance words and what they ask the player to do.",
     "successCriteria": [
       "I know andantino, prestissimo and tempo primo are about speed.",
       "I know espressivo and sostenuto are about the way to play, and con moto is about movement.",
-      "I can match each word with its meaning, in words or on a melody."
+      "I can match each word with its meaning, in words or on a melody.",
+      "I can explain con forza."
     ]
   },
   "explanation": [
@@ -31,7 +32,7 @@
     },
     {
       "kind": "text",
-      "text": "Con moto (with movement) sits between the two groups: it asks for a feeling of forward movement and is often placed after a speed word, as in andante con moto. Speed words only compare with other speed words. Andantino and prestissimo are not opposites of each other: one is a gentle walking pace, one is the fastest of all."
+      "text": "Con moto (with movement) sits between the two groups: it asks for a feeling of forward movement and is often placed after a speed word, as in andante con moto. Speed words only compare with other speed words. Andantino and prestissimo are not opposites of each other: one is a gentle walking pace, one is the fastest of all. “con forza” means with force."
     },
     {
       "kind": "tip",
@@ -711,6 +712,62 @@
           "wrong-category": "That answer belongs to a different kind of instruction. Ask yourself: is this about speed, volume, or how the notes are played?"
         },
         "fallback": "Not quite. Read the explanation, then try a similar question."
+      }
+    },
+    {
+      "id": "i.g3-u5-l03.syllabus-term-1",
+      "templateId": "t.g3.terms",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "A part is marked “con forza”. How should the player perform it?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "2",
+            "label": "Very quietly"
+          },
+          {
+            "id": "4",
+            "label": "Short and detached"
+          },
+          {
+            "id": "3",
+            "label": "Repeat from the beginning"
+          },
+          {
+            "id": "1",
+            "label": "With force"
+          }
+        ],
+        "correctOptionIds": [
+          "1"
+        ],
+        "diagnoses": {
+          "2": {
+            "category": "wrong-category",
+            "reason": "“Very quietly” describes another direction. “con forza” means with force."
+          },
+          "4": {
+            "category": "wrong-category",
+            "reason": "“Short and detached” describes another direction. “con forza” means with force."
+          },
+          "3": {
+            "category": "wrong-category",
+            "reason": "“Repeat from the beginning” describes another direction. “con forza” means with force."
+          }
+        }
+      },
+      "hints": [
+        "Say what the word asks the player to change about the speed or character."
+      ],
+      "feedback": {
+        "correct": "“con forza” means with force.",
+        "mistakes": {
+          "wrong-category": "Look for the English instruction that matches the original direction."
+        },
+        "fallback": "Look for the direction that means with force."
       }
     }
   ],

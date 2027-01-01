@@ -38,7 +38,7 @@ import {
   type ReadinessAttempt,
   type StageResult,
 } from "./prep-blueprint.ts";
-import { DEFAULT_GATES, DEFAULT_PREP, PREP_DISCLAIMER, READINESS_GATED_NOTE, READINESS_NOTE, SCORE_READING_SKILLS, type PrepConfig, type ReleaseGates } from "./prep-config.ts";
+import { DEFAULT_GATES, DEFAULT_PREP, PREP_DISCLAIMER, READINESS_GATED_NOTE, READINESS_NOTE, scoreReadingSkills, type PrepConfig, type ReleaseGates } from "./prep-config.ts";
 
 export type PrepMode = "practice" | "mock" | "placement";
 export type PrepKind = "exam" | "placement";
@@ -324,7 +324,9 @@ export class PrepService {
     const items: PlannedPrepItem[] = [];
     for (const s of bp.sections) {
       for (let i = 0; i < s.itemCount; i++) {
-        const it = this.planOne(userId, s, i, grade, attemptSeed, used, avoid, helped);
+        const includeUpbeat = grade === 3 && s.outcomeId === "abrsm2020.g3.02" && i === 0 && s.templateIds.includes("t.g3.upbeat-facts");
+        const section = includeUpbeat ? { ...s, templateIds: ["t.g3.upbeat-facts"] } : s;
+        const it = this.planOne(userId, section, i, s.scopeGrade ?? grade, attemptSeed, used, avoid, helped);
         if (!it) throw new ApiError(503, "generation_failed", "We couldn't make a complete set of questions just now. Please try again.");
         items.push(it);
       }
@@ -810,7 +812,7 @@ export class PrepService {
       outcomesTotal: outcomes.length,
       outcomesAssessed: assessed,
       notAssessed: outcomes.filter((o) => o.level === "not_assessed").map((o) => o.outcomeId),
-      scoreReading: { questions: reading.length, correct: reading.filter(firstOk).length, outcomes: [...new Set(reading.flatMap((i) => i.outcomeIds))], skills: SCORE_READING_SKILLS[row.grade ?? 0] ?? null },
+      scoreReading: { questions: reading.length, correct: reading.filter(firstOk).length, outcomes: [...new Set(reading.flatMap((i) => i.outcomeIds))], skills: scoreReadingSkills(row.grade ?? 0, row.blueprint_version) },
       mistakes: [...counts].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([category, count]) => ({ category, count, label: this.categories.get(category)?.label ?? category, tip: this.categories.get(category)?.tip ?? "" })),
       review,
       recommendations,
