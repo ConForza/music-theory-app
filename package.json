@@ -2,7 +2,7 @@
   "name": "music-theory-path",
   "private": true,
   "version": "0.1.0",
-  "description": "Music Theory Path \u2014 Duolingo-inspired music theory course, Grades 1\u20135.",
+  "description": "Music Theory Path — Duolingo-inspired music theory course, Grades 1–5.",
   "license": "UNLICENSED",
   "workspaces": [
     "packages/*"
@@ -31,9 +31,9 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "concurrently": "^10.0.7",
-    "eslint": "^10.14.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.14.0",
-    "typescript-eslint": "^8.72.1"
+    "typescript-eslint": "^8.79.0"
   }
 }
