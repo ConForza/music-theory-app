@@ -36,9 +36,10 @@ async function request(path: string, method: string, body: unknown, cookie?: str
     },
     body: JSON.stringify(body),
   });
-  const result = await response.json();
-  if (!response.ok) throw new Error(`${method} ${path}: ${response.status} ${JSON.stringify(result)}`);
-  return { duration: Math.round(performance.now() - started), result, cookies: response.headers.getSetCookie() };
+  const raw = await response.text();
+  const duration = Math.round(performance.now() - started);
+  if (!response.ok || !raw) throw new Error(`${method} ${path}: HTTP ${response.status} after ${duration} ms`);
+  return { duration, result: JSON.parse(raw), cookies: response.headers.getSetCookie() };
 }
 
 try {
@@ -50,15 +51,22 @@ try {
   const save = (grade: number) => request("/api/me/profile", "PATCH", { selectedGrade: grade }, saver.cookie, saver.binding);
   const isolated = await Promise.all([save(2), save(3), save(4)]);
   const starts = pupils.map(({ cookie, binding }, i) => request(`/api/exams/${grade}/start`, "POST", { mode: "mock", seed: 11 + i * 12 }, cookie, binding));
-  const [papers, saves] = await Promise.all([Promise.all(starts), Promise.all([save(2), save(3), save(4)])]);
-  const resumed = await Promise.all(pupils.map(({ cookie, binding }) => request(`/api/exams/${grade}/start`, "POST", { mode: "mock" }, cookie, binding)));
+  const [paperResults, saveResults] = await Promise.all([Promise.allSettled(starts), Promise.allSettled([save(2), save(3), save(4)])]);
+  const papers = paperResults.flatMap((result) => result.status === "fulfilled" ? [result.value] : []);
+  const saves = saveResults.flatMap((result) => result.status === "fulfilled" ? [result.value] : []);
+  const resumed = await Promise.allSettled(pupils.map(({ cookie, binding }) => request(`/api/exams/${grade}/start`, "POST", { mode: "mock" }, cookie, binding)));
   const ids = papers.map((p) => p.result.id);
-  if (new Set(ids).size !== pupils.length || resumed.some((p, i) => p.result.id !== ids[i])) throw new Error("Learner papers did not remain isolated and stable");
+  const failures = [...paperResults, ...saveResults, ...resumed].flatMap((r) => r.status === "rejected" ? [String(r.reason)] : []);
+  const samePapers = new Set(ids).size === pupils.length && resumed.every((r, i) => r.status === "fulfilled" && r.value.result.id === ids[i]);
   const stats = (rows: { duration: number }[]) => {
     const sorted = rows.map((r) => r.duration).sort((a, b) => a - b);
     return { ms: sorted, p95: sorted[Math.ceil(sorted.length * 0.95) - 1], max: sorted.at(-1) };
   };
-  console.log(JSON.stringify({ isolatedSaves: stats(isolated), simultaneousStarts: stats(papers), simultaneousSaves: stats(saves), resumed: stats(resumed) }, null, 2));
+  console.log(JSON.stringify({
+    isolatedSaves: stats(isolated), simultaneousStarts: stats(papers), simultaneousSaves: stats(saves),
+    resumed: stats(resumed.flatMap((r) => r.status === "fulfilled" ? [r.value] : [])), samePapers, failures,
+  }, null, 2));
+  if (failures.length || !samePapers) process.exitCode = 1;
 } finally {
   server.close();
   db.close();
