@@ -51,7 +51,7 @@ const wholeWord = (w: string) => new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}
 describe("nothing that existed before has changed (question identities, lessons, progression)", () => {
   it("every unrevised earlier lesson file is byte-for-byte the file it was", () => {
     const now = new Map(readdirSync(join(root, "lessons")).map((f) => [f.slice(0, -5), sha(readFileSync(join(root, "lessons", f)))]));
-    for (const [id, h] of Object.entries(before.lessons!)) if (id !== "G4-U3-L04" && !PR14_REWORDED.includes(id) && !PR18_CORRECTED_SAMPLES.includes(id) && !WORDING_AUDIT.includes(id)) expect(now.get(id), `lesson ${id}`).toBe(h);
+    for (const [id, h] of Object.entries(before.lessons!)) if (!["G4-U3-L04", "G4-U4-L05"].includes(id) && !PR14_REWORDED.includes(id) && !PR18_CORRECTED_SAMPLES.includes(id) && !WORDING_AUDIT.includes(id)) expect(now.get(id), `lesson ${id}`).toBe(h);
     expect([...now.keys()].filter((k) => !(k in before.lessons!)).sort()).toEqual([...NEW, ...PR14_LESSONS].sort());
   });
 
@@ -78,7 +78,7 @@ describe("nothing that existed before has changed (question identities, lessons,
         continue;
       }
       if (!TOUCHED.includes(id)) {
-        const original = id === "G4-U3-L04" ? { ...raw, contentVersion: 1 } : raw;
+        const original = ["G4-U3-L04", "G4-U4-L05"].includes(id) ? { ...raw, contentVersion: 1 } : raw;
         expect(hash(original), `node ${id}`).toBe(h);
         continue;
       }

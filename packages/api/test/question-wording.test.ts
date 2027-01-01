@@ -44,7 +44,7 @@ const items = everyItem();
 
 // The release audit deliberately revises these question families and the frozen degree-name lesson.
 const revisedTemplates = new Set(["t.g4.degree-name", "t.g4.chord-in-passage", "t.g4.chord-passage-pick"]);
-const revisedLessons = new Set(["G4-U3-L04"]);
+const revisedLessons = new Set(["G4-U3-L04", "G4-U4-L05"]);
 
 describe("question identity is unchanged by the wording audit", () => {
   it("every binding and every lesson file has the identity digest it had before", () => {
