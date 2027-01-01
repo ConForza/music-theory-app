@@ -32,7 +32,7 @@ describe("the whole of Grade 3 is playable", () => {
     expect(G3.filter((n) => !course.isPlayable(n.id)).map((n) => n.id)).toEqual([]);
     expect(G3.filter((n) => n.contentStatus === "planned")).toEqual([]);
     const count = (t: string) => G3.filter((n) => n.type === t).length;
-    expect([count("lesson"), count("practice"), count("review"), count("unit_challenge"), count("enrichment"), count("grade_assessment")]).toEqual([25, 5, 5, 5, 1, 1]);
+    expect([count("lesson"), count("practice"), count("review"), count("unit_challenge"), count("enrichment"), count("grade_assessment")]).toEqual([26, 5, 5, 5, 0, 1]);
     expect(G3.filter((n) => ["lesson", "enrichment"].includes(n.type)).every((n) => course.lesson(n.id))).toBe(true);
     expect(G3.filter((n) => SESSION.includes(n.type)).every((n) => course.sessionKind(n.id))).toBe(true);
   });
