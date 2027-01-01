@@ -75,9 +75,9 @@ describe("XP ledger", () => {
     await register(c);
     expect((await c.call("PATCH", "/api/me/profile", { xp: 9999 })).status).toBe(400);
     expect((await c.post(`/api/lessons/${LESSON}/attempts`, { attemptId: crypto.randomUUID(), itemId: course.lesson(LESSON)!.items[0]!.id, response: { kind: "pitch-letter", letter: "E" }, xp: 50, correct: true })).status).toBe(400);
-    await c.post(`/api/lessons/${LESSON}/start`);
-    const r = await c.post(`/api/lessons/${LESSON}/complete`, { xp: 500, rewards: { xp: { awarded: 500 } } });
-    expect(r.status).toBe(409);
+    const { body: { run, contentVersion } } = await c.post(`/api/lessons/${LESSON}/start`);
+    expect((await c.post(`/api/lessons/${LESSON}/complete`, { run, contentVersion, xp: 500, rewards: { xp: { awarded: 500 } } })).status).toBe(400);
+    expect((await c.post(`/api/lessons/${LESSON}/complete`)).status).toBe(409);
     expect(await total(c)).toBe(0);
     expect((await c.post("/api/xp", { xp: 5 })).status).toBe(405);
   });
