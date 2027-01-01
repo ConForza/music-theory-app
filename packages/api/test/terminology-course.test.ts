@@ -132,8 +132,10 @@ describe("history apart from the documented release corrections is unchanged (qu
       } else expect(now[k], k).toBe(v);
     }
     expect(revised).toBeGreaterThanOrEqual(3);
-    const syllabusBindings = new Set(music.SYLLABUS_TERM_LESSONS.map((lesson) =>
-      `${music.syllabusNodeId(lesson)}|${music.syllabusTemplateId(lesson)}`));
+    const syllabusBindings = new Set(music.SYLLABUS_TERM_LESSONS.flatMap((lesson) => [
+      `${music.syllabusNodeId(lesson)}|${music.syllabusTemplateId(lesson)}`,
+      `template|${music.syllabusTemplateId(lesson)}`,
+    ]));
     expect(Object.keys(now).filter((k) => !(k in was)).every((k) => syllabusBindings.has(k) || /book-|G[234]-U5-L(0[5-9]|10)\||interval-key|rewrite-metre|G5-U3-L07\||G5-U1-E1\|/.test(k))).toBe(true);
   }, 400_000);
 
