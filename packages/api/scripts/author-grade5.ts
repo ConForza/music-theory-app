@@ -8,7 +8,7 @@
  * Same pipeline as Grades 1-3 (author-grade3.ts): lessons are compact specs, their questions are PICKED from the generators inside each
  * lesson's own taught scope and FROZEN as fixed items with stable ids.
  */
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildLesson, startAuthoring } from "./grade1/lib.ts";
@@ -91,8 +91,11 @@ function fit(spec: Spec2): void {
 }
 for (const spec of specs) fit(spec);
 
-// Keep any lesson revision published after this spec.
-const authorable = specs.filter((spec) => Number(byId.get(spec.node)?.contentVersion ?? 0) <= spec.version);
+// Keep later revisions and the published transposition items. Re-selecting its seeds would change
+// the answers attached to the original fixed item IDs.
+const authorable = specs.filter((spec) =>
+  (spec.node !== "G5-U3-L06" || spec.version > 1 || !existsSync(join(root, `lessons/${spec.node}.json`))) &&
+  Number(byId.get(spec.node)?.contentVersion ?? 0) <= spec.version);
 
 // 1. Lesson bindings come from the specs, so the path, the lessons and the generated nodes can never drift apart.
 for (const spec of authorable) {

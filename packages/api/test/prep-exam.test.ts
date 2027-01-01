@@ -512,7 +512,7 @@ describe("persistence, versions and compatibility", () => {
     await answerAll(app, c, userId, id, (i) => i === 0);
     const done = (await c.post(`/api/prep/attempts/${id}/complete`, {})).body;
     const row = db.prepare("SELECT seed, rubric_version, blueprint_version, curriculum_version, rubric, items FROM prep_attempts WHERE id = ?").get(id) as { seed: number; rubric_version: number; blueprint_version: number; curriculum_version: string; rubric: string; items: string };
-    expect(row).toMatchObject({ seed: 4242, rubric_version: DEFAULT_PREP.rubricVersion, blueprint_version: 1, curriculum_version: course.version });
+    expect(row).toMatchObject({ seed: 4242, rubric_version: DEFAULT_PREP.rubricVersion, blueprint_version: DEFAULT_PREP.blueprintVersion, curriculum_version: course.version });
     expect(JSON.parse(row.rubric).readiness.onTrackPercent).toBe(DEFAULT_PREP.readiness.onTrackPercent);
     const planned = JSON.parse(row.items) as Array<{ seed: number; templateVersion: number; fingerprint: string }>;
     expect(planned.every((p) => Number.isInteger(p.seed) && p.templateVersion >= 1 && p.fingerprint.length > 0)).toBe(true);
