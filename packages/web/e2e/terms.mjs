@@ -6,7 +6,7 @@
 // Run: npm run build && node --import tsx e2e/terms.mjs   (SHOTS=dir saves screenshots)
 import assert from "node:assert/strict";
 import { chromium, devices } from "playwright";
-import { axe, get, guest, noOverflow, playLessonInBrowser, playNodeInBrowser, post, selectGrade, serve, shot } from "./g4lib.mjs";
+import { axe, finishViaApi, get, guest, noOverflow, playLessonInBrowser, playNodeInBrowser, post, selectGrade, serve, shot } from "./g4lib.mjs";
 import { music } from "@mtp/curriculum";
 
 const S = await serve({ waive: false });
@@ -35,7 +35,10 @@ function completeBefore(userId, nodeId, fromGrade = 2) {
   const now = S.clock.now().toISOString();
   const cut = S.course.ix.nodeById.get(nodeId).order;
   // the new lessons of EARLIER grades are done (Grade 3's first new lesson waits for Grade 2's last, Grade 4's for Grade 3's); this grade's are not
-  const open = new Set(music.BOOK_LESSONS.filter((l) => l.grade >= fromGrade).map((l) => l.node));
+  const open = new Set([
+    ...music.BOOK_LESSONS.filter((l) => l.grade >= fromGrade).map((l) => l.node),
+    ...music.SYLLABUS_TERM_LESSONS.filter((l) => l.grade >= fromGrade).map(music.syllabusNodeId),
+  ]);
   for (const n of S.course.nodes.filter((x) => x.order < cut && !open.has(x.id))) {
     S.db.prepare("DELETE FROM lesson_progress WHERE user_id = ? AND node_id = ?").run(userId, n.id);
     S.db.prepare("INSERT INTO lesson_progress (user_id,node_id,run,run_open,phase,content_version,curriculum_version,started_at,updated_at,completed_at,completed_content_version) VALUES (?,?,1,0,'questions',?,?,?,?,?,?)").run(userId, n.id, n.contentVersion, S.course.version, now, now, now, n.contentVersion);
@@ -67,6 +70,7 @@ await test("a learner who finished the old Grade 2 course keeps every completion
   for (const id of ["G2-U5-L03", "G2-U5-L04", "G2-U5-P1", "G2-U5-R1", "G2-U5-C"]) assert.equal(prog.nodes[id].state, "completed", id);
   assert.equal(prog.nodes["G2-U5-L05"].state, "available");
   assert.equal(prog.nodes["G2-U5-L06"].state, "locked");
+  assert.equal(prog.nodes["G2-U5-L20"].state, "locked");
   assert.equal(await page.locator('[data-node="G2-U5-L05"]').getAttribute("data-status"), "available");
   await shot(page, "terms-01-legacy-path");
   await noOverflow(page, "path");
@@ -120,6 +124,8 @@ await test("Grade 2: after the four new lessons the unit practice asks the new w
   }
   await playLessonInBrowser(page, S, "G2-U5-L04");
   await page.getByRole("heading", { name: "Lesson complete!" }).waitFor();
+  const practice = S.course.ix.nodeById.get("G2-U5-P1");
+  for (const prerequisite of practice.resolvedUnlockAfter) await finishViaApi(S, page, userId, prerequisite);
   // start the run through the API so its planned questions can be read, then play it through the real controls
   assert.equal((await post(page, "/api/nodes/G2-U5-P1/start")).status, 200);
   const asked = S.app.nodes.internalItems(userId, "G2-U5-P1").filter((i) => /g[234]-book-/.test(i.itemId));
@@ -134,7 +140,6 @@ await test("the touch-signs lesson: the signs have text descriptions for a scree
   const { ctx, page } = await learnerAt(2, "G2-U5-L05", profiles["phone-320"], { colorScheme: "dark", reducedMotion: "reduce" });
   for (const id of ["G2-U5-L05", "G2-U5-L06", "G2-U5-L07"]) await post(page, `/api/lessons/${id}/start`);
   // finish the earlier new lessons through the API so the signs lesson is open
-  const { finishViaApi } = await import("./g4lib.mjs");
   const userId = (await get(page, "/api/me")).user.id;
   await finishViaApi(S, page, userId, "G2-U5-L07");
   await page.goto("/lesson/G2-U5-L08");
