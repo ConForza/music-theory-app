@@ -106,8 +106,11 @@ for (const spec of specs) fit(spec);
   if (changed) { writeFileSync(g5File, JSON.stringify(g5, null, 2) + "\n"); console.log(`stated dimensions on ${changed} planned Grade 5 review bindings of Grade 4 templates`); }
 }
 
+// A later published lesson revision takes precedence over its original authoring spec.
+const authorable = specs.filter((spec) => Number(byId.get(spec.node)?.contentVersion ?? 0) <= spec.version);
+
 // 1. Lesson bindings come from the specs, so the path, the lessons and the generated nodes can never drift apart.
-for (const spec of specs) {
+for (const spec of authorable) {
   const n = byId.get(spec.node);
   if (!n) throw new Error(`Unknown node ${spec.node}`);
   n.exercises = spec.bind.map((b) => ({ templateId: b.t, conceptIds: b.c, scope: stated(b.t, b.scope) }));
@@ -118,9 +121,9 @@ for (const spec of specs) {
 writeFileSync(pathFile, JSON.stringify(path, null, 2) + "\n");
 
 // 2. Build the lessons from the bindings just written.
-for (const spec of specs) rmSync(join(root, `lessons/${spec.node}.json`), { force: true });
+for (const spec of authorable) rmSync(join(root, `lessons/${spec.node}.json`), { force: true });
 const a = startAuthoring();
-const built = specs.map((spec) => ({ spec, lesson: buildLesson(a, spec) }));
+const built = authorable.map((spec) => ({ spec, lesson: buildLesson(a, spec) }));
 for (const { spec, lesson } of built) {
   writeFileSync(join(root, `lessons/${spec.node}.json`), JSON.stringify(lesson, null, 2) + "\n");
   const n = byId.get(spec.node)!;

@@ -54,9 +54,12 @@ function StaveAnswer({ input, value, onChange, disabled, marks }: { input: Extra
   const clef = input.clef as music.Clef;
   const emit = (w: Written[], k = key) => {
     setWritten(w);
-    if (w.length) setNoAccidentals(false);
-    if (!w.length) return onChange(input.kind === "key-signature-writer" && noAccidentals ? { kind: "key-signature", accidentals: [] } : null);
-    if (input.kind === "key-signature-writer") return onChange({ kind: "key-signature", accidentals: w.map((x) => ({ pitch: music.formatPitch({ ...music.naturalAt(clef, x.pos), alter: x.sign === "b" ? -1 : 1 }) })) });
+    setNoAccidentals(false);
+    if (!w.length) return onChange(null);
+    if (input.kind === "key-signature-writer") {
+      if (w.some(({ sign }) => sign !== "#" && sign !== "b")) return onChange(null);
+      return onChange({ kind: "key-signature", accidentals: w.map(({ pos, sign }) => ({ pitch: music.formatPitch({ ...music.naturalAt(clef, pos), alter: sign === "b" ? -1 : 1 }) })) });
+    }
     const given = input.kind === "pitch-sequence" ? input.given : input.kind === "staff-position" ? (input.shown ?? []) : [];
     // The chord stave shows no key signature (the task says "using accidentals"), so notes are read without one:
     // what is drawn, typed, heard and submitted always agree (review R3).
