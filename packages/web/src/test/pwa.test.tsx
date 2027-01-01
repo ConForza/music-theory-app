@@ -346,23 +346,24 @@ describe("review of the PWA PR: session reads and sign-out", () => {
 });
 
 describe("re-review of the PWA PR: one sign-in change at a time, startup, combined sign-out", () => {
-  it("P1: a guest conversion whose reply is still in flight cannot undo a sign-out made meanwhile: the sign-out waits, then wins", async () => {
+  it("P1: a logout queued under a guest session cannot sign out a rotated session", async () => {
     const s = startApi();
     await fixtureAuth.guest();
     const held = s.hold(/POST \/api\/auth\/register/);
     const converting = fixtureAuth.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
     await waitFor(() => expect(held.seen()).toBe(1)); // the server has converted the guest; its reply (and cookie) is in transit
-    const signingOut = fixtureAuth.logout();
+    const signingOut = fixtureAuth.logout().catch((e) => e);
     await new Promise((r) => setTimeout(r, 30));
     expect(s.calls).not.toContain("POST /api/auth/logout"); // not sent while the conversion's cookie is still on its way
     held.release();
     await converting;
-    await signingOut;
+    expect(await signingOut).toMatchObject({ code: "aborted" });
+    await fixtureAuth.logout();
     expect(s.cookie()).toBe("");
     await expect(fixtureAuth.me()).rejects.toMatchObject({ status: 401 }); // signed out, not revived as the converted learner
   });
 
-  it("P1: an automatic recovery sign-in still in flight cannot overwrite an explicit sign-in as someone else", async () => {
+  it("P1: a queued explicit sign-in cannot replace a session created by recovery", async () => {
     const s = startApi();
     await fixtureAuth.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
     await fixtureAuth.logout();
@@ -372,13 +373,13 @@ describe("re-review of the PWA PR: one sign-in change at a time, startup, combin
     const held = s.hold(/POST \/api\/auth\/login/);
     const recovering = authExclusive(() => rawAuth.login({ email: "ada@example.com", password: "correct horse", onlyIfSignedOut: true }));
     await waitFor(() => expect(held.seen()).toBe(1));
-    const bob = fixtureAuth.login({ email: "bob@example.com", password: "correct horse" });
+    const bob = fixtureAuth.login({ email: "bob@example.com", password: "correct horse" }).catch((e) => e);
     await new Promise((r) => setTimeout(r, 30));
     expect(s.calls.filter((c) => c === "POST /api/auth/login")).toHaveLength(1); // Bob's sign-in waits for the recovery to land
     held.release();
     await recovering;
-    await bob;
-    expect((await fixtureAuth.me()).user.email).toBe("bob@example.com"); // the explicit, later sign-in is the one that holds
+    expect(await bob).toMatchObject({ code: "session_changed" });
+    expect((await fixtureAuth.me()).user.email).toBe("ada@example.com");
   });
 
   it("every sign-in change still completes on its own: guest, register, sign-in, sign-out and account deletion each resolve (no self-deadlock)", async () => {
@@ -420,7 +421,7 @@ describe("re-review of the PWA PR: one sign-in change at a time, startup, combin
 });
 
 describe("re-review 3 (P1): a queued account deletion can only delete the learner it was confirmed for", () => {
-  it("Ada confirms deletion while Bob signs in in another tab: nothing is deleted, the app says why and shows who is signed in", async () => {
+  it("Ada confirms deletion while Bob signs in in another tab: nothing is deleted and the old document clears its learner", async () => {
     const s = startApi();
     await fixtureAuth.register({ email: "bob@example.com", password: "correct horse", displayName: "Bob" });
     await fixtureAuth.logout();
@@ -433,13 +434,10 @@ describe("re-review 3 (P1): a queued account deletion can only delete the learne
     const { rawAuth } = await import("../api/client");
     await rawAuth.login({ email: "bob@example.com", password: "correct horse" });
     fireEvent.click(screen.getByRole("button", { name: "Yes, delete everything" }));
-    expect(await screen.findByText(/A different account is now signed in on this device, so nothing was deleted/)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /Learn music theory/ })).toBeInTheDocument();
     const users = (s.db.prepare("SELECT email FROM users ORDER BY email").all() as Array<{ email: string }>).map((u) => u.email);
     expect(users).toEqual(["ada@example.com", "bob@example.com"]); // nobody deleted
     expect((await fixtureAuth.me()).user.email).toBe("bob@example.com"); // Bob still signed in
-    // The explanation stays until the learner asks to see who is signed in now.
-    fireEvent.click(screen.getByRole("button", { name: "Show who is signed in" }));
-    await waitFor(() => expect(screen.queryByText(/so nothing was deleted/)).toBeNull());
   });
 
   it("the normal case still deletes the signed-in learner", async () => {
