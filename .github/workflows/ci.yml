@@ -22,6 +22,8 @@ jobs:
         run: npm run check
       - name: Check generated teacher-review evidence
         run: npm run signoff:matrix:check
+      - name: Check authored syllabus terminology and teacher index
+        run: npm run author:syllabus-terms -w @mtp/api -- --check
       - name: Practice-examination coverage audit (every outcome in every paper, variation, placement probes)
         run: npm run audit:prep -w @mtp/api
       - name: Release gate (informational — expected to fail until teacher sign-off)

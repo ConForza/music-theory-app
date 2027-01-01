@@ -518,6 +518,91 @@
       "outcomeIds": [
         "abrsm2020.g2.13"
       ]
+    },
+    {
+      "id": "c.terms.syllabus-g2-linking",
+      "grade": 2,
+      "domain": "terms",
+      "title": "Read Italian directions",
+      "summary": "Read Italian directions and explain what the markings ask a player to do.",
+      "prerequisiteIds": [
+        "c.terms.g2-signs"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g2-tempo",
+      "grade": 2,
+      "domain": "terms",
+      "title": "Speed and movement",
+      "summary": "Speed and movement and explain what the markings ask a player to do.",
+      "prerequisiteIds": [
+        "c.terms.g2-signs"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g2-amount",
+      "grade": 2,
+      "domain": "terms",
+      "title": "Read changes of pace",
+      "summary": "Read changes of pace and explain what the markings ask a player to do.",
+      "prerequisiteIds": [
+        "c.terms.g2-signs"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g2-touch",
+      "grade": 2,
+      "domain": "terms",
+      "title": "Read signs for touch and volume",
+      "summary": "Read signs for touch and volume and explain what the markings ask a player to do.",
+      "prerequisiteIds": [
+        "c.terms.g2-signs"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g2-score-signs",
+      "grade": 2,
+      "domain": "terms",
+      "title": "Follow repeats, rests and octave signs",
+      "summary": "Follow repeats, rests and octave signs and explain what the markings ask a player to do.",
+      "prerequisiteIds": [
+        "c.terms.g2-signs"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ]
     }
   ]
 }

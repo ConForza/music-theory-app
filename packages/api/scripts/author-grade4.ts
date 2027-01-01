@@ -144,7 +144,9 @@ const merge = (list: Binding[]): Binding[] => {
   return [...out.values()];
 };
 const units = ["G4-U1", "G4-U2", "G4-U3", "G4-U4", "G4-U5"];
-const lessonsOf = (u: string) => nodes.filter((n) => n.unitId === u && n.type === "lesson");
+// The syllabus lessons supply independent retrieval and scheduled Review, outside these fixed unit sessions.
+const lessonsOf = (u: string) => nodes.filter((n) => n.unitId === u && n.type === "lesson" &&
+  !n.exercises.some(({ templateId }) => templateId.startsWith("t.g4.syllabus-")));
 const keepMelodies = (nodes.find((n) => n.id === "G4-U5-R1")!.exercises as Binding[]).filter((b) => /^t\.g[123]\.melody$/.test(b.templateId));
 units.forEach((u, k) => {
   for (const n of nodes.filter((x) => x.unitId === u)) {

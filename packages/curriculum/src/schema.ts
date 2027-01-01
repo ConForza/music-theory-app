@@ -419,6 +419,8 @@ export const ExerciseTemplate = z
     familyId: FamilyId,
     grade: Grade,
     mode: z.enum(["identify", "build", "correct", "compare", "listen-identify", "apply-in-context"]),
+    /** Available to teaching and recall, outside independently planned mock examinations. */
+    teachingAndReviewOnly: z.literal(true).optional(),
     outcomeIds: z.array(OutcomeId).min(1),
     conceptIds: z.array(ConceptId).min(1),
     /** Original prompt pattern; {placeholders} are filled by the generator. */
@@ -788,6 +790,10 @@ export const NotationFragment = z
     showKeySignature: z.boolean().default(true),
     timeSignature: TimeSignatureName.optional(),
     tempoText: z.string().optional(),
+    /** A printed reference can be studied without implying that the synth performs the marking. */
+    playback: z.literal("none").optional(),
+    /** Isolated printed signs used in the syllabus terminology examples. */
+    referenceMark: z.enum(["cut-time", "multiple-rest", "volta", "up-bow", "down-bow", "pedal", "arpeggio", "segno", "octave-up"]).optional(),
     /** Brief 07: an octave sign (8va = 1, 8vb = -1) covers this fragment. Display stays at the written octave; playback sounds it one octave away. */
     octaveShift: z.union([z.literal(1), z.literal(-1)]).optional(),
     measures: z.array(Measure).min(1),
@@ -1122,7 +1128,7 @@ export const LessonContent = z
     contentVersion: z.number().int().min(1),
     locale: z.literal("en-GB"),
     objective: z.object({ statement: NonEmpty, successCriteria: z.array(NonEmpty).min(1) }).strict(),
-    explanation: z.array(ExplanationBlock).min(1).max(6),
+    explanation: z.array(ExplanationBlock).min(1).max(12),
     demonstration: z
       .object({
         widget: z.enum(["staff", "keyboard", "staff-and-keyboard", "rhythm", "score"]),

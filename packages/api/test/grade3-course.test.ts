@@ -27,12 +27,12 @@ async function learner() {
 }
 
 describe("the whole of Grade 3 is playable", () => {
-  it("has a real learner experience for all 42 nodes", () => {
-    expect(G3).toHaveLength(42);
+  it("has a real learner experience for all 45 nodes", () => {
+    expect(G3).toHaveLength(45);
     expect(G3.filter((n) => !course.isPlayable(n.id)).map((n) => n.id)).toEqual([]);
     expect(G3.filter((n) => n.contentStatus === "planned")).toEqual([]);
     const count = (t: string) => G3.filter((n) => n.type === t).length;
-    expect([count("lesson"), count("practice"), count("review"), count("unit_challenge"), count("enrichment"), count("grade_assessment")]).toEqual([26, 5, 5, 5, 0, 1]);
+    expect([count("lesson"), count("practice"), count("review"), count("unit_challenge"), count("enrichment"), count("grade_assessment")]).toEqual([29, 5, 5, 5, 0, 1]);
     expect(G3.filter((n) => ["lesson", "enrichment"].includes(n.type)).every((n) => course.lesson(n.id))).toBe(true);
     expect(G3.filter((n) => SESSION.includes(n.type)).every((n) => course.sessionKind(n.id))).toBe(true);
   });
@@ -58,8 +58,8 @@ describe("the whole of Grade 3 is playable", () => {
     for (const n of G3.filter((x) => x.type === "unit_challenge")) await ensureDone(c, app, userId, n.id);
     const prog = (await c.get("/api/progress")).body;
     const g3 = prog.grades.find((g: { grade: number }) => g.grade === 3);
-    expect(g3.requiredNodes).toBe(42);
-    expect(g3.completedNodes).toBe(42);
+    expect(g3.requiredNodes).toBe(45);
+    expect(g3.completedNodes).toBe(45);
     expect(prog.nodes["G3-U2-E1"].state).toBe("completed");
     const results = (await c.get("/api/results")).body.results as Array<{ nodeId: string; passed: boolean }>;
     expect(results.filter((r) => r.nodeId === "G3-A" && r.passed)).toHaveLength(1);

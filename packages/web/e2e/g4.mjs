@@ -61,7 +61,7 @@ await test("learner arriving from Grade 3: Grade 4 opens at its first lesson, la
   assert.equal(await page.locator('[data-node="G4-U1-L01"]').getAttribute("data-status"), "available");
   assert.equal(await page.locator('[data-node="G4-U1-L02"]').getAttribute("data-status"), "locked");
   assert.equal(await page.locator('[data-node="G4-U4-L01"]').getAttribute("data-status"), "locked");
-  assert.equal(await page.locator("[data-node]").count(), 42, "all 42 Grade 4 nodes are on the path");
+  assert.equal(await page.locator("[data-node]").count(), 47, "all 47 Grade 4 nodes are on the path");
   await noOverflow(page, "grade 4 path");
   await axe(page, "grade 4 path");
   await shot(page, "g4-01-path");

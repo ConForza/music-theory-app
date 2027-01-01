@@ -52,7 +52,7 @@ await test("learner arriving from Grade 1: Grade 2 opens at its first lesson, la
   assert.equal(await page.locator('[data-node="G2-U1-L01"]').getAttribute("data-status"), "available");
   assert.equal(await page.locator('[data-node="G2-U1-L02"]').getAttribute("data-status"), "locked");
   assert.equal(await page.locator('[data-node="G2-U3-L01"]').getAttribute("data-status"), "locked");
-  assert.equal(await page.locator("[data-node]").count(), 45, "all 45 Grade 2 nodes are on the path");
+  assert.equal(await page.locator("[data-node]").count(), 50, "all 50 Grade 2 nodes are on the path");
   await noOverflow(page, "grade 2 path");
   await axe(page, "grade 2 path");
   await shot(page, "g2-01-path");
@@ -215,7 +215,7 @@ await test("complete progression to the Grade 2 assessment: below the pass mark 
   await playLessonInBrowser(page, S, "G2-U4-E1");
   await page.getByRole("heading", { name: "Lesson complete!" }).waitFor();
   await shot(page, "g2-13-optional-preview-complete");
-  assert.equal((await get(page, "/api/progress")).grades.find((g) => g.grade === 2).requiredNodes, 44);
+  assert.equal((await get(page, "/api/progress")).grades.find((g) => g.grade === 2).requiredNodes, 49);
   await page.goto("/progress");
   await page.getByRole("heading", { level: 1 }).waitFor();
   await noOverflow(page, "progress");

@@ -478,6 +478,57 @@
       "outcomeIds": [
         "abrsm2020.g3.12"
       ]
+    },
+    {
+      "id": "c.terms.syllabus-g3-character",
+      "grade": 3,
+      "domain": "terms",
+      "title": "Read different musical characters",
+      "summary": "Read different musical characters and explain what the markings ask a player to do.",
+      "prerequisiteIds": [
+        "c.terms.g3"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g3.12"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g3-energy",
+      "grade": 3,
+      "domain": "terms",
+      "title": "Read strong and light directions",
+      "summary": "Read strong and light directions and explain what the markings ask a player to do.",
+      "prerequisiteIds": [
+        "c.terms.g3"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g3.12"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g3-modifiers",
+      "grade": 3,
+      "domain": "terms",
+      "title": "Read modifiers and instructions",
+      "summary": "Read modifiers and instructions and explain what the markings ask a player to do.",
+      "prerequisiteIds": [
+        "c.terms.g3"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g3.12"
+      ]
     }
   ]
 }

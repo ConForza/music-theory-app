@@ -2425,6 +2425,120 @@
         ],
         "reviewedBy": null
       }
+    },
+    {
+      "id": "t.g3.syllabus-character",
+      "version": 1,
+      "familyId": "fam.choice",
+      "grade": 3,
+      "mode": "apply-in-context",
+      "teachingAndReviewOnly": true,
+      "outcomeIds": [
+        "abrsm2020.g3.12"
+      ],
+      "conceptIds": [
+        "c.terms.syllabus-g3-character"
+      ],
+      "promptPattern": "Read a printed marking or recognise the written-out ornament.",
+      "scope": {},
+      "acceptance": {
+        "spellingSensitive": false,
+        "octaveSensitive": false,
+        "enharmonicPolicy": "not-applicable",
+        "multipleValidAnswers": false,
+        "alternativesNote": "Equivalent spellings and meanings are shown together."
+      },
+      "ambiguityChecks": [
+        "Each alternative gives a different instruction. Where usage varies, the question uses a printed context or a meaning that covers the accepted usages."
+      ],
+      "hints": [
+        "Read the complete marking and notice which notes it refers to."
+      ],
+      "extraMistakeCategories": [],
+      "difficulty": 2,
+      "qa": {
+        "status": "draft",
+        "reviewRequirements": [
+          "A music teacher reviews the signs, meanings and acceptable equivalent glosses."
+        ],
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "t.g3.syllabus-energy",
+      "version": 1,
+      "familyId": "fam.choice",
+      "grade": 3,
+      "mode": "apply-in-context",
+      "teachingAndReviewOnly": true,
+      "outcomeIds": [
+        "abrsm2020.g3.12"
+      ],
+      "conceptIds": [
+        "c.terms.syllabus-g3-energy"
+      ],
+      "promptPattern": "Read a printed marking or recognise the written-out ornament.",
+      "scope": {},
+      "acceptance": {
+        "spellingSensitive": false,
+        "octaveSensitive": false,
+        "enharmonicPolicy": "not-applicable",
+        "multipleValidAnswers": false,
+        "alternativesNote": "Equivalent spellings and meanings are shown together."
+      },
+      "ambiguityChecks": [
+        "Each alternative gives a different instruction. Where usage varies, the question uses a printed context or a meaning that covers the accepted usages."
+      ],
+      "hints": [
+        "Read the complete marking and notice which notes it refers to."
+      ],
+      "extraMistakeCategories": [],
+      "difficulty": 2,
+      "qa": {
+        "status": "draft",
+        "reviewRequirements": [
+          "A music teacher reviews the signs, meanings and acceptable equivalent glosses."
+        ],
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "t.g3.syllabus-modifiers",
+      "version": 1,
+      "familyId": "fam.choice",
+      "grade": 3,
+      "mode": "apply-in-context",
+      "teachingAndReviewOnly": true,
+      "outcomeIds": [
+        "abrsm2020.g3.12"
+      ],
+      "conceptIds": [
+        "c.terms.syllabus-g3-modifiers"
+      ],
+      "promptPattern": "Read a printed marking or recognise the written-out ornament.",
+      "scope": {},
+      "acceptance": {
+        "spellingSensitive": false,
+        "octaveSensitive": false,
+        "enharmonicPolicy": "not-applicable",
+        "multipleValidAnswers": false,
+        "alternativesNote": "Equivalent spellings and meanings are shown together."
+      },
+      "ambiguityChecks": [
+        "Each alternative gives a different instruction. Where usage varies, the question uses a printed context or a meaning that covers the accepted usages."
+      ],
+      "hints": [
+        "Read the complete marking and notice which notes it refers to."
+      ],
+      "extraMistakeCategories": [],
+      "difficulty": 2,
+      "qa": {
+        "status": "draft",
+        "reviewRequirements": [
+          "A music teacher reviews the signs, meanings and acceptable equivalent glosses."
+        ],
+        "reviewedBy": null
+      }
     }
   ]
 }

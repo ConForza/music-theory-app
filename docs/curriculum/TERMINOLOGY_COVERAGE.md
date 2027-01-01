@@ -93,6 +93,7 @@ The book's grade is where the 1999 list prints a term. This course teaches each 
 | *dolce* (word) | 2 | Grade 1 (G1-U7-L03), earlier than the book | Keep, or move to the book's grade? |
 | *sostenuto* (word) | 2 | Grade 3 (G3-U5-L03), later than the book | Keep, or move to the book's grade? |
 | *alla breve* (word) | 3 | Grade 2 (G2-U1-L01), earlier than the book | Keep, or move to the book's grade? |
+| *volta* (word) | 3 | Grade 2 (G2-U5-L24), earlier than the book | Keep, or move to the book's grade? |
 | *à* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *assez* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *avec* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
@@ -111,7 +112,6 @@ The book's grade is where the 1999 list prints a term. This course teaches each 
 | *très* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *un, une* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
 | *vif* (word, French) | 4 | Grade 5 (G5-U5-L06), later than the book | Keep, or move to the book's grade? |
-| *turn* (ornament) | 4 | Grade 5 (G5-U5-L01), later than the book | Keep, or move to the book's grade? |
 
 **Course terms that the book does not list in Grades 1-4 (4):** *prestissimo*, *tempo primo*, *con moto*, *tie*. They are kept (removing one would change stored question identities); a teacher decides whether they stay.
 

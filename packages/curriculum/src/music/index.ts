@@ -12,3 +12,5 @@ export * from "./transposing.ts";
 export * from "./vocabulary.ts";
 export * from "./vocabulary-book.ts";
 export * from "./describe.ts";
+export * from "./syllabus-terms.ts";
+export * from "./syllabus-examples.ts";

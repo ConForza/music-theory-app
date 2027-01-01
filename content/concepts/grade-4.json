@@ -480,6 +480,92 @@
       "outcomeIds": [
         "abrsm2020.g4.16"
       ]
+    },
+    {
+      "id": "c.terms.syllabus-g4-style",
+      "grade": 4,
+      "domain": "terms",
+      "title": "Read Italian style directions",
+      "summary": "Read Italian style directions and explain what the markings ask a player to do.",
+      "prerequisiteIds": [
+        "c.terms.g4"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g4.16"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g4-pace",
+      "grade": 4,
+      "domain": "terms",
+      "title": "Read pace, freedom and character",
+      "summary": "Read pace, freedom and character and explain what the markings ask a player to do.",
+      "prerequisiteIds": [
+        "c.terms.g4"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g4.16"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g4-french",
+      "grade": 4,
+      "domain": "terms",
+      "title": "Read French directions",
+      "summary": "Read French directions and explain what the markings ask a player to do.",
+      "prerequisiteIds": [
+        "c.terms.g4"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g4.16"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g4-strings",
+      "grade": 4,
+      "domain": "terms",
+      "title": "Read bowing and mute directions",
+      "summary": "Read bowing and mute directions and explain what the markings ask a player to do.",
+      "prerequisiteIds": [
+        "c.terms.g4"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g4.16",
+        "abrsm2020.g4.18"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g4-ornaments",
+      "grade": 4,
+      "domain": "terms",
+      "title": "Recognise ornament signs",
+      "summary": "Recognise ornament signs and explain what the markings ask a player to do.",
+      "prerequisiteIds": [
+        "c.terms.g4"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g4.17"
+      ]
     }
   ]
 }

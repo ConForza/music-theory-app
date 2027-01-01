@@ -4402,6 +4402,93 @@
       "contentRef": "lessons/G3-U5-L04.json"
     },
     {
+      "id": "G3-U5-L20",
+      "unitId": "G3-U5",
+      "type": "lesson",
+      "title": "Read different musical characters",
+      "objective": "Read different musical characters and explain what the markings ask a player to do.",
+      "conceptIds": [
+        "c.terms.syllabus-g3-character"
+      ],
+      "outcomeIds": [
+        "abrsm2020.g3.12"
+      ],
+      "reviewOutcomeIds": [],
+      "exercises": [
+        {
+          "templateId": "t.g3.syllabus-character",
+          "conceptIds": [
+            "c.terms.syllabus-g3-character"
+          ],
+          "scope": {}
+        }
+      ],
+      "optional": false,
+      "estimatedMinutes": 7,
+      "contentVersion": 1,
+      "contentStatus": "draft",
+      "contentRef": "lessons/G3-U5-L20.json",
+      "bookSectionIds": []
+    },
+    {
+      "id": "G3-U5-L21",
+      "unitId": "G3-U5",
+      "type": "lesson",
+      "title": "Read strong and light directions",
+      "objective": "Read strong and light directions and explain what the markings ask a player to do.",
+      "conceptIds": [
+        "c.terms.syllabus-g3-energy"
+      ],
+      "outcomeIds": [
+        "abrsm2020.g3.12"
+      ],
+      "reviewOutcomeIds": [],
+      "exercises": [
+        {
+          "templateId": "t.g3.syllabus-energy",
+          "conceptIds": [
+            "c.terms.syllabus-g3-energy"
+          ],
+          "scope": {}
+        }
+      ],
+      "optional": false,
+      "estimatedMinutes": 8,
+      "contentVersion": 1,
+      "contentStatus": "draft",
+      "contentRef": "lessons/G3-U5-L21.json",
+      "bookSectionIds": []
+    },
+    {
+      "id": "G3-U5-L22",
+      "unitId": "G3-U5",
+      "type": "lesson",
+      "title": "Read modifiers and instructions",
+      "objective": "Read modifiers and instructions and explain what the markings ask a player to do.",
+      "conceptIds": [
+        "c.terms.syllabus-g3-modifiers"
+      ],
+      "outcomeIds": [
+        "abrsm2020.g3.12"
+      ],
+      "reviewOutcomeIds": [],
+      "exercises": [
+        {
+          "templateId": "t.g3.syllabus-modifiers",
+          "conceptIds": [
+            "c.terms.syllabus-g3-modifiers"
+          ],
+          "scope": {}
+        }
+      ],
+      "optional": false,
+      "estimatedMinutes": 8,
+      "contentVersion": 1,
+      "contentStatus": "draft",
+      "contentRef": "lessons/G3-U5-L22.json",
+      "bookSectionIds": []
+    },
+    {
       "id": "G3-U5-P1",
       "type": "practice",
       "unitId": "G3-U5",

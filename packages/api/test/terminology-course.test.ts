@@ -55,19 +55,19 @@ describe("history apart from the documented release corrections is unchanged (qu
   it("every unrevised earlier lesson file is byte-for-byte the file it was", () => {
     const now = new Map(readdirSync(join(root, "lessons")).map((f) => [f.slice(0, -5), sha(readFileSync(join(root, "lessons", f)))]));
     for (const [id, h] of Object.entries(before.lessons!)) if (!REVISED_LESSONS.has(id) && !PR14_REWORDED.includes(id) && !PR18_CORRECTED_SAMPLES.includes(id) && !WORDING_AUDIT.includes(id)) expect(now.get(id), `lesson ${id}`).toBe(h);
-    expect([...now.keys()].filter((k) => !(k in before.lessons!)).sort()).toEqual([...NEW, ...PR14_LESSONS].sort());
+    expect([...now.keys()].filter((k) => !(k in before.lessons!)).sort()).toEqual([...NEW, ...PR14_LESSONS, ...music.SYLLABUS_TERM_LESSONS.map(music.syllabusNodeId)].sort());
   });
 
   it("every earlier template, concept and concept boundary is unchanged, and the only new ones are this work's", () => {
     const templates = new Map(course.ix.templates);
     for (const [id, h] of Object.entries(before.templates!)) if (!REVISED_TEMPLATES.has(id)) expect(hash(templates.get(id)), `template ${id}`).toBe(h);
-    expect([...templates.keys()].filter((k) => !(k in before.templates!)).sort()).toEqual([...music.BOOK_TEMPLATE_IDS, ...PR14_TEMPLATES].sort());
+    expect([...templates.keys()].filter((k) => !(k in before.templates!)).sort()).toEqual([...music.BOOK_TEMPLATE_IDS, ...PR14_TEMPLATES, ...music.SYLLABUS_TERM_LESSONS.map(music.syllabusTemplateId)].sort());
     for (const [id, h] of Object.entries(before.concepts!)) {
       const current = course.ix.concepts.get(id);
       const older = id === "c.metre.anacrusis" ? { ...current, status: "supporting", outcomeIds: [] } : current;
       expect(hash(older), `concept ${id}`).toBe(h);
     }
-    expect([...course.ix.concepts.keys()].filter((k) => !(k in before.concepts!)).sort()).toEqual([...music.BOOK_LESSONS.map((l) => l.conceptId), ...PR14_CONCEPTS].sort());
+    expect([...course.ix.concepts.keys()].filter((k) => !(k in before.concepts!)).sort()).toEqual([...music.BOOK_LESSONS.map((l) => l.conceptId), ...PR14_CONCEPTS, ...music.SYLLABUS_TERM_LESSONS.map(music.syllabusConceptId)].sort());
     const rc = readJson("policy/review-constraints.json").constraints as Array<{ conceptId: string }>;
     for (const [id, h] of Object.entries(before.constraints!)) expect(hash(rc.find((c) => c.conceptId === id)), `constraint ${id}`).toBe(h);
   });
@@ -132,7 +132,9 @@ describe("history apart from the documented release corrections is unchanged (qu
       } else expect(now[k], k).toBe(v);
     }
     expect(revised).toBeGreaterThanOrEqual(3);
-    expect(Object.keys(now).filter((k) => !(k in was)).every((k) => /book-|G[234]-U5-L(0[5-9]|10)\||interval-key|rewrite-metre|G5-U3-L07\||G5-U1-E1\|/.test(k))).toBe(true);
+    const syllabusBindings = new Set(music.SYLLABUS_TERM_LESSONS.map((lesson) =>
+      `${music.syllabusNodeId(lesson)}|${music.syllabusTemplateId(lesson)}`));
+    expect(Object.keys(now).filter((k) => !(k in was)).every((k) => syllabusBindings.has(k) || /book-|G[234]-U5-L(0[5-9]|10)\||interval-key|rewrite-metre|G5-U3-L07\||G5-U1-E1\|/.test(k))).toBe(true);
   }, 400_000);
 
   it("a learner who had finished everything before keeps every completion, and finds only the new lessons waiting", async () => {

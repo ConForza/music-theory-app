@@ -84,6 +84,7 @@ export function MusicView({ fragment, marks, size, labels = "names", concertPitc
       </figure>
     );
   }
+  if (fragment.playback === "none") return <Notation fragment={fragment} marks={marks} size={size} labels={labels} />;
   const play = (offset: number) => playTimed(playbackEvents(fragment, 84, offset), (id) => setLit(id ? [id] : []));
   return (
     <div className="music-view">
@@ -100,6 +101,7 @@ export function MusicView({ fragment, marks, size, labels = "names", concertPitc
 
 export function Demo({ lesson, onNext }: { lesson: LearnerLesson; onNext: () => void }) {
   const d = lesson.demonstration;
+  const hasAudio = d.audio?.playback !== "none";
   const [lit, setLit] = useState<string[]>([]);
   const timers = useRef<number[]>([]);
   const notes = pitchesOf(d.music);
@@ -127,11 +129,11 @@ export function Demo({ lesson, onNext }: { lesson: LearnerLesson; onNext: () => 
 
   return (
     <>
-      <Step title="See it, hear it" eyebrow="Try it">
-        <p className="lede-small">Tap the notes or the keys. Sound is optional: everything is described in words too.</p>
-        {d.widget !== "keyboard" && <Notation fragment={d.music} highlight={lit} onActivate={(ev) => ev.pitches.forEach((p) => play(p, 12 * (d.music.octaveShift ?? 0)))} />}
+      <Step title={hasAudio ? "See it, hear it" : "Read the example"} eyebrow="Try it">
+        {hasAudio && <p className="lede-small">Tap the notes or the keys. Sound is optional: everything is described in words too.</p>}
+        {d.widget !== "keyboard" && <Notation fragment={d.music} highlight={lit} onActivate={hasAudio ? (ev) => ev.pitches.forEach((p) => play(p, 12 * (d.music.octaveShift ?? 0))) : undefined} />}
         {showKeys && <Keyboard from={from} to={to} highlight={lit.length ? lit : notes.slice(0, 1)} onPlay={play} />}
-        <button type="button" className="btn btn-ghost" onClick={playAll}><Icon name="speaker" size={20} /> Play all the notes</button>
+        {hasAudio && <button type="button" className="btn btn-ghost" onClick={playAll}><Icon name="speaker" size={20} /> Play all the notes</button>}
         <ol className="demo-steps">{d.steps.map((s) => <li key={s}>{s}</li>)}</ol>
         <details className="muted"><summary>Describe this in words</summary><p>{d.textAlternative}</p></details>
       </Step>

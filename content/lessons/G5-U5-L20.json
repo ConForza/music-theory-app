@@ -1,0 +1,1325 @@
+{
+  "schemaVersion": 1,
+  "id": "lc.G5-U5-L20",
+  "lessonId": "G5-U5-L20",
+  "contentVersion": 1,
+  "locale": "en-GB",
+  "objective": {
+    "statement": "Read Italian expression directions and explain what the markings ask a player to do.",
+    "successCriteria": [
+      "I can recognise each marking as it is printed.",
+      "I can explain its meaning in my own words.",
+      "I can use the marking to decide what the player should do."
+    ]
+  },
+  "explanation": [
+    {
+      "kind": "text",
+      "text": "a niente means let the sound fade to nothing. ad libitum / ad lib. means use your discretion for the marked passage. attacca means continue to the next section without a break. cantando means play in a singing manner."
+    },
+    {
+      "kind": "text",
+      "text": "con dolore means play with sorrow. con spirito means play with spirit. doloroso means play sorrowfully."
+    },
+    {
+      "kind": "notation",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “a niente” above the stave.",
+        "tempoText": "a niente"
+      },
+      "caption": "a niente means let the sound fade to nothing."
+    },
+    {
+      "kind": "tip",
+      "text": "Read the whole marking, then say which action changes. Look at where the marking starts and stops in the part."
+    }
+  ],
+  "demonstration": {
+    "widget": "staff",
+    "music": {
+      "presentation": "stave",
+      "playback": "none",
+      "clef": "treble",
+      "timeSignature": "4/4",
+      "showKeySignature": false,
+      "measures": [
+        {
+          "events": [
+            {
+              "kind": "note",
+              "pitch": "A4",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            },
+            {
+              "kind": "note",
+              "pitch": "B4",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            },
+            {
+              "kind": "note",
+              "pitch": "C5",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            },
+            {
+              "kind": "note",
+              "pitch": "A4",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            }
+          ],
+          "barline": "final"
+        }
+      ],
+      "textAlternative": "A short part with the printed direction “a niente” above the stave.",
+      "tempoText": "a niente"
+    },
+    "steps": [
+      "Find the printed direction or sign.",
+      "a niente means let the sound fade to nothing.",
+      "Say what the player changes, and locate the notes affected."
+    ],
+    "audio": {
+      "playback": "none",
+      "optional": true
+    },
+    "textAlternative": "A short part with the printed direction “a niente” above the stave."
+  },
+  "guided": [
+    {
+      "id": "i.g5-u5-l20.guided-1-1",
+      "templateId": "t.g5.syllabus-expression",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "learning",
+      "prompt": "Apply the rule you just learned. The player sees “a niente” in this part. What should they do?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "D5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “a niente” above the stave.",
+        "tempoText": "a niente"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "let the sound fade to nothing"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "a niente: let the sound fade to nothing.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "a niente: let the sound fade to nothing."
+      }
+    },
+    {
+      "id": "i.g5-u5-l20.guided-2-1",
+      "templateId": "t.g5.syllabus-expression",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "learning",
+      "prompt": "Apply the rule you just learned. The player sees “ad libitum” in this part. What should they do?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "D5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “ad libitum” above the stave.",
+        "tempoText": "ad libitum"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "use your discretion for the marked passage"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "ad libitum: use your discretion for the marked passage.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "ad libitum: use your discretion for the marked passage."
+      }
+    },
+    {
+      "id": "i.g5-u5-l20.guided-3-1",
+      "templateId": "t.g5.syllabus-expression",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "learning",
+      "prompt": "Apply the rule you just learned. The player sees “attacca” in this part. What should they do?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "D5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “attacca” above the stave.",
+        "tempoText": "attacca"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "continue to the next section without a break"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "attacca: continue to the next section without a break.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "attacca: continue to the next section without a break."
+      }
+    }
+  ],
+  "independent": [
+    {
+      "id": "i.g5-u5-l20.recall-1-1",
+      "templateId": "t.g5.syllabus-expression",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “a niente” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “a niente” above the stave.",
+        "tempoText": "a niente"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "label": "let the sound fade to nothing"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "a niente: let the sound fade to nothing.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "a niente: let the sound fade to nothing."
+      }
+    },
+    {
+      "id": "i.g5-u5-l20.recall-2-1",
+      "templateId": "t.g5.syllabus-expression",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “ad libitum” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “ad libitum” above the stave.",
+        "tempoText": "ad libitum"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "use your discretion for the marked passage"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "ad libitum: use your discretion for the marked passage.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "ad libitum: use your discretion for the marked passage."
+      }
+    },
+    {
+      "id": "i.g5-u5-l20.recall-2-2",
+      "templateId": "t.g5.syllabus-expression",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “ad lib.” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “ad lib.” above the stave.",
+        "tempoText": "ad lib."
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "use your discretion for the marked passage"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "ad lib.: use your discretion for the marked passage.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "ad lib.: use your discretion for the marked passage."
+      }
+    },
+    {
+      "id": "i.g5-u5-l20.recall-3-1",
+      "templateId": "t.g5.syllabus-expression",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “attacca” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “attacca” above the stave.",
+        "tempoText": "attacca"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "continue to the next section without a break"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "attacca: continue to the next section without a break.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "attacca: continue to the next section without a break."
+      }
+    },
+    {
+      "id": "i.g5-u5-l20.recall-4-1",
+      "templateId": "t.g5.syllabus-expression",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “cantando” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “cantando” above the stave.",
+        "tempoText": "cantando"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "play in a singing manner"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "cantando: play in a singing manner.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "cantando: play in a singing manner."
+      }
+    },
+    {
+      "id": "i.g5-u5-l20.recall-5-1",
+      "templateId": "t.g5.syllabus-expression",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “con dolore” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “con dolore” above the stave.",
+        "tempoText": "con dolore"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "label": "play with sorrow"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "con dolore: play with sorrow.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "con dolore: play with sorrow."
+      }
+    },
+    {
+      "id": "i.g5-u5-l20.recall-6-1",
+      "templateId": "t.g5.syllabus-expression",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “con spirito” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “con spirito” above the stave.",
+        "tempoText": "con spirito"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "play with spirit"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "con spirito: play with spirit.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "con spirito: play with spirit."
+      }
+    },
+    {
+      "id": "i.g5-u5-l20.recall-7-1",
+      "templateId": "t.g5.syllabus-expression",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “doloroso” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “doloroso” above the stave.",
+        "tempoText": "doloroso"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "play sorrowfully"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "doloroso: play sorrowfully.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "doloroso: play sorrowfully."
+      }
+    }
+  ],
+  "recap": [
+    "Locate the complete marking, including any abbreviation.",
+    "Explain its effect before choosing an answer.",
+    "Use the same reading steps when the marking reappears in Review."
+  ],
+  "spacedReview": [
+    {
+      "templateId": "t.g5.syllabus-expression",
+      "afterDays": 1
+    },
+    {
+      "templateId": "t.g5.syllabus-expression",
+      "afterDays": 4
+    },
+    {
+      "templateId": "t.g5.syllabus-expression",
+      "afterDays": 10
+    }
+  ],
+  "mastery": {
+    "conceptIds": [
+      "c.terms.syllabus-g5-expression"
+    ],
+    "countsAsEvidence": "independent-steps-only",
+    "completion": "Complete the independent questions to finish this lesson."
+  },
+  "provenance": {
+    "authoredBy": "Music Theory Path editorial work",
+    "originality": "original",
+    "bookSectionIds": [],
+    "outcomeIds": [
+      "abrsm2020.g5.12"
+    ],
+    "notes": "Original definitions, examples and retrieval questions for ABRSM Music Theory Qualification Specification (April 2023), printed pages 17–18. Individual entries await teacher approval."
+  }
+}

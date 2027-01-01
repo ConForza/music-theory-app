@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildIndex, effectiveScope, loadCurriculum, type ExerciseItem } from "@mtp/curriculum";
+import { buildIndex, effectiveScope, loadCurriculum, music, type ExerciseItem } from "@mtp/curriculum";
 import { generateItem } from "@mtp/engine";
 import { identitySnapshot } from "../scripts/identity-snapshot.ts";
 import { identityPrompt, loadCourse, questionKey } from "../src/index.ts";
@@ -57,7 +57,11 @@ describe("question identity is unchanged by the wording audit", () => {
       return kind === "lesson" ? !revisedLessons.has(id!) : !revisedTemplates.has(template!);
     });
     expect(moved, `identity changed for: ${moved.slice(0, 12).join(", ")}`).toEqual([]);
-    expect(Object.keys(now).sort()).toEqual(Object.keys(was).sort());
+    const additional = music.SYLLABUS_TERM_LESSONS.flatMap((lesson) => [
+      `lesson|${music.syllabusNodeId(lesson)}`,
+      `binding|${music.syllabusNodeId(lesson)}|${music.syllabusTemplateId(lesson)}`,
+    ]);
+    expect(Object.keys(now).sort()).toEqual([...Object.keys(was), ...additional].sort());
   });
 
   it("a reworded question's identity reads its first wording, and the learner never receives that wording", () => {

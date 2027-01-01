@@ -57,7 +57,7 @@ export function gradeOutcomes(course: Course, grade: number): SyllabusOutcome[] 
 export function outcomeTemplates(course: Course, grade: number, outcomeId: string, generatable: Set<string>): string[] {
   const out: string[] = [];
   const add = (t: string) => {
-    if (generatable.has(t) && !out.includes(t)) out.push(t);
+    if (generatable.has(t) && !course.ix.templates.get(t)?.teachingAndReviewOnly && !out.includes(t)) out.push(t);
   };
   const a = course.ix.assessments.get(`a.g${grade}`);
   for (const s of a?.sections ?? []) if (s.outcomeIds.includes(outcomeId)) s.templateIds.forEach(add);
@@ -109,7 +109,9 @@ export function examBlueprint(course: Course, grade: number, cfg: PrepConfig, ge
  * that Grade 3 to 5 all rest on is a good one.
  */
 export function outcomeImportance(course: Course): Map<string, number> {
-  const concepts = [...course.ix.concepts.values()];
+  // The added terminology recall lessons are deliberately outside placement selection.
+  const recallConcepts = new Set([...course.ix.templates.values()].filter((t) => t.teachingAndReviewOnly).flatMap((t) => t.conceptIds));
+  const concepts = [...course.ix.concepts.values()].filter((concept) => !recallConcepts.has(concept.id));
   const dependents = new Map<string, Concept[]>();
   for (const c of concepts) for (const p of c.prerequisiteIds) dependents.set(p, [...(dependents.get(p) ?? []), c]);
   const downstream = (id: string): Set<string> => {
