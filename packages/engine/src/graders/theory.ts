@@ -29,6 +29,7 @@ export const gradeKeySignature: Grader<AnswerOf<"key-signature">> = (_c, a, r) =
     const fw = keyFifths(want);
     if (fg === fw) return wrong("relative-confusion", `${r.key} shares this key signature, but check whether the music is in the major or the minor key.`);
     if (Math.sign(fg) !== Math.sign(fw) && fg !== 0 && fw !== 0) return wrong("mixed-sharps-flats", `${r.key} has ${fg > 0 ? "sharps" : "flats"}; this key signature has ${fw > 0 ? "sharps" : "flats"}.`);
+    if (fg === 0) return wrong("wrong-count", `${r.key} has no sharps or flats; count the signs in this key signature again.`);
     return wrong("wrong-count", `${r.key} has ${Math.abs(fg)} ${fg > 0 ? "sharp" : "flat"}${Math.abs(fg) === 1 ? "" : "s"}; count the key signature again.`);
   }
   if (r.kind !== "key-signature") throw new EngineError("response_mismatch", "Expected a key signature");
@@ -39,6 +40,7 @@ export const gradeKeySignature: Grader<AnswerOf<"key-signature">> = (_c, a, r) =
   const expP = expected.map(parsePitch);
   const types = new Set(gotP.map((p) => Math.sign(p.alter)));
   const wantSign = Math.sign(keyFifths(want));
+  if (wantSign === 0) return wrong("wrong-count", `${formatKey(want)} has no sharps or flats in its key signature.`);
   if (types.size > 1 || (gotP.length && [...types][0] !== wantSign) || gotP.some((p) => p.alter === 0 || Math.abs(p.alter) > 1)) return wrong("mixed-sharps-flats", `${formatKey(want)} uses only ${wantSign > 0 ? "sharps" : "flats"}.`);
   if (gotP.length !== expP.length) return wrong("wrong-count", `${formatKey(want)} has ${expP.length} ${wantSign > 0 ? "sharp" : "flat"}${expP.length === 1 ? "" : "s"}; you wrote ${gotP.length}.`);
   const letters = (ps: Pitch[]) => ps.map((p) => `${p.step}${p.alter}`).join();
@@ -276,11 +278,20 @@ export const gradeScale: Grader<AnswerOf<"pitch-sequence">> = (_c, a, r) => {
   }
   const same = (alt: Pitch[]) => alt.length === got.length && alt.every((p, i) => samePitch(p, got[i]!));
   if (key.mode === "minor") {
+    if (d.form === "harmonic" && !(_c.scope.minorForms ?? []).includes("melodic")) {
+      const degree = (p: Pitch) => (music.STEPS.indexOf(p.step) - music.STEPS.indexOf(key.tonic.step) + 7) % 7 + 1;
+      const missingSeventh = got.some((p, i) => degree(p) === 7 && p.alter < want[i]!.alter);
+      const raisedSixth = got.some((p, i) => degree(p) === 6 && p.alter > want[i]!.alter);
+      if (missingSeventh || raisedSixth) {
+        const advice = [
+          missingSeventh ? "In the harmonic minor, raise the 7th note by a semitone above its key signature pitch, going up and coming down." : "",
+          raisedSixth ? "The 6th stays as it is in the key signature." : "",
+        ].filter(Boolean).join(" ");
+        return wrong("wrong-minor-form", advice, { marks });
+      }
+    }
     const other = d.form === "harmonic" ? deriveScale(d.key, "melodic", d.direction, parsePitch(d.start)) : deriveScale(d.key, "harmonic", d.direction, parsePitch(d.start));
     if (same(other)) {
-      // Where the question's scope does not include the other form (Grade 2 teaches only the harmonic minor), its name is not used:
-      // the learner is told what to change, not about a scale they have not met.
-      if (!(_c.scope.minorForms ?? []).includes(d.form === "harmonic" ? "melodic" : "harmonic")) return wrong("wrong-minor-form", "Too many notes have been raised. In the harmonic minor only the 7th note is raised: the 6th stays as it is in the key signature.", { marks });
       return wrong("wrong-minor-form", `That is the ${d.form === "harmonic" ? "melodic" : "harmonic"} minor; this question asks for the ${d.form} form.`, { marks });
     }
     if (d.form === "melodic" && d.direction !== "ascending") {

@@ -527,19 +527,22 @@ export const degreeName: Gen = (c): any => {
   const notes = scale(key, form).slice(0, 7);
   const mode = c.rng.pick(["find-note", "find-note", "find-note", "facts"] as const);
   if (mode === "facts") {
-    const facts = [
-      { q: "Which degree of the scale is the dominant?", opts: ["tonic", "mediant", "subdominant", "dominant"], a: "dominant", why: "The dominant is the 5th degree." },
-      { q: "Which degree of the scale is the mediant?", opts: ["supertonic", "mediant", "dominant", "submediant"], a: "mediant", why: "The mediant is the 3rd degree." },
-      { q: "Which degree is the leading note?", opts: ["the 5th", "the 6th", "the 7th", "the 2nd"], a: "the 7th", why: "The leading note is the 7th degree, a semitone below the tonic." },
-      { q: "Which degree is the submediant?", opts: ["the 3rd", "the 4th", "the 6th", "the 7th"], a: "the 6th", why: "The submediant is the 6th degree, as far below the tonic as the mediant is above it." },
-      { q: "The supertonic is the note directly above the tonic. Which degree is it?", opts: ["the 2nd", "the 3rd", "the 4th", "the 7th"], a: "the 2nd", why: "The supertonic is the 2nd degree." },
-      { q: "Which technical name belongs to the 4th degree?", opts: ["dominant", "subdominant", "submediant", "mediant"], a: "subdominant", why: "The subdominant is the 4th degree, as far below the tonic as the dominant is above it." },
-    ];
-    const f = c.rng.pick(facts);
+    const degrees = [5, 3, 7, 6, 2, 4, 1];
+    const degree = c.rng.pick(degrees);
+    const askName = c.rng.pick([true, false]);
+    const label = (n: number) => askName ? cap(TECH_LABEL(n)) : ORD(n);
+    const options = [degree, ...c.rng.shuffle(degrees.filter((n) => n !== degree)).slice(0, 3)];
     return {
-      prompt: f.q,
-      answer: { kind: "choice", options: c.rng.shuffle(f.opts.map((o) => ({ id: o, label: cap(o) }))), correctOptionIds: [f.a], diagnoses: Object.fromEntries(f.opts.filter((o) => o !== f.a).map((o) => [o, diag("name-number-mismatch", f.why)])) as Diagnoses },
-      hints: ["The names in order are: tonic, supertonic, mediant, subdominant, dominant, submediant, leading note."],
+      prompt: askName
+        ? `Which technical name belongs to the ${ORD(degree)} degree?`
+        : `Which degree of the scale is the ${TECH_LABEL(degree)}?`,
+      answer: {
+        kind: "choice",
+        options: c.rng.shuffle(options.map((n) => ({ id: String(n), label: label(n) }))),
+        correctOptionIds: [String(degree)],
+        diagnoses: Object.fromEntries(options.filter((n) => n !== degree).map((n) => [String(n), diag("name-number-mismatch", `The ${TECH_LABEL(degree)} is the ${ORD(degree)} degree.`)])) as Diagnoses,
+      },
+      hints: ["Count scale degrees from the tonic, which is the first degree."],
     };
   }
   const d = c.rng.int(1, 7);

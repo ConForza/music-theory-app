@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildIndex, loadCurriculum } from "@mtp/curriculum";
 import { canonicalResponse, generateItem, gradeItem, inputFor, type ItemInput, type LearnerResponse } from "@mtp/engine";
 import { AnswerInput } from "../components/exercise/AnswerInput";
@@ -91,6 +91,30 @@ describe("stave writing is read like real notation", () => {
     await user.click(screen.getByRole("button", { name: "Write these notes" }));
     expect(last).toEqual({ kind: "key-signature", accidentals: [{ pitch: "F#3" }, { pitch: "C#3" }] });
   });
+  it.each([["treble", "F5"], ["bass", "F3"]] as const)("M01: a %s signature requires a deliberate single sign", async (clef, note) => {
+    const user = userEvent.setup();
+    const onValue = vi.fn();
+    render(<Harness input={{ kind: "key-signature-writer", clef, maxAccidentals: 7 }} onValue={onValue} />);
+    expect(screen.queryByRole("radio", { name: /natural|double|no accidental/i })).toBeNull();
+    await user.click(screen.getByText("Type the notes instead"));
+    const textbox = screen.getByRole("textbox");
+    const write = screen.getByRole("button", { name: "Write these notes" });
+    for (const bad of [note, note.replace("F", "F♮"), note.replace("F", "Fx"), note.replace("F", "Fbb"), "F#9"]) {
+      await user.clear(textbox);
+      await user.type(textbox, bad);
+      await user.click(write);
+      expect(screen.getByRole("alert")).toHaveTextContent("single sharps or flats");
+      expect(onValue).toHaveBeenLastCalledWith(null);
+    }
+    await user.clear(textbox);
+    expect(write).toBeDisabled();
+    await user.type(textbox, note.replace("F", "F♯"));
+    await user.click(write);
+    expect(onValue).toHaveBeenLastCalledWith({ kind: "key-signature", accidentals: [{ pitch: note.replace("F", "F#") }] });
+    await user.click(screen.getByRole("button", { name: "No sharps or flats" }));
+    expect(onValue).toHaveBeenLastCalledWith({ kind: "key-signature", accidentals: [] });
+  });
+
   it("per-note marks land on the note they refer to (given notes included)", () => {
     const { container } = render(
       <StaveEditor clef="bass" mode="sequence" given={["D3"]} value={[{ pos: 3, sign: "none" }, { pos: 5, sign: "#" }]} onChange={() => undefined} maxLedgerLines={1} accidentals doubleAccidentals={false} label="test" marks={[{ index: 0, ok: true }, { index: 1, ok: true }, { index: 2, ok: false }]} disabled />,

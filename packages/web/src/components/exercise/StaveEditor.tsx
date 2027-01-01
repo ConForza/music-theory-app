@@ -121,7 +121,7 @@ export function StaveEditor({ clef, mode, keyName, maxLedgerLines, accidentals, 
     } else if (mode === "chord") {
       const exists = value.findIndex((x) => x.pos === p);
       onChange(exists >= 0 ? value.filter((_, i) => i !== exists) : value.length >= maxNotes ? value : [...value, w]);
-    } else if (value.length < 7) onChange([...value, { pos: p, sign: sign === "b" ? "b" : "#" }]);
+    } else if (value.length < 7 && (sign === "#" || sign === "b")) onChange([...value, w]);
     if (mode !== "signature") {
       const sounding = resolveWritten(clef, keyName, mode === "sequence" ? [...all, w] : [w]);
       playPitch(music.formatPitch(sounding[sounding.length - 1]!), 0.7);
@@ -157,7 +157,10 @@ export function StaveEditor({ clef, mode, keyName, maxLedgerLines, accidentals, 
     try {
       const ps = parts.map((p) => music.parsePitch(p.replace("♯", "#").replace("♭", "b")));
       if (mode === "signature") {
-        onChange(ps.map((p) => ({ pos: music.staffPosition(clef, p), sign: p.alter < 0 ? "b" : "#" })));
+        if (!ps.length || ps.length > 7 || ps.some((p) => Math.abs(p.alter) !== 1)) throw new Error("signature");
+        const accidentals: Written[] = ps.map((p) => ({ pos: music.staffPosition(clef, p), sign: p.alter === -1 ? "b" : "#" }));
+        if (accidentals.some((w) => w.pos < lo || w.pos > hi)) throw new Error("range");
+        onChange(accidentals);
       } else {
         // The given notes are printed in the same bar in single and sequence mode, so the sign a typed note needs depends on them: typing E after a
         // printed E sharp must write a natural sign, or the stave would read the note back as E sharp (Brief 11 audit, F2).
@@ -168,7 +171,10 @@ export function StaveEditor({ clef, mode, keyName, maxLedgerLines, accidentals, 
       }
       setTypeError(null);
     } catch {
-      setTypeError("Use note names with octaves, such as C4 F#4 Bb3 (middle C is C4), within the stave and its ledger lines.");
+      if (mode === "signature") onChange([]);
+      setTypeError(mode === "signature"
+        ? "Enter up to seven single sharps or flats with octaves, within the stave and its ledger lines. For an empty signature, choose No sharps or flats."
+        : "Use note names with octaves, such as C4 F#4 Bb3 (middle C is C4), within the stave and its ledger lines.");
     }
   };
 
@@ -236,6 +242,7 @@ export function StaveEditor({ clef, mode, keyName, maxLedgerLines, accidentals, 
             name={`${uid}-sign`}
             legend={mode === "signature" ? "Sharp or flat" : value.length && mode !== "chord" ? "Accidental for the last note (and the next)" : "Accidental"}
             allowNone={mode !== "signature"}
+            signature={mode === "signature"}
           />
         )}
         <p className="picker-status" aria-live="polite">{mode === "single" ? (value.length ? `Note on the ${describeNote(value[0]!, given.length)}.` : "Tap the stave to place a note.") : `Shadow note: ${positionName(cursor)}. ${status}`}</p>
