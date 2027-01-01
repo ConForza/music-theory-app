@@ -1,0 +1,353 @@
+Local observations at 4c1f8a03b02b3f91435dd9c712786800bfcb6ec7
+Selected stdout excerpts, with run headings. Inputs and limitations in the linked audit reports.
+No hosted traffic.
+
+ui/screens.mjs, Chromium, including offline fallback
+chromium 158.0.8127.0
+320 568 [ 498, 568, 500, 568, 320 ] [ 498, 568, 500, 568, 320 ]
+390 844 [ 774, 844, 776, 844, 390 ] [ 774, 844, 776, 844, 390 ]
+768 1024 [ 954, 1024, 956, 1024, 768 ] [ 954, 1024, 956, 1024, 768 ]
+844 390 [ 320, 390, 322, 390, 844 ] [ 320, 390, 322, 390, 844 ]
+932 355 [ 0, 355, 370, 424, 932 ] [ 0, 355, 370, 424, 932 ]
+1024 768 [ 0, 768, 370, 424, 1024 ] [ 0, 768, 370, 424, 1024 ]
+1280 800 [ 0, 800, 370, 424, 1280 ] [ 0, 800, 370, 424, 1280 ]
+dialog focused true
+focus inside after reverse tab false node node-grade_assessment status-locked
+run 1 48 Correct!
+run 1 58 Correct!
+run 1 A tone Correct!
+1 3 of 3 right first time.
+run 2 48 Correct!
+run 2 58 Correct!
+run 2 A tone Correct!
+2 0 of 3 right first time.
+Cache [ [ 'mtp-offline-v1', '/offline.html', '/offline.css' ] ]
+offline You're offline
+same learner after reconnect true
+
+ui/screens.mjs, WebKit
+webkit 26.6
+320 568 [ 498, 568, 500, 568, 320 ] [ 498, 568, 500, 568, 320 ]
+390 844 [ 774, 844, 776, 844, 390 ] [ 774, 844, 776, 844, 390 ]
+768 1024 [ 954, 1024, 956, 1024, 768 ] [ 954, 1024, 956, 1024, 768 ]
+844 390 [ 320, 390, 322, 390, 844 ] [ 320, 390, 322, 390, 844 ]
+932 355 [ 0, 355, 370, 424, 932 ] [ 0, 355, 370, 424, 932 ]
+1024 768 [ 0, 768, 370, 424, 1024 ] [ 0, 768, 370, 424, 1024 ]
+1280 800 [ 0, 800, 370, 424, 1280 ] [ 0, 800, 370, 424, 1280 ]
+dialog focused true
+focus inside after reverse tab false node node-grade_assessment status-locked
+run 1 48 Correct!
+run 1 58 Correct!
+run 1 A tone Correct!
+1 3 of 3 right first time.
+run 2 48 Correct!
+run 2 58 Correct!
+run 2 A tone Correct!
+2 0 of 3 right first time.
+
+ui/notation.mjs, 320 px column
+chromium { count: 411, unnamed: 0, scrollable: 91, width: 320 }
+chromium { count: 12, unnamed: 0, scrollable: 1, width: 320 }
+webkit { count: 411, unnamed: 0, scrollable: 91, width: 320 }
+webkit { count: 12, unnamed: 0, scrollable: 1, width: 320 }
+
+audio.mjs browser, independent timings and oscillator capture
+{
+  "total": 411,
+  "events": 1857,
+  "ties": 6,
+  "tuplets": 12,
+  "rests": 40,
+  "bad": []
+}
+chromium 158.0.8127.0 [
+  [ 440, 0, 'running' ],
+  [ 493.88330078125, 0.7346031746031746, 'running' ],
+  [ 554.365234375, 1.448888888888889, 'running' ],
+  [ 440, 2.1631746031746033, 'running' ]
+]
+attacks scheduled after second click 8
+after 400 ms [ 'running', 0.5224489795918368 ]
+webkit 26.6 [
+  [ 440, 0, 'suspended' ],
+  [ 493.88330078125, 0.7142857142857143, 'suspended' ],
+  [ 554.365234375, 1.4285714285714286, 'suspended' ],
+  [ 440, 2.142857142857143, 'suspended' ]
+]
+attacks scheduled after second click 8
+after 400 ms [ 'running', 0.5369614512471655 ]
+
+data/student.mjs
+chromium 158.0.8127.0
+D02 server saved, original has message and reason true true
+D02 rendered feedback after automatic retry "Not quite"
+D04 after guest sign out status 401
+New guest true prior records in new export 0
+Former guest, surviving responses 1 remaining sessions 0
+D09 server seconds left before touching Start the timer 4140 4136 visible clocks 0
+D08 unanswered per API 45 confirmation [
+  'Grade 1 mock examination',
+  '46 questions are not answered yet. They will be reported as "not yet assessed", not as wrong.',
+  'Finishing early costs nothing. You can take another one whenever you like.'
+]
+D08 keep going You've already answered this question. Your first answer counts. Continue buttons 0
+D08 reload restores GRADE 1 MOCK EXAMINATION · QUESTION 2 OF 46
+
+data/student.mjs
+webkit 26.6
+D02 server saved, original has message and reason true true
+D02 rendered feedback after automatic retry "Not quite"
+D04 after guest sign out status 401
+New guest true prior records in new export 0
+Former guest, surviving responses 1 remaining sessions 0
+D09 server seconds left before touching Start the timer 4140 4135 visible clocks 0
+D08 unanswered per API 45 confirmation [
+  'Grade 1 mock examination',
+  '46 questions are not answered yet. They will be reported as "not yet assessed", not as wrong.',
+  'Finishing early costs nothing. You can take another one whenever you like.'
+]
+D08 keep going You've already answered this question. Your first answer counts. Continue buttons 0
+D08 reload restores GRADE 1 MOCK EXAMINATION · QUESTION 2 OF 46
+
+data/recovery.mjs
+Verified live WAL snapshot users and migrations 2 12
+D06 same path restore Automatic prerestore backup failed: file is not a database
+D06 target unchanged, restoring to isolated clean path instead
+One retained learner in grade 3, other learner erased, zero sessions, all passwords revoked before operator reset, repeated restore skipped
+Healthy target backup plus in-place recovery passed
+D07 student-mode notice approved. Basis terms present? false
+D07 changed retention rejected before renewed approval. With 1-day retention approved, 3-day inactive guest deleted? 0
+
+data/latency.mjs
+warmed 376 92423 ms
+{ grade: 0, seed: 0, items: 0, startMs: 0, timerMs: 3 }
+{ grade: 1, seed: 11, items: 46, startMs: 4744, timerMs: 4746 }
+{ grade: 5, seed: 11, items: 36, startMs: 5685, timerMs: 5685 }
+{ grade: 5, seed: 23, items: 36, startMs: 4947, timerMs: 4949 }
+{ grade: 5, seed: 37, items: 36, startMs: 3633, timerMs: 3633 }
+
+marking/control-probe.mjs
+chromium t.g1.key-write 0 Natural at F5 {"kind":"key-signature","accidentals":[{"pitch":"F#5"}]} {"correct":true,"category":null,"reason":null,"graderId":"g.key-signature","message":"Correct — that key signature is exactly right."}
+chromium t.g1.key-write 0 F5 {"kind":"key-signature","accidentals":[{"pitch":"F#5"}]} {"correct":true,"category":null,"reason":null,"graderId":"g.key-signature","message":"Correct — that key signature is exactly right."}
+chromium t.g1.key-write 0 Fx5 {"kind":"key-signature","accidentals":[{"pitch":"F#5"}]} {"correct":true,"category":null,"reason":null,"graderId":"g.key-signature","message":"Correct — that key signature is exactly right."}
+chromium t.g1.key-write 0 F#5 {"kind":"key-signature","accidentals":[{"pitch":"F#5"}]} {"correct":true,"category":null,"reason":null,"graderId":"g.key-signature","message":"Correct — that key signature is exactly right."}
+chromium t.g1.key-write 0 Fb5 {"kind":"key-signature","accidentals":[{"pitch":"Fb5"}]} {"correct":false,"category":"mixed-sharps-flats","reason":"G major uses only sharps.","graderId":"g.key-signature","message":"A key signature uses only sharps or only flats."}
+chromium t.g2.key-signature 1 F#5 {"kind":"key-signature","accidentals":[{"pitch":"F#5"}]} {"correct":false,"category":"mixed-sharps-flats","reason":"C major uses only flats.","graderId":"g.key-signature","message":"A key signature uses only sharps or only flats."}
+chromium t.g2.key-signature 1 Empty {"kind":"key-signature","accidentals":[]} {"correct":true,"category":null,"reason":null,"graderId":"g.key-signature","message":"Correct — that key signature is exactly right."}
+chromium t.g4.chord-passage-pick 0 Chord A {"kind":"choice","optionId":"A"} {"correct":true,"category":null,"reason":null,"graderId":"g.choice-exact","message":"Correct — right chord and right position."}
+chromium t.g1.note-write 0 320 drag from middle line to A4 {"kind":"staff-position","pitch":"B4"} {"correct":false,"category":"clef-confusion","reason":"Your note is B on the 3rd line. That place would be A in a different clef.","graderId":"g.staff-position","message":"That position would be right in a different clef. Look at the clef first."}
+chromium t.g1.note-write 0 320 direct A4 {"kind":"staff-position","pitch":"A4"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+chromium t.g2.ledger-place 0 320 typed G3 {"kind":"staff-position","pitch":"G3"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+chromium t.g3.ledger-place 0 320 typed C6 {"kind":"staff-position","pitch":"C6"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+chromium t.g4.alto-write 0 320 typed D4 {"kind":"staff-position","pitch":"D4"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+chromium t.g4.double-write 0 320 typed Cx4 {"kind":"staff-position","pitch":"Cx4"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+chromium t.g4.chord-build 0 320 typed Bb3 Db4 F4 {"kind":"chord-notes","pitches":["Bb3","Db4","F4"]} {"correct":true,"category":null,"reason":null,"graderId":"g.chord-function","message":"Correct — right chord and right position."}
+chromium t.g5.tenor-write 0 320 typed F3 {"kind":"staff-position","pitch":"F3"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+chromium t.g5.chord-build 0 320 typed Bb2 Db3 Gb3 {"kind":"chord-notes","pitches":["Bb2","Db3","Gb3"]} {"correct":true,"category":null,"reason":null,"graderId":"g.chord-function","message":"Correct — right chord and right position."}
+chromium t.g1.note-write 0 1280 drag from middle line to A4 {"kind":"staff-position","pitch":"B4"} {"correct":false,"category":"clef-confusion","reason":"Your note is B on the 3rd line. That place would be A in a different clef.","graderId":"g.staff-position","message":"That position would be right in a different clef. Look at the clef first."}
+chromium t.g1.note-write 0 1280 direct A4 {"kind":"staff-position","pitch":"A4"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+chromium t.g2.ledger-place 0 1280 typed G3 {"kind":"staff-position","pitch":"G3"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+chromium t.g3.ledger-place 0 1280 typed C6 {"kind":"staff-position","pitch":"C6"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+chromium t.g4.alto-write 0 1280 typed D4 {"kind":"staff-position","pitch":"D4"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+chromium t.g4.double-write 0 1280 typed Cx4 {"kind":"staff-position","pitch":"Cx4"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+chromium t.g4.chord-build 0 1280 typed Bb3 Db4 F4 {"kind":"chord-notes","pitches":["Bb3","Db4","F4"]} {"correct":true,"category":null,"reason":null,"graderId":"g.chord-function","message":"Correct — right chord and right position."}
+chromium t.g5.tenor-write 0 1280 typed F3 {"kind":"staff-position","pitch":"F3"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+chromium t.g5.chord-build 0 1280 typed Bb2 Db3 Gb3 {"kind":"chord-notes","pitches":["Bb2","Db3","Gb3"]} {"correct":true,"category":null,"reason":null,"graderId":"g.chord-function","message":"Correct — right chord and right position."}
+webkit t.g1.key-write 0 Natural at F5 {"kind":"key-signature","accidentals":[{"pitch":"F#5"}]} {"correct":true,"category":null,"reason":null,"graderId":"g.key-signature","message":"Correct — that key signature is exactly right."}
+webkit t.g1.key-write 0 F5 {"kind":"key-signature","accidentals":[{"pitch":"F#5"}]} {"correct":true,"category":null,"reason":null,"graderId":"g.key-signature","message":"Correct — that key signature is exactly right."}
+webkit t.g1.key-write 0 Fx5 {"kind":"key-signature","accidentals":[{"pitch":"F#5"}]} {"correct":true,"category":null,"reason":null,"graderId":"g.key-signature","message":"Correct — that key signature is exactly right."}
+webkit t.g1.key-write 0 F#5 {"kind":"key-signature","accidentals":[{"pitch":"F#5"}]} {"correct":true,"category":null,"reason":null,"graderId":"g.key-signature","message":"Correct — that key signature is exactly right."}
+webkit t.g1.key-write 0 Fb5 {"kind":"key-signature","accidentals":[{"pitch":"Fb5"}]} {"correct":false,"category":"mixed-sharps-flats","reason":"G major uses only sharps.","graderId":"g.key-signature","message":"A key signature uses only sharps or only flats."}
+webkit t.g2.key-signature 1 F#5 {"kind":"key-signature","accidentals":[{"pitch":"F#5"}]} {"correct":false,"category":"mixed-sharps-flats","reason":"C major uses only flats.","graderId":"g.key-signature","message":"A key signature uses only sharps or only flats."}
+webkit t.g2.key-signature 1 Empty {"kind":"key-signature","accidentals":[]} {"correct":true,"category":null,"reason":null,"graderId":"g.key-signature","message":"Correct — that key signature is exactly right."}
+webkit t.g4.chord-passage-pick 0 Chord A {"kind":"choice","optionId":"A"} {"correct":true,"category":null,"reason":null,"graderId":"g.choice-exact","message":"Correct — right chord and right position."}
+webkit t.g1.note-write 0 320 drag from middle line to A4 {"kind":"staff-position","pitch":"B4"} {"correct":false,"category":"clef-confusion","reason":"Your note is B on the 3rd line. That place would be A in a different clef.","graderId":"g.staff-position","message":"That position would be right in a different clef. Look at the clef first."}
+webkit t.g1.note-write 0 320 direct A4 {"kind":"staff-position","pitch":"A4"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+webkit t.g2.ledger-place 0 320 typed G3 {"kind":"staff-position","pitch":"G3"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+webkit t.g3.ledger-place 0 320 typed C6 {"kind":"staff-position","pitch":"C6"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+webkit t.g4.alto-write 0 320 typed D4 {"kind":"staff-position","pitch":"D4"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+webkit t.g4.double-write 0 320 typed Cx4 {"kind":"staff-position","pitch":"Cx4"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+webkit t.g4.chord-build 0 320 typed Bb3 Db4 F4 {"kind":"chord-notes","pitches":["Bb3","Db4","F4"]} {"correct":true,"category":null,"reason":null,"graderId":"g.chord-function","message":"Correct — right chord and right position."}
+webkit t.g5.tenor-write 0 320 typed F3 {"kind":"staff-position","pitch":"F3"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+webkit t.g5.chord-build 0 320 typed Bb2 Db3 Gb3 {"kind":"chord-notes","pitches":["Bb2","Db3","Gb3"]} {"correct":true,"category":null,"reason":null,"graderId":"g.chord-function","message":"Correct — right chord and right position."}
+webkit t.g1.note-write 0 1280 drag from middle line to A4 {"kind":"staff-position","pitch":"B4"} {"correct":false,"category":"clef-confusion","reason":"Your note is B on the 3rd line. That place would be A in a different clef.","graderId":"g.staff-position","message":"That position would be right in a different clef. Look at the clef first."}
+webkit t.g1.note-write 0 1280 direct A4 {"kind":"staff-position","pitch":"A4"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+webkit t.g2.ledger-place 0 1280 typed G3 {"kind":"staff-position","pitch":"G3"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+webkit t.g3.ledger-place 0 1280 typed C6 {"kind":"staff-position","pitch":"C6"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+webkit t.g4.alto-write 0 1280 typed D4 {"kind":"staff-position","pitch":"D4"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+webkit t.g4.double-write 0 1280 typed Cx4 {"kind":"staff-position","pitch":"Cx4"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+webkit t.g4.chord-build 0 1280 typed Bb3 Db4 F4 {"kind":"chord-notes","pitches":["Bb3","Db4","F4"]} {"correct":true,"category":null,"reason":null,"graderId":"g.chord-function","message":"Correct — right chord and right position."}
+webkit t.g5.tenor-write 0 1280 typed F3 {"kind":"staff-position","pitch":"F3"} {"correct":true,"category":null,"reason":null,"graderId":"g.staff-position","message":"Correct — that note is in exactly the right place."}
+webkit t.g5.chord-build 0 1280 typed Bb2 Db3 Gb3 {"kind":"chord-notes","pitches":["Bb2","Db3","Gb3"]} {"correct":true,"category":null,"reason":null,"graderId":"g.chord-function","message":"Correct — right chord and right position."}
+
+marking/targeted.mjs
+g2.scale-build-minor 1 Write the D harmonic minor scale, descending, in the treble clef, using accidentals instead of a key signature.
+Hints Raise the 7th degree. / Harmonic minor: the key-signature notes with the 7th raised a semitone, going up and coming down.
+The scale is D5, C♯5, B♭4, A4, G4, F4, E4, D4.
+{"kind":"pitch-sequence","pitches":["D5","C#5","Bb4","A4","G4","F4","E4","D4"]} {"correct":true,"category":null,"reason":null,"marks":[{"index":0,"ok":true},{"index":1,"ok":true},{"index":2,"ok":true},{"index":3,"ok":true},{"index":4,"ok":true},{"index":5,"ok":true},{"index":6,"ok":true},{"index":7,"ok":true}],"graderId":"g.scale-spelling","message":"Correct — every note is spelt and placed correctly."}
+{"kind":"pitch-sequence","pitches":["D5","C5","Bb4","A4","G4","F4","E4","D4"]} {"correct":false,"category":"wrong-minor-form","reason":"Too many notes have been raised. In the harmonic minor only the 7th note is raised: the 6th stays as it is in the key signature.","marks":[{"index":0,"ok":true},{"index":1,"ok":false},{"index":2,"ok":true},{"index":3,"ok":true},{"index":4,"ok":true},{"index":5,"ok":true},{"index":6,"ok":true},{"index":7,"ok":true}],"graderId":"g.scale-spelling","message":"Check which form of the minor scale is asked for, and which notes that form changes."}
+g4.enharmonic 0 Give a note that sounds the same as E but has a different letter name.
+Hints Find it on the keyboard first. / Find the key on the keyboard, then name it from the white key on either side.
+D𝄪4 or F♭4 are the same sound spelt differently.
+{"kind":"pitch","pitch":"D#"} {"correct":false,"category":"not-same-pitch","reason":"D♯ does not sound the same as E4: they are 11 semitone(s) apart.","graderId":"g.pitch-spelling","message":"That note sounds at a different pitch. An enharmonic equivalent must sound exactly the same."}
+{"kind":"pitch","pitch":"F"} {"correct":false,"category":"not-same-pitch","reason":"F does not sound the same as E4: they are 1 semitone(s) apart.","graderId":"g.pitch-spelling","message":"That note sounds at a different pitch. An enharmonic equivalent must sound exactly the same."}
+{"kind":"pitch","pitch":"Dx"} {"correct":true,"category":null,"reason":null,"graderId":"g.pitch-spelling","message":"Correct — same sound, different spelling."}
+{"kind":"pitch","pitch":"Fb"} {"correct":true,"category":null,"reason":null,"graderId":"g.pitch-spelling","message":"Correct — same sound, different spelling."}
+g4.chromatic-scale 0 Write a chromatic scale ascending from F, one octave, in the treble clef. Use every letter name at least once and no more than twice.
+Hints Each line/space once or twice. / Move by a semitone each time. Between two letters a tone apart, add one note with the same letter as one of them plus an accidental.
+One correct answer is F4, F♯4, G4, G♯4, A4, A♯4, B4, C5, C♯5, D5, D♯5, E5, F5 (other spellings are fine if each letter is used once or twice).
+{"kind":"pitch-sequence","pitches":["F4","F#4","G4","G#4","A4","A#4","B4","C5","C#5","D5","D#5","E5","F5"]} {"correct":true,"category":null,"reason":null,"marks":[{"index":0,"ok":true},{"index":1,"ok":true},{"index":2,"ok":true},{"index":3,"ok":true},{"index":4,"ok":true},{"index":5,"ok":true},{"index":6,"ok":true},{"index":7,"ok":true},{"index":8,"ok":true},{"index":9,"ok":true},{"index":10,"ok":true},{"index":11,"ok":true},{"index":12,"ok":true}],"graderId":"g.chromatic-scale","message":"Correct — a clear, correctly spelt chromatic scale."}
+g5.division-write 0 Complete this 7/4 bar with a nonuplet: 9 equal semiquavers, beamed together and played in the time of one minim. Mark the group with the nonuplet sign.
+Hints The group fills exactly one beat's worth of time; add it with the tuplet control. / The group of 9 semiquavers fills exactly the time of one minim. Add it with the tuplet button, then add the 9 notes.
+Compare your answer with the example.
+g4.degree-name Which degree of the scale is the dominant? [{"id":"dominant","label":"Dominant"},{"id":"mediant","label":"Mediant"},{"id":"tonic","label":"Tonic"},{"id":"subdominant","label":"Subdominant"}]
+g4.degree-name 12 [ 0, 13, 24, 28, 48, 49 ]
+g4.chord-passage-pick This passage is in D♭ major. Every chord is in root position. Which marked chord in the passage is the dominant chord (V)? [{"id":"A","label":"Chord A"},{"id":"B","label":"Chord B"},{"id":"C","label":"Chord C"},{"id":"D","label":"Chord D"}]
+g4.chord-passage-pick 127 [ 0, 1, 2, 3, 4, 5 ]
+g4.chord-in-passage This passage is in C♯ minor (harmonic minor). Every marked chord is in root position. Name chords A, B and C: tonic (I), subdominant (IV) or dominant (V). []
+g4.chord-in-passage 126 [ 0, 1, 2, 3, 4, 5 ]
+g5.division-write Complete this 7/4 bar with a nonuplet: 9 equal semiquavers, beamed together and played in the time of one minim. Mark the group with the nonuplet sign. []
+g5.division-write 128 [ 0, 1, 2, 3, 4, 5 ]
+g3.upbeat-facts Look at this melody and answer the questions. []
+g3.upbeat-facts 128 [ 0, 1, 2, 3, 4, 5 ]
+g2.minor-facts 4 In the A harmonic minor scale, which note of the key signature's scale is raised by a semitone?
+Hints The harmonic minor raises the 7th note. / The harmonic minor raises the 7th note, which becomes the leading note.
+The answer is “The 7th note”.
+{"kind":"choice","optionId":"7"} {"correct":true,"category":null,"reason":null,"graderId":"g.choice-exact","message":"Correct — every note is spelt and placed correctly."}
+g2.minor-facts 5 The tonic triad of A major includes C♯. Which note replaces it in the tonic triad of A minor?
+Hints The harmonic minor raises the 7th note. / The minor triad has a lower middle note: three semitones above the tonic instead of four.
+The answer is “C”.
+{"kind":"choice","optionId":"C"} {"correct":true,"category":null,"reason":null,"graderId":"g.choice-exact","message":"Correct — every note is spelt and placed correctly."}
+g2.melody Look at this melody and answer the questions. A two-bar melody in the bass clef with a key signature, time signature 4/4. The notes are A, B, A, F♯, A, B, G, A; the note marked x is the 7th note. [
+  'Find the bar first.',
+  'Use the time signature for the beats, the stave for the note, and the key signature for the key.'
+] [
+  'How many crotchet beats are in each bar?',
+  'Name the note marked x.',
+  'The melody is in a major key. Which one?'
+]
+g3.melody Look at this melody and answer the questions. A two-bar melody in the treble clef with a key signature, time signature 4/4. The notes are C, D, E♭, D, B♭, G, B♭, C; the note marked x is the 5th note. [
+  'Find the bar first.',
+  'Use the time signature for the beats, the stave for the note, and the key signature for the key.'
+] [
+  'How many crotchet beats are in each bar?',
+  'Name the note marked x.',
+  'The melody is in a major key. Which one?'
+]
+g3.upbeat-facts Look at this melody and answer the questions. A two-bar melody in the bass clef with a key signature, time signature 2/4. The notes are D, E, C♯, D; the note marked x is the 3rd note. [
+  'The upbeat and the last bar together make one whole bar.',
+  'Use the time signature for the beats, the stave for the note, and the key signature for the key.'
+] [
+  'How many crotchet beats are in each bar?',
+  'Name the note marked x.',
+  'The melody is in a major key. Which one?'
+]
+
+api.log
+Test Files  39 passed (39)
+      Tests  729 passed (729)
+   Duration  796.30s (tests 81%, import 19%)
+
+curriculum.log
+Test Files  8 passed (8)
+      Tests  448 passed (448)
+   Duration  23.57s (tests 83%, import 11%, transform 6%)
+
+engine.log
+Test Files  13 passed (13)
+      Tests  1910 passed (1910)
+   Duration  35.71s (tests 73%, import 20%, transform 7%)
+
+web.log
+FAIL  src/test/followup.test.tsx > P3/P4: choosing a grade or a start never navigates before it is saved > onboarding for someone already signed in ("New to music theory" and the grade picker) > 'New to music theory': failure is reported with a retry, no unhandled rejection, and one save per attempt
+AssertionError: expected 3 to be 2 // Object.is equality
+ FAIL  src/test/followup.test.tsx > P3/P4: choosing a grade or a start never navigates before it is saved > onboarding for someone already signed in ("New to music theory" and the grade picker) > double taps while saving make one request
+AssertionError: expected 2 to be 1 // Object.is equality
+ Test Files  1 failed | 19 passed (20)
+      Tests  2 failed | 216 passed (218)
+   Duration  133.63s (tests 68%, environment 14%, transform 11%, import 5%, setup 2%)
+
+web-retry
+FAIL  src/test/followup.test.tsx > P3/P4: choosing a grade or a start never navigates before it is saved > onboarding for someone already signed in ("New to music theory" and the grade picker) > 'New to music theory': failure is reported with a retry, no unhandled rejection, and one save per attempt
+AssertionError: expected 3 to be 2 // Object.is equality
+ FAIL  src/test/followup.test.tsx > P3/P4: choosing a grade or a start never navigates before it is saved > onboarding for someone already signed in ("New to music theory" and the grade picker) > double taps while saving make one request
+AssertionError: expected 2 to be 1 // Object.is equality
+ Test Files  1 failed | 19 passed (20)
+      Tests  2 failed | 216 passed (218)
+   Duration  222.18s (tests 79%, environment 15%, import 4%, transform 1%, setup 1%)
+
+web-utc
+Test Files  20 passed (20)
+      Tests  218 passed (218)
+   Duration  108.71s (tests 78%, environment 14%, import 4%, transform 2%, setup 1%)
+
+zone-UTC
+Test Files  1 passed (1)
+      Tests  3 passed | 40 skipped (43)
+   Duration  7.40s (transform 26%, tests 26%, import 23%, environment 22%, setup 2%)
+
+zone-London
+FAIL  src/test/followup.test.tsx > P3/P4: choosing a grade or a start never navigates before it is saved > onboarding for someone already signed in ("New to music theory" and the grade picker) > 'New to music theory': failure is reported with a retry, no unhandled rejection, and one save per attempt
+AssertionError: expected 3 to be 2 // Object.is equality
+ FAIL  src/test/followup.test.tsx > P3/P4: choosing a grade or a start never navigates before it is saved > onboarding for someone already signed in ("New to music theory" and the grade picker) > double taps while saving make one request
+AssertionError: expected 2 to be 1 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 40 skipped (43)
+   Duration  7.96s (tests 30%, transform 27%, import 23%, environment 17%, setup 4%)
+
+e2e:prep, completed journeys
+✓ Grade 1: a full mock examination in the browser: blind answering, then results by outcome, readiness, explained errors and the answers
+✓ Grade 2: a full mock examination in the browser: blind answering, then results by outcome, readiness, explained errors and the answers
+✓ Grade 3: a full mock examination in the browser: blind answering, then results by outcome, readiness, explained errors and the answers
+✓ Grade 4: a full mock examination in the browser: blind answering, then results by outcome, readiness, explained errors and the answers
+✓ Grade 5: a full mock examination in the browser: blind answering, then results by outcome, readiness, explained errors and the answers
+✓ practice mode: hints and feedback after every question, a way to move on, and it is not counted as independent evidence
+✓ interrupted attempt: close the page part-way, return later on the same device, and carry on from the next question
+✓ an attempt whose questions were ALL answered before the learner left finishes when it is reopened (no dead end at the last question)
+✓ timed mock: the clock is shown and explained, extra time is offered, time running out saves the answers and finishes
+✓ results history: every attempt, the estimate by grade, and outcome-by-outcome progress
+✓ keyboard only: choose the mode, start, answer a question and finish without a pointer
+✓ layout and accessibility, phone: practice hub, setup, a question, the result and the results page
+✓ layout and accessibility, 320px: practice hub, setup, a question, the result and the results page
+✓ layout and accessibility, tablet: practice hub, setup, a question, the result and the results page
+✓ layout and accessibility, desktop: practice hub, setup, a question, the result and the results page
+✓ layout and accessibility, dark mode: practice hub, setup, a question, the result and the results page
+✓ layout and accessibility, reduced motion: practice hub, setup, a question, the result and the results page
+✓ 200% text size: the examination screens stay usable
+✓ readiness gate ON: the classification is shown on the result and in the history
+✓ onboarding offers placement; a learner who knows Grades 1-4 is suggested Grade 5, chooses Grade 3, and the path opens there without completing anything
+✓ a beginner's check stops after one probe and suggests Grade 1 with the lessons to start with; retaking keeps earlier progress
+✓ quick review: choose the time, stop early with no penalty, then a full session that pays XP once
+✓ weak-topic practice: weak is shown apart from not-yet-tested, the explanation and lesson come first, then the practice
+✓ explore and mixed practice offer only what has been taught, and mix different kinds of topic
+✓ layout and accessibility, 320px: placement result, review with revision, explore, weak-topic explanation
+✓ layout and accessibility, tablet: placement result, review with revision, explore, weak-topic explanation
+✓ layout and accessibility, desktop: placement result, review with revision, explore, weak-topic explanation
+✓ layout and accessibility, dark mode: placement result, review with revision, explore, weak-topic explanation
+✓ layout and accessibility, reduced motion: placement result, review with revision, explore, weak-topic explanation
+✓ every document, script, style, font and API response carries the security headers
+✓ the app runs under the policy without a single violation: theme snippet, lesson with notation and sound, settings, data download, practice examination
+✓ the policy really is enforced: an injected inline script and a third-party request are blocked
+✓ a guest is warned before access ends; registering removes the warning and keeps the progress
+✓ Explore: a fresh learner opens a Grade 5 lesson ahead of the path, completes it through the real controls, and nothing else opens
+✓ Explore: a locked lesson opened from the guided path says it is locked and offers to explore it
+✓ Practise a topic: Grade 5 -> Keys and scales -> a topic -> 5 questions, answered on screen; summary; practise again with fresh questions
+✓ Practise a topic: a narrow topic with fewer different questions says so, and never adds another topic
+✓ responsive and accessible (iphone, light): Practice and Explore lessons
+✓ responsive and accessible (phone-320, light): Practice and Explore lessons
+✓ responsive and accessible (tablet, light): Practice and Explore lessons
+✓ responsive and accessible (desktop, dark): Practice and Explore lessons
+✓ installable: Chromium finds no installability errors, though the manifest and icons are fetched without cookies
+✓ the preview asks for the tester's details once, with a form (no browser auth dialog), then the learner signs up
+✓ closing and reopening the app goes straight to the learning path: no sign-in, no welcome screen on the way
+✓ mobile navigation stays below the scrolling page at different viewport and text sizes
+✓ after a redeploy (server stopped and started on the same volume) the learner is still signed in
+✓ offline, or during an outage: a clear offline page with Try again, then back to the path still signed in
+✓ an open app that loses the server mid-use shows a connection problem, never a sign-in screen
+✓ revoking the tester ends their preview access on the next deploy, even with a saved session
+✓ a preview session that ends while the app is open sends the tester to the preview sign-in, not a broken screen
+✓ review P2: a sign-out blocked by expired preview access leaves the learner signed in and comes back pending
+✓ shared device: 'Sign out and leave the preview' ends both the learner and the preview session
+✓ re-review: an interrupted 'sign out and leave the preview' resumes as both actions; the device ends with neither session
+✓ re-review 3 (P1): two tabs: Ada confirms deletion while Bob signs in in the other tab; nobody is deleted
+✓ signing out ends the learner session for good; the next launch shows the welcome page, the preview stays
