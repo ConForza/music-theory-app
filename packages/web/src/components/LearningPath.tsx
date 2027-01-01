@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Link } from "react-router";
 import type { CourseData } from "../state/app";
 import type { CourseNode, World } from "../api/client";
@@ -47,6 +47,7 @@ function NodeColumn({ data, nodes, currentId, onInfo }: { data: CourseData; node
 
 export function LearningPath({ data, world, currentId }: { data: CourseData; world: World; currentId: string | null }) {
   const [open, setOpen] = useState<string | null>(null);
+  const closeSheet = useCallback(() => setOpen(null), []);
   const finale = world.nodes.filter((n) => !n.unitId);
   return (
     <div className="path" data-grade={world.grade}>
@@ -79,7 +80,7 @@ export function LearningPath({ data, world, currentId }: { data: CourseData; wor
           <NodeColumn data={data} nodes={finale} currentId={currentId} onInfo={setOpen} />
         </section>
       )}
-      {open && <NodeSheet data={data} nodeId={open} onClose={() => setOpen(null)} />}
+      {open && <NodeSheet data={data} nodeId={open} onClose={closeSheet} />}
     </div>
   );
 }
