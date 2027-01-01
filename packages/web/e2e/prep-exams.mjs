@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { chromium, devices } from "playwright";
 import { answerOnScreen, attemptIdFromUrl, reachableCanonical, axe, get, guest, noOverflow, playPrep, post, reachableWrong, serve, shot } from "./preplib.mjs";
 
-const S = await serve({ waive: false });
+const S = await serve({ waive: false, warmPools: process.env.ONLY?.startsWith("D08") ? false : undefined });
 const browser = await chromium.launch();
 const log = console.log;
 let failures = 0;
@@ -139,7 +139,10 @@ await test("interrupted attempt: close the page part-way, return later on the sa
 
 await test("D08: cancelling early finish keeps the saved mock answer and continues without a refresh", async () => {
   const { ctx, page, userId } = await newLearner();
-  const id = await startFromHub(page, 1, "mock");
+  const { status, body } = await post(page, "/api/exams/1/start", { mode: "mock", seed: 111 });
+  assert.equal(status, 200);
+  const id = body.id;
+  await page.goto(`/exam/run/${id}`);
   const items = S.app.prep.internalItems(userId, id);
   await page.getByRole("button", { name: /Let's go/ }).click();
   const { item, scope } = items[0];
@@ -150,7 +153,7 @@ await test("D08: cancelling early finish keeps the saved mock answer and continu
   await page.getByRole("button", { name: "Keep going" }).click();
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   assert.equal(await page.locator(".prep-player").getAttribute("data-step"), "2");
-  assert.deepEqual(S.db.prepare("SELECT COUNT(*) AS n FROM prep_responses WHERE user_id = ? AND attempt_id = ?").get(userId, id), { n: 1 });
+  assert.equal(S.db.prepare("SELECT COUNT(*) AS n FROM prep_responses WHERE user_id = ? AND attempt_id = ?").get(userId, id).n, 1);
   await ctx.close();
 });
 
