@@ -4,7 +4,7 @@ import axe from "axe-core";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { MilestoneBar, GoalRing, StatePill, ConceptRow } from "../components/Engagement";
 import { friendlyDate, plural } from "../lib/progression";
-import { completeSampleLesson, renderApp, startApi } from "./harness";
+import { completeSampleLesson, fixtureAuth, renderApp, startApi } from "./harness";
 
 beforeEach(() => {
   window.scrollTo = () => undefined;
