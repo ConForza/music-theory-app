@@ -26,17 +26,20 @@ const port = await freePort();
 const base = `http://localhost:${port}`;
 
 let proc = null;
-/** Start the production server (as Railway does, minus the pool warm-up to keep this quick) and wait until it answers its healthcheck. */
-async function start(access) {
+/** Warm the production question pools for the first launch, which exercises the topic picker.
+ * Restart scenarios check session persistence and skip the pools to keep those checks short.
+ */
+async function start(access, { warmPools = false } = {}) {
   proc = spawn(process.execPath, ["--disable-warning=ExperimentalWarning", "--import", "tsx", "packages/api/src/main.ts"], {
     cwd: root,
-    env: { ...process.env, PORT: String(port), MTP_DB: dbPath, MTP_PREVIEW_GATE: "1", MTP_PREVIEW_ACCESS: access, MTP_WARM_POOLS: "0", NODE_ENV: "production", MTP_ALLOWED_ORIGINS: base },
+    env: { ...process.env, PORT: String(port), MTP_DB: dbPath, MTP_PREVIEW_GATE: "1", MTP_PREVIEW_ACCESS: access, MTP_WARM_POOLS: warmPools ? "1" : "0", NODE_ENV: "production", MTP_ALLOWED_ORIGINS: base },
     stdio: ["ignore", "pipe", "pipe"],
   });
   let log = "";
   proc.stdout.on("data", (d) => (log += d));
   proc.stderr.on("data", (d) => (log += d));
-  for (let i = 0; i < 200; i++) {
+  const deadline = Date.now() + (warmPools ? 300_000 : 30_000);
+  while (Date.now() < deadline) {
     try {
       if ((await fetch(`${base}/api/health`)).ok) return;
     } catch { /* not yet */ }
@@ -76,10 +79,10 @@ async function open(state) {
   return { ctx, page, problems, visited };
 }
 
-await start(`${tester.entry},${other.entry}`);
 let appState; // the "installed app's" saved cookies, standing in for its own cookie jar between launches
 
 try {
+  await start(`${tester.entry},${other.entry}`, { warmPools: true });
   await test("installable: Chromium finds no installability errors, though the manifest and icons are fetched without cookies", async () => {
     const { ctx, page } = await open();
     await page.goto("/");
