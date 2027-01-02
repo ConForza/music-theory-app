@@ -122,7 +122,7 @@ await test("a guest is warned before access ends; registering removes the warnin
   await page.goto("/welcome");
   const userId = await page.evaluate(async () => {
     const me = await (await fetch("/api/auth/guest", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })).json();
-    await fetch("/api/me/profile", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ onboarded: true, experience: "new", selectedGrade: 1 }) });
+    await fetch("/api/me/profile", { method: "PATCH", headers: { "content-type": "application/json", "x-learner-session": me.session.binding }, body: JSON.stringify({ onboarded: true, experience: "new", selectedGrade: 1 }) });
     return me.user.id;
   });
   await page.goto("/learn");

@@ -6,6 +6,7 @@
 // docs/development/PWA_AND_SIGN_IN.md for the device checklist.
 // Run: npm run build && node e2e/pwa.mjs
 import assert from "node:assert/strict";
+import { apiCall } from "./g1lib.mjs";
 import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
@@ -25,17 +26,20 @@ const port = await freePort();
 const base = `http://localhost:${port}`;
 
 let proc = null;
-/** Start the production server (as Railway does, minus the pool warm-up to keep this quick) and wait until it answers its healthcheck. */
-async function start(access) {
+/** Warm the production question pools for the first launch, which exercises the topic picker.
+ * Restart scenarios check session persistence and skip the pools to keep those checks short.
+ */
+async function start(access, { warmPools = false } = {}) {
   proc = spawn(process.execPath, ["--disable-warning=ExperimentalWarning", "--import", "tsx", "packages/api/src/main.ts"], {
     cwd: root,
-    env: { ...process.env, PORT: String(port), MTP_DB: dbPath, MTP_PREVIEW_GATE: "1", MTP_PREVIEW_ACCESS: access, MTP_WARM_POOLS: "0", NODE_ENV: "production", MTP_ALLOWED_ORIGINS: base },
+    env: { ...process.env, PORT: String(port), MTP_DB: dbPath, MTP_PREVIEW_GATE: "1", MTP_PREVIEW_ACCESS: access, MTP_WARM_POOLS: warmPools ? "1" : "0", NODE_ENV: "production", MTP_ALLOWED_ORIGINS: base },
     stdio: ["ignore", "pipe", "pipe"],
   });
   let log = "";
   proc.stdout.on("data", (d) => (log += d));
   proc.stderr.on("data", (d) => (log += d));
-  for (let i = 0; i < 200; i++) {
+  const deadline = Date.now() + (warmPools ? 300_000 : 30_000);
+  while (Date.now() < deadline) {
     try {
       if ((await fetch(`${base}/api/health`)).ok) return;
     } catch { /* not yet */ }
@@ -75,10 +79,10 @@ async function open(state) {
   return { ctx, page, problems, visited };
 }
 
-await start(`${tester.entry},${other.entry}`);
 let appState; // the "installed app's" saved cookies, standing in for its own cookie jar between launches
 
 try {
+  await start(`${tester.entry},${other.entry}`, { warmPools: true });
   await test("installable: Chromium finds no installability errors, though the manifest and icons are fetched without cookies", async () => {
     const { ctx, page } = await open();
     await page.goto("/");
@@ -253,7 +257,7 @@ try {
     const { ctx, page } = await open(appState);
     await page.goto("/learn");
     assert.match(page.url(), /\/preview\/signin/);
-    const api = await page.evaluate(async () => { const r = await fetch("/api/me"); return { status: r.status, body: await r.json() }; });
+    const api = await page.evaluate(async () => { const r = await fetch("/api/me", { headers: { "x-learner-session": "bootstrap" } }); return { status: r.status, body: await r.json() }; });
     assert.equal(api.status, 401);
     assert.equal(api.body.error.code, "preview_required");
     await page.getByLabel("Tester name").fill("tester1");
@@ -296,11 +300,11 @@ try {
     await page.getByRole("button", { name: "Open the preview" }).click();
     await page.waitForURL(/\/settings\?pending=signout$/);
     await page.getByText("You haven't been signed out yet").waitFor();
-    const still = await page.evaluate(async () => (await fetch("/api/me")).status);
+    const still = await page.evaluate(async () => (await fetch("/api/me", { headers: { "x-learner-session": "bootstrap" } })).status);
     assert.equal(still, 200, "the learner was never signed out by the blocked request");
     await page.getByRole("button", { name: "Finish signing out" }).click();
     await page.waitForURL(/\/welcome$/);
-    assert.equal(await page.evaluate(async () => (await fetch("/api/me")).status), 401);
+    assert.equal(await page.evaluate(async () => (await fetch("/api/me", { headers: { "x-learner-session": "bootstrap" } })).status), 401);
     // Sign back in for the next test.
     await page.goto("/signin");
     await page.getByLabel("Email").fill("ada@example.com");
@@ -357,7 +361,7 @@ try {
     assert.ok(!previewNow || !previewNow.value, "no preview cookie left");
     // The learner token is dead too (checked with Basic preview credentials so the gate lets the request reach the app).
     const basic = "Basic " + Buffer.from(`tester1:${tester.password}`).toString("base64");
-    const me = await fetch(`${base}/api/me`, { headers: { cookie: `mtp_session=${learnerToken}`, authorization: basic } });
+    const me = await fetch(`${base}/api/me`, { headers: { cookie: `mtp_session=${learnerToken}`, authorization: basic, "x-learner-session": "bootstrap" } });
     assert.equal(me.status, 401);
     assert.equal((await me.json()).error.code, "unauthenticated");
     // Restore both for the next test.
@@ -379,7 +383,7 @@ try {
     // Bob's account exists and is set up.
     const reg = await api("/api/auth/register", { email: "bob@example.com", password: "correct horse battery", displayName: "Bob" });
     const bobCookie = reg.headers.getSetCookie().find((c) => c.startsWith("mtp_session=")).split(";")[0];
-    await fetch(`${base}/api/me/profile`, { method: "PATCH", headers: { authorization: basic, origin: base, "content-type": "application/json", cookie: bobCookie }, body: JSON.stringify({ onboarded: true, experience: "new", selectedGrade: 1 }) });
+    await fetch(`${base}/api/me/profile`, { method: "PATCH", headers: { authorization: basic, origin: base, "content-type": "application/json", cookie: bobCookie, "x-learner-session": (await reg.json()).session.binding }, body: JSON.stringify({ onboarded: true, experience: "new", selectedGrade: 1 }) });
     const { ctx, page: tabA, problems } = await open(appState);
     await tabA.goto("/settings");
     await tabA.getByRole("button", { name: "Delete my data…" }).click();
@@ -387,18 +391,18 @@ try {
     // Tab B, same browser: Bob signs in while Ada's confirmation is open in tab A.
     const tabB = await ctx.newPage();
     await tabB.goto("/welcome");
-    const signedIn = await tabB.evaluate(async () => (await fetch("/api/auth/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "bob@example.com", password: "correct horse battery" }) })).status);
-    assert.equal(signedIn, 200);
+    const signedIn = await apiCall(tabB, "POST", "/api/auth/login", { email: "bob@example.com", password: "correct horse battery" });
+    assert.equal(signedIn.status, 200);
     await tabA.getByRole("button", { name: "Yes, delete everything" }).click();
-    await tabA.getByText("A different account is now signed in on this device, so nothing was deleted").waitFor();
-    await tabA.getByRole("button", { name: "Show who is signed in" }).click();
-    await tabA.waitForFunction(() => document.querySelector('input[maxlength="30"]')?.value === "Bob"); // Settings now shows Bob
+    await tabA.waitForURL(/\/welcome$/);
+    await tabA.goto("/settings");
+    await tabA.waitForFunction(() => document.querySelector('input[maxlength="30"]')?.value === "Bob");
     for (const email of ["ada@example.com", "bob@example.com"]) {
       assert.equal((await api("/api/auth/login", { email, password: "correct horse battery" })).status, 200, `${email} still exists`);
     }
     assert.deepEqual(problems, []);
     // Back to Ada for the next test.
-    await tabA.evaluate(async () => { await fetch("/api/auth/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "ada@example.com", password: "correct horse battery" }) }); });
+    await apiCall(tabA, "POST", "/api/auth/login", { email: "ada@example.com", password: "correct horse battery" });
     appState = await ctx.storageState();
     await ctx.close();
   });

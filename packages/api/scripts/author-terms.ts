@@ -39,6 +39,18 @@ type Json = Record<string, unknown>;
 type Binding = { templateId: string; conceptIds: string[]; scope: Json };
 type PathNode = Json & { id: string; type: string; exercises?: Binding[]; contentVersion?: number };
 
+/** Preserve the positions of published entries when a later authoring pass adds material. */
+function replaceById(current: Json[], fresh: Json[]): Json[] {
+  const pending = new Map(fresh.map((entry) => [entry.id, entry]));
+  const updated = current.map((entry) => {
+    const replacement = pending.get(entry.id);
+    pending.delete(entry.id);
+    return replacement ?? entry;
+  });
+  return [...updated, ...pending.values()];
+}
+
+
 const OUTCOME: Record<number, string> = { 2: "abrsm2020.g2.13", 3: "abrsm2020.g3.12", 4: "abrsm2020.g4.16" };
 const SECTION: Record<number, string> = { 2: "fs.g2.s14", 3: "fs.g3.s12", 4: "fs.g4.s15" };
 const ANCHOR: Record<number, string> = { 2: "G2-U5-L03", 3: "G3-U5-L03", 4: "G4-U5-L04" };
@@ -83,8 +95,7 @@ for (const g of grades) {
   const termUse = (doc.templates as Json[]).find((t) => t.id === `t.g${g}.term-use`)!;
   // the same music scope as the grade's existing term-use template, so a marked melody uses only what the grade has taught
   useScope[g] = { ...(termUse.scope as Json) };
-  const ids = new Set([`t.g${g}.book-terms`, `t.g${g}.book-use`]);
-  doc.templates = [...(doc.templates as Json[]).filter((t) => !ids.has(t.id as string)), templateOf(g, "terms", {}), templateOf(g, "use", useScope[g]!)];
+  doc.templates = replaceById(doc.templates as Json[], [templateOf(g, "terms", {}), templateOf(g, "use", useScope[g]!)]);
   wr(file, doc);
 }
 
@@ -93,7 +104,6 @@ for (const g of grades) {
   const file = `concepts/grade-${g}.json`;
   const doc = rd(file);
   const mine = music.BOOK_LESSONS.filter((l) => l.grade === g);
-  const ids = new Set(mine.map((l) => l.conceptId));
   const fresh = mine.map((l, i) => ({
     id: l.conceptId,
     grade: g,
@@ -105,7 +115,7 @@ for (const g of grades) {
     status: "core",
     outcomeIds: [OUTCOME[g]],
   }));
-  doc.concepts = [...(doc.concepts as Json[]).filter((c) => !ids.has(c.id as string)), ...fresh];
+  doc.concepts = replaceById(doc.concepts as Json[], fresh);
   wr(file, doc);
 }
 {
@@ -143,7 +153,7 @@ for (const g of grades) {
     exercises: lessonBindings(l),
     optional: false,
     estimatedMinutes: 6,
-    contentVersion: 1,
+    contentVersion: keep.get(l.node)?.contentVersion ?? 1,
     contentStatus: "draft",
     bookSectionIds: [SECTION[g]],
     // The first new lesson of Grades 3 and 4 also waits for the last new lesson of the grade before: its questions show that grade's new words as wrong
@@ -205,7 +215,7 @@ for (const g of [1, 2, 3, 4, 5]) {
     if (has) {
       const base = BASE_BLUEPRINT_VERSION[a.id as string];
       if (base === undefined) throw new Error(`${a.id as string} lists terms but has no recorded base version`);
-      if (a.version !== base + 1) { a.version = base + 1; touched = true; changed.add(a.id as string); }
+      if (Number(a.version) < base + 1) { a.version = base + 1; touched = true; changed.add(a.id as string); }
     }
   }
   if (touched) wr(file, doc);
@@ -279,6 +289,7 @@ for (const g of grades) {
   const doc = rd(file);
   for (const { spec, lesson } of built.filter((x) => x.spec.node.startsWith(`G${g}-`))) {
     const n = (doc.nodes as PathNode[]).find((x) => x.id === spec.node)!;
+    if (Number(n.contentVersion ?? 0) > spec.version) continue;
     put(`lessons/${spec.node}.json`, JSON.stringify(lesson, null, 2) + "\n");
     n.contentRef = `lessons/${spec.node}.json`;
     n.contentStatus = "draft";

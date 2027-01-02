@@ -330,6 +330,32 @@ describe("one-shot restore at start-up (MTP_RESTORE_FROM)", () => {
     expect(userIds(target)).toEqual([]);
   });
 
+  it("D06: an unreadable target is preserved while a fresh isolated target can recover", () => {
+    const source = fresh();
+    const staging = fresh();
+    addUser(source.db, "keep");
+    addUser(source.db, "erase");
+    const settings = { dir: staging.backups, keep: 14 };
+    const now = at("2026-11-28T00:00:00Z");
+    const backup = takeSnapshot(source.db, settings, "daily", at("2026-11-27T00:00:00Z")).file;
+    const name = backup.split("/").at(-1)!;
+    const log = createErasureLog(join(staging.dir, "independent.log"));
+    log.record("erase", now);
+    const coverage = approval(now, backup, log.file);
+    const damaged = join(source.dir, "damaged.sqlite");
+    const original = Buffer.from("Damaged synthetic SQLite file");
+    writeFileSync(damaged, original);
+
+    expect(() => restoreAtStartup(damaged, settings, name, log, now, coverage)).toThrow(/prerestore backup failed/);
+    expect(readFileSync(damaged)).toEqual(original);
+    expect(restoreAtStartup(staging.db, settings, name, log, now, coverage)).toMatch(/1 account\(s\) deleted/);
+    expect(userIds(staging.db)).toEqual(["keep"]);
+    expect(verifyDb(staging.db).ok).toBe(true);
+    expect(restoreAtStartup(staging.db, settings, name, log, now, coverage)).toMatch(/already restored/);
+    expect(readFileSync(damaged)).toEqual(original);
+    expect(userIds(source.db)).toEqual(["erase", "keep"]);
+  });
+
   it("refuses without backups, a name that is a path, or a missing file, leaving the database as it was", () => {
     const p = fresh();
     addUser(p.db, "u1");

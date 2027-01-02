@@ -382,3 +382,38 @@ describe("feedback only states what the submitted note proves (review R6)", () =
     expect(r.message).toMatch(/space/);
   });
 });
+
+describe("lesson replay intent", () => {
+  it("D03: late commands cannot reach a new run, while a saved answer can be acknowledged again", async () => {
+    const { app, client, db } = setup();
+    const browser = client();
+    const account = await register(browser);
+    const device = client();
+    await device.post("/api/auth/login", { email: "ada@example.com", password: "correct horse battery" });
+    const path = `/api/lessons/${LESSON}`;
+    const initial = await browser.post(`${path}/start`);
+    const old = { run: initial.body.run, contentVersion: initial.body.contentVersion };
+    const first = course.lesson(LESSON)!.items[0]!;
+    const completed = await playThrough(device, course);
+    expect(completed.status).toBe(200);
+    const next = await device.post(`${path}/start`);
+    expect(next.body.run).toBe(old.run + 1);
+    const response = correctResponse(course, LESSON, first.id);
+    for (const [method, suffix, body] of [
+      ["PUT", "phase", { phase: "questions" }],
+      ["POST", "hint", { itemId: first.id, level: 1 }],
+      ["POST", "attempts", { itemId: first.id, attemptId: crypto.randomUUID(), response }],
+      ["POST", "complete", {}],
+    ] as const) {
+      expect((await browser.call(method, `${path}/${suffix}`, { ...body, ...old })).body.error.code).toBe("stale_run");
+    }
+    const current = app.progress.runState(account.body.user.id, LESSON);
+    expect(current).toMatchObject({ run: next.body.run, phase: "intro", items: {} });
+    expect(Object.keys(current.items)).toHaveLength(0);
+    const prior = db.prepare("SELECT id, item_id, response FROM attempts WHERE user_id = ? AND run = ? LIMIT 1")
+      .get(account.body.user.id, old.run) as { id: string; item_id: string; response: string };
+    const replay = await browser.post(`${path}/attempts`, { ...old, attemptId: prior.id, itemId: prior.item_id, response: JSON.parse(prior.response) });
+    expect(replay.body).toMatchObject({ correct: true, replayed: true });
+    expect(Object.keys(app.progress.runState(account.body.user.id, LESSON).items)).toHaveLength(0);
+  });
+});

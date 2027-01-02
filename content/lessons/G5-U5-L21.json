@@ -1,0 +1,1741 @@
+{
+  "schemaVersion": 1,
+  "id": "lc.G5-U5-L21",
+  "lessonId": "G5-U5-L21",
+  "contentVersion": 1,
+  "locale": "en-GB",
+  "objective": {
+    "statement": "Explain the markings in “Read directions for time and sound” and apply them in a musical part.",
+    "successCriteria": [
+      "I can recognise each marking as it is printed.",
+      "I can explain its meaning in my own words.",
+      "I can use the marking to decide what the player should do."
+    ]
+  },
+  "explanation": [
+    {
+      "kind": "text",
+      "text": "largamente means play broadly. morendo means let the music die away, usually with less sound and motion. perdendosi means let the sound fade away as if disappearing. quasi means as if or almost."
+    },
+    {
+      "kind": "text",
+      "text": "rinforzando / rf / rfz / rinf. means reinforce the sound with extra emphasis. smorzando / smorz. means let the sound die away, often easing the speed. sonoro means play with a full, resonant tone. sotto voce means play in a subdued, low voice."
+    },
+    {
+      "kind": "notation",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “largamente” above the stave.",
+        "tempoText": "largamente"
+      },
+      "caption": "largamente means play broadly."
+    },
+    {
+      "kind": "tip",
+      "text": "Read the whole marking, then say which action changes. Look at where the marking starts and stops in the part."
+    }
+  ],
+  "demonstration": {
+    "widget": "staff",
+    "music": {
+      "presentation": "stave",
+      "playback": "none",
+      "clef": "treble",
+      "timeSignature": "4/4",
+      "showKeySignature": false,
+      "measures": [
+        {
+          "events": [
+            {
+              "kind": "note",
+              "pitch": "A4",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            },
+            {
+              "kind": "note",
+              "pitch": "B4",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            },
+            {
+              "kind": "note",
+              "pitch": "C5",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            },
+            {
+              "kind": "note",
+              "pitch": "A4",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            }
+          ],
+          "barline": "final"
+        }
+      ],
+      "textAlternative": "A short part with the printed direction “largamente” above the stave.",
+      "tempoText": "largamente"
+    },
+    "steps": [
+      "Find the printed direction or sign.",
+      "largamente means play broadly.",
+      "Say what the player changes, and locate the notes affected."
+    ],
+    "audio": {
+      "playback": "none",
+      "optional": true
+    },
+    "textAlternative": "A short part with the printed direction “largamente” above the stave."
+  },
+  "guided": [
+    {
+      "id": "i.g5-u5-l21.guided-1-1",
+      "templateId": "t.g5.syllabus-sound",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "learning",
+      "prompt": "Apply the rule you just learned. The player sees “largamente” in this part. What should they do?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "D5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “largamente” above the stave.",
+        "tempoText": "largamente"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "play broadly"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "largamente: play broadly.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "largamente: play broadly."
+      }
+    },
+    {
+      "id": "i.g5-u5-l21.guided-2-1",
+      "templateId": "t.g5.syllabus-sound",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "learning",
+      "prompt": "Apply the rule you just learned. The player sees “morendo” in this part. What should they do?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "D5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “morendo” above the stave.",
+        "tempoText": "morendo"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "let the music die away, usually with less sound and motion"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "morendo: let the music die away, usually with less sound and motion.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "morendo: let the music die away, usually with less sound and motion."
+      }
+    },
+    {
+      "id": "i.g5-u5-l21.guided-3-1",
+      "templateId": "t.g5.syllabus-sound",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "learning",
+      "prompt": "Apply the rule you just learned. The player sees “perdendosi” in this part. What should they do?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "D5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “perdendosi” above the stave.",
+        "tempoText": "perdendosi"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "let the sound fade away as if disappearing"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "perdendosi: let the sound fade away as if disappearing.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "perdendosi: let the sound fade away as if disappearing."
+      }
+    }
+  ],
+  "independent": [
+    {
+      "id": "i.g5-u5-l21.recall-1-1",
+      "templateId": "t.g5.syllabus-sound",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “largamente” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “largamente” above the stave.",
+        "tempoText": "largamente"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "label": "play broadly"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "largamente: play broadly.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "largamente: play broadly."
+      }
+    },
+    {
+      "id": "i.g5-u5-l21.recall-2-1",
+      "templateId": "t.g5.syllabus-sound",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “morendo” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “morendo” above the stave.",
+        "tempoText": "morendo"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "let the music die away, usually with less sound and motion"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "morendo: let the music die away, usually with less sound and motion.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "morendo: let the music die away, usually with less sound and motion."
+      }
+    },
+    {
+      "id": "i.g5-u5-l21.recall-3-1",
+      "templateId": "t.g5.syllabus-sound",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “perdendosi” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “perdendosi” above the stave.",
+        "tempoText": "perdendosi"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "let the sound fade away as if disappearing"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "perdendosi: let the sound fade away as if disappearing.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "perdendosi: let the sound fade away as if disappearing."
+      }
+    },
+    {
+      "id": "i.g5-u5-l21.recall-4-1",
+      "templateId": "t.g5.syllabus-sound",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “quasi” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “quasi” above the stave.",
+        "tempoText": "quasi"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "as if or almost"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "quasi: as if or almost.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "quasi: as if or almost."
+      }
+    },
+    {
+      "id": "i.g5-u5-l21.recall-5-1",
+      "templateId": "t.g5.syllabus-sound",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “rinforzando” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “rinforzando” above the stave.",
+        "tempoText": "rinforzando"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "label": "reinforce the sound with extra emphasis"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "rinforzando: reinforce the sound with extra emphasis.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "rinforzando: reinforce the sound with extra emphasis."
+      }
+    },
+    {
+      "id": "i.g5-u5-l21.recall-5-2",
+      "templateId": "t.g5.syllabus-sound",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “rf” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “rf” above the stave.",
+        "tempoText": "rf"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "reinforce the sound with extra emphasis"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "rf: reinforce the sound with extra emphasis.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "rf: reinforce the sound with extra emphasis."
+      }
+    },
+    {
+      "id": "i.g5-u5-l21.recall-5-3",
+      "templateId": "t.g5.syllabus-sound",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “rfz” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “rfz” above the stave.",
+        "tempoText": "rfz"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "reinforce the sound with extra emphasis"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "rfz: reinforce the sound with extra emphasis.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "rfz: reinforce the sound with extra emphasis."
+      }
+    },
+    {
+      "id": "i.g5-u5-l21.recall-5-4",
+      "templateId": "t.g5.syllabus-sound",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “rinf.” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “rinf.” above the stave.",
+        "tempoText": "rinf."
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "reinforce the sound with extra emphasis"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "rinf.: reinforce the sound with extra emphasis.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "rinf.: reinforce the sound with extra emphasis."
+      }
+    },
+    {
+      "id": "i.g5-u5-l21.recall-6-1",
+      "templateId": "t.g5.syllabus-sound",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “smorzando” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “smorzando” above the stave.",
+        "tempoText": "smorzando"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "let the sound die away, often easing the speed"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "smorzando: let the sound die away, often easing the speed.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "smorzando: let the sound die away, often easing the speed."
+      }
+    },
+    {
+      "id": "i.g5-u5-l21.recall-6-2",
+      "templateId": "t.g5.syllabus-sound",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “smorz.” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “smorz.” above the stave.",
+        "tempoText": "smorz."
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "let the sound die away, often easing the speed"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "smorz.: let the sound die away, often easing the speed.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "smorz.: let the sound die away, often easing the speed."
+      }
+    },
+    {
+      "id": "i.g5-u5-l21.recall-7-1",
+      "templateId": "t.g5.syllabus-sound",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “sonoro” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “sonoro” above the stave.",
+        "tempoText": "sonoro"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "play with a full, resonant tone"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "sonoro: play with a full, resonant tone.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "sonoro: play with a full, resonant tone."
+      }
+    },
+    {
+      "id": "i.g5-u5-l21.recall-8-1",
+      "templateId": "t.g5.syllabus-sound",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “sotto voce” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “sotto voce” above the stave.",
+        "tempoText": "sotto voce"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "play in a subdued, low voice"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "sotto voce: play in a subdued, low voice.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "sotto voce: play in a subdued, low voice."
+      }
+    }
+  ],
+  "recap": [
+    "Locate the complete marking, including any abbreviation.",
+    "Explain its effect before choosing an answer.",
+    "Use the same reading steps when the marking reappears in Review."
+  ],
+  "spacedReview": [
+    {
+      "templateId": "t.g5.syllabus-sound",
+      "afterDays": 1
+    },
+    {
+      "templateId": "t.g5.syllabus-sound-recall",
+      "afterDays": 4
+    },
+    {
+      "templateId": "t.g5.syllabus-sound",
+      "afterDays": 10
+    }
+  ],
+  "mastery": {
+    "conceptIds": [
+      "c.terms.syllabus-g5-sound"
+    ],
+    "countsAsEvidence": "independent-steps-only",
+    "completion": "Complete the independent questions to finish this lesson."
+  },
+  "provenance": {
+    "authoredBy": "Music Theory Path editorial work",
+    "originality": "original",
+    "bookSectionIds": [],
+    "outcomeIds": [
+      "abrsm2020.g5.12"
+    ],
+    "notes": "Original definitions, examples and retrieval questions for ABRSM Music Theory Qualification Specification (April 2023), printed pages 17–18. Individual entries await teacher approval."
+  }
+}

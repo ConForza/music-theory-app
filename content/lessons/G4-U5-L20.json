@@ -1,0 +1,1429 @@
+{
+  "schemaVersion": 1,
+  "id": "lc.G4-U5-L20",
+  "lessonId": "G4-U5-L20",
+  "contentVersion": 1,
+  "locale": "en-GB",
+  "objective": {
+    "statement": "Explain the markings in “Read Italian style directions” and apply them in a musical part.",
+    "successCriteria": [
+      "I can recognise each marking as it is printed.",
+      "I can explain its meaning in my own words.",
+      "I can use the marking to decide what the player should do."
+    ]
+  },
+  "explanation": [
+    {
+      "kind": "text",
+      "text": "affettuoso means play affectionately. amabile means play in a pleasing, amiable way. appassionato means play passionately. assai means very or quite, according to context."
+    },
+    {
+      "kind": "text",
+      "text": "come prima means play as before. comodo / tempo comodo means play at a comfortable pace. con brio means play with vigour and spirit. deciso means play decisively."
+    },
+    {
+      "kind": "notation",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “affettuoso” above the stave.",
+        "tempoText": "affettuoso"
+      },
+      "caption": "affettuoso means play affectionately."
+    },
+    {
+      "kind": "tip",
+      "text": "Read the whole marking, then say which action changes. Look at where the marking starts and stops in the part."
+    }
+  ],
+  "demonstration": {
+    "widget": "staff",
+    "music": {
+      "presentation": "stave",
+      "playback": "none",
+      "clef": "treble",
+      "timeSignature": "4/4",
+      "showKeySignature": false,
+      "measures": [
+        {
+          "events": [
+            {
+              "kind": "note",
+              "pitch": "A4",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            },
+            {
+              "kind": "note",
+              "pitch": "B4",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            },
+            {
+              "kind": "note",
+              "pitch": "C5",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            },
+            {
+              "kind": "note",
+              "pitch": "A4",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            }
+          ],
+          "barline": "final"
+        }
+      ],
+      "textAlternative": "A short part with the printed direction “affettuoso” above the stave.",
+      "tempoText": "affettuoso"
+    },
+    "steps": [
+      "Find the printed direction or sign.",
+      "affettuoso means play affectionately.",
+      "Say what the player changes, and locate the notes affected."
+    ],
+    "audio": {
+      "playback": "none",
+      "optional": true
+    },
+    "textAlternative": "A short part with the printed direction “affettuoso” above the stave."
+  },
+  "guided": [
+    {
+      "id": "i.g4-u5-l20.guided-1-1",
+      "templateId": "t.g4.syllabus-style",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "learning",
+      "prompt": "Apply the rule you just learned. The player sees “affettuoso” in this part. What should they do?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "D5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “affettuoso” above the stave.",
+        "tempoText": "affettuoso"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "play affectionately"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "affettuoso: play affectionately.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "affettuoso: play affectionately."
+      }
+    },
+    {
+      "id": "i.g4-u5-l20.guided-2-1",
+      "templateId": "t.g4.syllabus-style",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "learning",
+      "prompt": "Apply the rule you just learned. The player sees “amabile” in this part. What should they do?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "D5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “amabile” above the stave.",
+        "tempoText": "amabile"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "play in a pleasing, amiable way"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "amabile: play in a pleasing, amiable way.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "amabile: play in a pleasing, amiable way."
+      }
+    },
+    {
+      "id": "i.g4-u5-l20.guided-3-1",
+      "templateId": "t.g4.syllabus-style",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "learning",
+      "prompt": "Apply the rule you just learned. The player sees “appassionato” in this part. What should they do?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "D5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “appassionato” above the stave.",
+        "tempoText": "appassionato"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "play passionately"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "appassionato: play passionately.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "appassionato: play passionately."
+      }
+    }
+  ],
+  "independent": [
+    {
+      "id": "i.g4-u5-l20.recall-1-1",
+      "templateId": "t.g4.syllabus-style",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “affettuoso” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “affettuoso” above the stave.",
+        "tempoText": "affettuoso"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "label": "play affectionately"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "affettuoso: play affectionately.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "affettuoso: play affectionately."
+      }
+    },
+    {
+      "id": "i.g4-u5-l20.recall-2-1",
+      "templateId": "t.g4.syllabus-style",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “amabile” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “amabile” above the stave.",
+        "tempoText": "amabile"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "play in a pleasing, amiable way"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "amabile: play in a pleasing, amiable way.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "amabile: play in a pleasing, amiable way."
+      }
+    },
+    {
+      "id": "i.g4-u5-l20.recall-3-1",
+      "templateId": "t.g4.syllabus-style",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “appassionato” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “appassionato” above the stave.",
+        "tempoText": "appassionato"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "play passionately"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "appassionato: play passionately.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "appassionato: play passionately."
+      }
+    },
+    {
+      "id": "i.g4-u5-l20.recall-4-1",
+      "templateId": "t.g4.syllabus-style",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “assai” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “assai” above the stave.",
+        "tempoText": "assai"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "very or quite, according to context"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "assai: very or quite, according to context.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "assai: very or quite, according to context."
+      }
+    },
+    {
+      "id": "i.g4-u5-l20.recall-5-1",
+      "templateId": "t.g4.syllabus-style",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “come prima” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “come prima” above the stave.",
+        "tempoText": "come prima"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "label": "play as before"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "come prima: play as before.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "come prima: play as before."
+      }
+    },
+    {
+      "id": "i.g4-u5-l20.recall-6-1",
+      "templateId": "t.g4.syllabus-style",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “comodo” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “comodo” above the stave.",
+        "tempoText": "comodo"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "play at a comfortable pace"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "comodo: play at a comfortable pace.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "comodo: play at a comfortable pace."
+      }
+    },
+    {
+      "id": "i.g4-u5-l20.recall-6-2",
+      "templateId": "t.g4.syllabus-style",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “tempo comodo” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “tempo comodo” above the stave.",
+        "tempoText": "tempo comodo"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "play at a comfortable pace"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "tempo comodo: play at a comfortable pace.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "tempo comodo: play at a comfortable pace."
+      }
+    },
+    {
+      "id": "i.g4-u5-l20.recall-7-1",
+      "templateId": "t.g4.syllabus-style",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “con brio” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “con brio” above the stave.",
+        "tempoText": "con brio"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "play with vigour and spirit"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "con brio: play with vigour and spirit.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "con brio: play with vigour and spirit."
+      }
+    },
+    {
+      "id": "i.g4-u5-l20.recall-8-1",
+      "templateId": "t.g4.syllabus-style",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “deciso” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “deciso” above the stave.",
+        "tempoText": "deciso"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "play decisively"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "deciso: play decisively.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "deciso: play decisively."
+      }
+    }
+  ],
+  "recap": [
+    "Locate the complete marking, including any abbreviation.",
+    "Explain its effect before choosing an answer.",
+    "Use the same reading steps when the marking reappears in Review."
+  ],
+  "spacedReview": [
+    {
+      "templateId": "t.g4.syllabus-style",
+      "afterDays": 1
+    },
+    {
+      "templateId": "t.g4.syllabus-style-recall",
+      "afterDays": 4
+    },
+    {
+      "templateId": "t.g4.syllabus-style",
+      "afterDays": 10
+    }
+  ],
+  "mastery": {
+    "conceptIds": [
+      "c.terms.syllabus-g4-style"
+    ],
+    "countsAsEvidence": "independent-steps-only",
+    "completion": "Complete the independent questions to finish this lesson."
+  },
+  "provenance": {
+    "authoredBy": "Music Theory Path editorial work",
+    "originality": "original",
+    "bookSectionIds": [],
+    "outcomeIds": [
+      "abrsm2020.g4.16"
+    ],
+    "notes": "Original definitions, examples and retrieval questions for ABRSM Music Theory Qualification Specification (April 2023), printed pages 17–18. Individual entries await teacher approval."
+  }
+}

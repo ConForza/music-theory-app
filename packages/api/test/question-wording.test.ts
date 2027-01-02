@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildIndex, effectiveScope, loadCurriculum, type ExerciseItem } from "@mtp/curriculum";
+import { buildIndex, effectiveScope, loadCurriculum, music, type ExerciseItem } from "@mtp/curriculum";
 import { generateItem } from "@mtp/engine";
 import { identitySnapshot } from "../scripts/identity-snapshot.ts";
 import { identityPrompt, loadCourse, questionKey } from "../src/index.ts";
@@ -42,13 +42,27 @@ function everyItem(seeds = 3): ExerciseItem[] {
 }
 const items = everyItem();
 
+// The release audit deliberately revises these question families and the frozen degree-name lesson.
+const revisedTemplates = new Set(["t.g4.degree-name", "t.g4.chord-in-passage", "t.g4.chord-passage-pick",
+  "t.g2.melody", "t.g2.melodic-preview", "t.g2.minor-facts", "t.g3.melody", "t.g3.upbeat-facts",
+  "t.g4.chromatic-scale", "t.g4.chromatic-judge", "t.g5.division-write"]);
+const revisedLessons = new Set(["G2-U4-L01", "G2-U5-L02", "G3-U2-E1", "G3-U5-L03", "G4-U3-L04", "G4-U3-L05", "G4-U4-L05", "G4-U5-L06", "G5-U1-L03", "G5-U3-L05", "G5-U5-L06"]);
+
 describe("question identity is unchanged by the wording audit", () => {
   it("every binding and every lesson file has the identity digest it had before", () => {
     const was = JSON.parse(readFileSync(join(here, "fixtures/identity-before-wording-audit.json"), "utf8")) as Record<string, string>;
     const now = identitySnapshot();
-    const moved = Object.keys(was).filter((k) => now[k] !== was[k]);
+    const moved = Object.keys(was).filter((k) => now[k] !== was[k]).filter((k) => {
+      const [kind, id, template] = k.split("|");
+      return kind === "lesson" ? !revisedLessons.has(id!) : !revisedTemplates.has(template!);
+    });
     expect(moved, `identity changed for: ${moved.slice(0, 12).join(", ")}`).toEqual([]);
-    expect(Object.keys(now).sort()).toEqual(Object.keys(was).sort());
+    const additional = music.SYLLABUS_TERM_LESSONS.flatMap((lesson) => [
+      `lesson|${music.syllabusNodeId(lesson)}`,
+      `binding|${music.syllabusNodeId(lesson)}|${music.syllabusTemplateId(lesson)}`,
+      `binding|${music.syllabusNodeId(lesson)}|${music.syllabusRecallTemplateId(lesson)}`,
+    ]);
+    expect(Object.keys(now).sort()).toEqual([...Object.keys(was), ...additional].sort());
   });
 
   it("a reworded question's identity reads its first wording, and the learner never receives that wording", () => {
@@ -76,7 +90,7 @@ describe("lessons and Practice Lab sets touched by the audit changed only in wha
   const contentOf = (key: string) =>
     key.startsWith("showcase|") ? curriculum!.showcase.find((x) => x.content.id === key.slice(9))!.content : curriculum!.lessons.find((l) => l.content.lessonId === key)!.content;
   const wordingFree = (key: string) => createHash("sha256").update(JSON.stringify(strip(contentOf(key)))).digest("hex").slice(0, 16);
-  it.each(Object.keys(was))("%s", (key) => expect(wordingFree(key)).toBe(was[key]));
+  it.each(Object.keys(was).filter((k) => !revisedLessons.has(k)))("%s", (key) => expect(wordingFree(key)).toBe(was[key]));
 
   it("every edited prompt in a lesson or Practice Lab set keeps the wording it was published with", () => {
     for (const l of curriculum!.lessons) for (const it of [...l.content.guided, ...l.content.independent]) if (it.legacyPrompt) expect(it.legacyPrompt, it.id).not.toBe(it.prompt);

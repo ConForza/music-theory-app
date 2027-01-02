@@ -179,7 +179,7 @@ describe("existing learners: migration 010 is additive", () => {
     old.exec("PRAGMA foreign_keys = ON;");
     migrate(old, dir);
     // the upgrade applies only the flexible-learning migrations, then the app starts on it (as main.ts does: migrate, then serve)
-    expect(migrate(old, src)).toEqual(["010_flexible_learning.sql", "011_exposure_identity.sql", "012_preview_sessions.sql"]);
+    expect(migrate(old, src)).toEqual(["010_flexible_learning.sql", "011_exposure_identity.sql", "012_preview_sessions.sql", "013_practice_exam_feedback.sql"]);
     const { app } = boot({ db: old });
     const { c, userId } = await learner(app);
     // a learner who finished Grade 1 under the guided path
@@ -268,23 +268,24 @@ describe("Practise a topic: any grade, area, unit or topic, no lesson first", ()
     const { c } = await learner(app);
     const ov = (await c.get("/api/topic-practice")).body;
     const topic = (g: number, id: string) => ov.grades[g - 1].areas.flatMap((a: { topics: Array<{ conceptId: string; available: number | null }> }) => a.topics).find((t: { conceptId: string }) => t.conceptId === id);
-    const small = topic(2, "c.scales.minor-melodic-preview");
+    expect(topic(2, "c.scales.minor-melodic-preview")).toBeUndefined();
+    const small = topic(1, "c.clefs.treble-spaces");
     expect(small.available).toBeGreaterThan(0);
     expect(small.available).toBeLessThan(20);
     expect(topic(5, "c.intervals.compound").available).toBeNull();
     for (const g of ov.grades) expect(g.available).toBeNull(); // every grade can fill 20 when mixed
     // the session gives exactly what the overview promised, and stops there
-    const s = await startTopic(c, { grade: 2, kind: "topic", id: "c.scales.minor-melodic-preview", count: 20 });
+    const s = await startTopic(c, { grade: 1, kind: "topic", id: "c.clefs.treble-spaces", count: 20 });
     expect(s.items.length).toBe(small.available);
   });
 
   it("a narrow topic that cannot supply enough different questions says so, with no other topic added", async () => {
     const { app } = boot();
     const { c } = await learner(app);
-    const s = await startTopic(c, { grade: 2, kind: "topic", id: "c.scales.minor-melodic-preview", count: 20 });
+    const s = await startTopic(c, { grade: 1, kind: "topic", id: "c.clefs.treble-spaces", count: 20 });
     expect(s.shortfall).toEqual({ requested: 20, available: s.items.length });
     expect(s.items.length).toBeLessThan(20);
-    expect(s.items.every((i) => i.conceptId === "c.scales.minor-melodic-preview")).toBe(true);
+    expect(s.items.every((i) => i.conceptId === "c.clefs.treble-spaces")).toBe(true);
     const userId = (await c.get("/api/me")).body.user.id;
     const keys = app.topics.internalItems(userId, s.id).map((x) => questionKey(x.item));
     expect(new Set(keys).size).toBe(keys.length); // no duplicate inside the session
@@ -457,7 +458,7 @@ describe("review of PR #26, P2: identity is what the learner sees, and a start d
     const { c, userId } = await learner(app);
     const ov = (await c.get("/api/topic-practice")).body;
     const advertised = (g: number, id: string) => ov.grades[g - 1].areas.flatMap((a: { topics: Array<{ conceptId: string; available: number | null }> }) => a.topics).find((t: { conceptId: string }) => t.conceptId === id).available;
-    for (const [grade, id] of [[1, "c.rhythm.rests"], [3, "c.rhythm.demisemiquavers"], [1, "c.metre.bar-completion"], [2, "c.scales.minor-melodic-preview"]] as const) {
+    for (const [grade, id] of [[1, "c.rhythm.rests"], [3, "c.rhythm.demisemiquavers"], [1, "c.metre.bar-completion"], [1, "c.clefs.treble-spaces"]] as const) {
       const s = await startTopic(c, { grade, kind: "topic", id, count: 20 });
       const items = app.topics.internalItems(userId, s.id);
       const visible = new Set(items.map((x) => visibleKey(x.item)));

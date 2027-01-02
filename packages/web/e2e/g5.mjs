@@ -59,7 +59,7 @@ await test("learner arriving from Grade 4: Grade 5 opens at its first lesson, la
   assert.equal(await page.locator('[data-node="G5-U1-L01"]').getAttribute("data-status"), "available");
   assert.equal(await page.locator('[data-node="G5-U1-L02"]').getAttribute("data-status"), "locked");
   assert.equal(await page.locator('[data-node="G5-U4-L01"]').getAttribute("data-status"), "locked");
-  assert.equal(await page.locator("[data-node]").count(), 46, "all 46 Grade 5 nodes (42 required, 4 optional) are on the path");
+  assert.equal(await page.locator("[data-node]").count(), 51, "all 51 Grade 5 nodes (47 required, 4 optional) are on the path");
   await noOverflow(page, "grade 4 path");
   await axe(page, "grade 4 path");
   await shot(page, "g5-01-path");
@@ -267,7 +267,7 @@ await test("complete progression to the Grade 5 assessment: below the pass mark 
   await shot(page, "g5-12-assessment-passed");
   const prog = await get(page, "/api/progress");
   assert.equal(prog.nodes["G5-A"].state, "completed");
-  assert.equal(prog.grades.find((g) => g.grade === 5).completedNodes, 42);
+  assert.equal(prog.grades.find((g) => g.grade === 5).completedNodes, g5.requiredNodes);
   assert.equal((await get(page, "/api/achievements")).achievements.find((b) => b.id === "g5.grade-complete").earned, true);
   const results = (await get(page, "/api/results")).results.filter((r) => r.nodeId === "G5-A");
   assert.deepEqual(results.map((r) => r.passed).sort(), [false, true], "both results are recorded; the retake did not overwrite the first");

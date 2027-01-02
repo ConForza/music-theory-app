@@ -299,8 +299,9 @@ describe("preview access and learner accounts stay separate", () => {
       expect((await get("/api/me", { headers: { cookie: learner } })).status).toBe(401);
       expect((await (await get("/api/me", { headers: { cookie: learner } })).json()).error.code).toBe("preview_required");
       const both = `${preview}; ${learner}`;
-      expect((await (await get("/api/me", { headers: { cookie: both } })).json()).user.email).toBe("t@example.com");
-      await get("/api/auth/logout", { method: "POST", headers: { cookie: both, origin, "content-type": "application/json" }, body: "{}" });
+      const who = await (await get("/api/me", { headers: { cookie: both, "x-learner-session": "bootstrap" } })).json();
+      expect(who.user.email).toBe("t@example.com");
+      await get("/api/auth/logout", { method: "POST", headers: { cookie: both, origin, "content-type": "application/json", "x-learner-session": who.session.binding }, body: "{}" });
       expect((await get("/api/me", { headers: { cookie: both } })).status).toBe(401); // learner signed out...
       expect((await get("/learn", { headers: { cookie: preview } })).status).toBe(200); // ...preview kept
     });

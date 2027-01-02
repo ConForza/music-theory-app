@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { canonicalResponse, inputFor } from "@mtp/engine";
 import { api } from "../api/client";
-import { renderApp, startApi } from "./harness";
+import { fixtureAuth, renderApp, startApi } from "./harness";
 
 vi.mock("../lib/audio", async (orig) => ({ ...(await orig<typeof import("../lib/audio")>()), cue: vi.fn(), stopAll: vi.fn(), playPitch: vi.fn(), playTimed: vi.fn() }));
 
@@ -29,7 +29,7 @@ afterEach(() => cleanup());
 
 async function guest(selectedGrade = 1) {
   const h = startApi({ waive: false, real: true });
-  await api.guest();
+  await fixtureAuth.guest();
   await api.patchProfile({ onboarded: true, experience: "new", selectedGrade });
   return h;
 }
@@ -57,28 +57,24 @@ describe("Practise a topic", () => {
     expect(await screen.findByText(/Grade 5 · Six sharps · Question 1 of 5/)).toBeInTheDocument();
     expect(h.calls.filter((c) => c === "POST /api/topic-practice/sessions").length).toBe(before + 1);
     // nothing about the guided path changed
-    expect((await api.me()).profile.selectedGrade).toBe(1);
+    expect((await fixtureAuth.me()).profile.selectedGrade).toBe(1);
     expect((await api.progress()).totals.lessonsCompleted).toBe(0);
   }, 60_000);
 
-  it("a narrow topic that has fewer different questions says so on the first question", async () => {
-    await guest(2);
+  it("a narrow topic advertises its available questions and disables larger counts", async () => {
+    await guest(1);
     const user = userEvent.setup();
     renderApp("/practice");
     const picker = await screen.findByTestId("topic-practice");
-    await user.click(within(picker).getByRole("radio", { name: "Grade 2" }));
-    await user.click(within(picker).getByText("Keys, scales and key signatures"));
-    const topic = within(picker).getByRole("button", { name: /^Melodic minor preview/ });
-    expect(topic).toHaveTextContent(/only \d+ different questions/);
+    await user.click(within(picker).getByText("Notes, clefs and notation"));
+    const topic = within(picker).getByRole("button", { name: /^Treble clef space notes/ });
+    expect(topic).toHaveTextContent("only 10 different questions");
     await user.click(topic);
-    // counts the topic cannot fill are not offered, and the start line says what will happen
     expect(within(picker).getByRole("radio", { name: "20 questions" })).toBeDisabled();
-    expect(within(picker).getByRole("radio", { name: "10 questions" })).toBeDisabled();
-    expect(within(picker).getByRole("radio", { name: "5 questions" })).toBeChecked();
-    expect(within(picker).getByTestId("topic-start-note")).toHaveTextContent(/this topic has only \d+ different ones/);
+    await user.click(within(picker).getByRole("radio", { name: "10 questions" }));
+    expect(within(picker).getByTestId("topic-start-note")).toHaveTextContent("Grade 1 · 10 questions");
     await user.click(within(picker).getByRole("button", { name: /^Start:/ }));
-    const note = await screen.findByTestId("topic-shortfall");
-    expect(note).toHaveTextContent(/not 5\. Nothing from other topics has been added/);
+    expect(await screen.findByText(/Grade 1 · Treble clef space notes · Question 1 of 10/)).toBeInTheDocument();
   }, 60_000);
 });
 
@@ -101,7 +97,7 @@ describe("Explore lessons", () => {
     const prog = await api.progress();
     expect(prog.nodes["G5-U3-L03"]!.outOfSequence).toBe(true);
     expect(prog.grades[0]!.nextNodeId).toBe("G1-U1-L01");
-    expect((await api.me()).profile.selectedGrade).toBe(1);
+    expect((await fixtureAuth.me()).profile.selectedGrade).toBe(1);
   }, 60_000);
 
   it("a lesson completed through Explore is tagged, and the next lesson's lock names the real missing step, not the explored one", async () => {
@@ -112,9 +108,9 @@ describe("Explore lessons", () => {
     for (const it of h.course.authoredItems(node)) {
       const scope = h.course.scopeFor(node, it);
       const response = it.answer.kind === "pitch" && inputFor(h.course.ix, it, scope).kind === "pitch-letter" ? { kind: "pitch-letter" as const, letter: it.answer.accepted[0]!.charAt(0) as "A" } : canonicalResponse(h.course.ix, it, scope);
-      await api.attempt(node, crypto.randomUUID(), it.id, response as never);
+      await api.attempt(node, crypto.randomUUID(), it.id, response as never, (await api.lesson(node, true)).currentRun!);
     }
-    await api.complete(node);
+    await api.complete(node, (await api.lesson(node, true)).currentRun!);
     renderApp("/unit/G1-U1");
     const done = await screen.findByText("Explored", { selector: `[data-node="${node}"] .pill` });
     expect(done).toBeInTheDocument();
@@ -136,9 +132,9 @@ describe("Explore lessons", () => {
       for (const it of h.course.authoredItems(node)) {
         const scope = h.course.scopeFor(node, it);
         const response = it.answer.kind === "pitch" && inputFor(h.course.ix, it, scope).kind === "pitch-letter" ? { kind: "pitch-letter" as const, letter: it.answer.accepted[0]!.charAt(0) as "A" } : canonicalResponse(h.course.ix, it, scope);
-        await api.attempt(node, crypto.randomUUID(), it.id, response as never);
+        await api.attempt(node, crypto.randomUUID(), it.id, response as never, (await api.lesson(node, true)).currentRun!);
       }
-      await api.complete(node);
+      await api.complete(node, (await api.lesson(node, true)).currentRun!);
     }
     renderApp("/learn");
     const card = await screen.findByTestId("guided-blocked");

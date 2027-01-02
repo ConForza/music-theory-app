@@ -5,9 +5,9 @@
 // Run: npm run build && node --import tsx e2e/prep-exams.mjs   (SHOTS=dir saves screenshots; ONLY=text runs matching tests)
 import assert from "node:assert/strict";
 import { chromium, devices } from "playwright";
-import { attemptIdFromUrl, axe, get, guest, noOverflow, playPrep, post, reachableWrong, serve, shot } from "./preplib.mjs";
+import { answerOnScreen, attemptIdFromUrl, reachableCanonical, axe, get, guest, noOverflow, playPrep, post, reachableWrong, serve, shot } from "./preplib.mjs";
 
-const S = await serve({ waive: false });
+const S = await serve({ waive: false, warmPools: process.env.ONLY?.startsWith("D08") ? false : undefined });
 const browser = await chromium.launch();
 const log = console.log;
 let failures = 0;
@@ -75,8 +75,14 @@ for (const grade of [1, 2, 3, 4, 5]) {
     // outcomes, levels and an estimate that is cautious after a single attempt
     assert.equal(await page.getByTestId("outcomes").locator("li").count(), bp.sections.filter((s) => s.outcomeId).length);
     assert.ok((await page.locator('[data-level="needs_review"]').count()) + (await page.locator('[data-level="developing"]').count()) >= 1, "the outcome answered wrongly is flagged");
-    // every wrong answer lowers at most one outcome below Mastered
-    assert.ok((await page.locator('[data-level="mastered"]').count()) >= bp.sections.filter((s) => s.outcomeId).length - wrongSent);
+    // A cumulative section has one question. Its result gives feedback without earning the stronger two-question classification.
+    const wrongIds = new Set(S.db.prepare("SELECT item_id FROM prep_responses WHERE user_id = ? AND attempt_id = ? AND correct = 0").all(userId, id).map((row) => row.item_id));
+    const wrongOutcomes = new Set(S.app.prep.internalItems(userId, id).filter(({ planned }) => wrongIds.has(planned.itemId)).map(({ planned }) => planned.outcomeId));
+    for (const section of bp.sections.filter((s) => s.outcomeId && !wrongOutcomes.has(s.outcomeId))) {
+      const outcome = page.locator(`[data-outcome="${section.outcomeId}"]`);
+      assert.equal(await outcome.getAttribute("data-level"), section.itemCount === 1 ? "developing" : "mastered");
+      if (section.itemCount === 1) await outcome.getByText("Correct on this sample").waitFor();
+    }
     // The readiness release gate is OFF by default: the score and the independent percentage stay, no classification is shown.
     assert.equal(await page.getByTestId("readiness").count(), 0, "no readiness classification while the gate is off");
     await page.getByTestId("readiness-gated").waitFor();
@@ -134,6 +140,26 @@ await test("interrupted attempt: close the page part-way, return later on the sa
   await page.getByRole("radio", { name: /Mock examination/ }).check();
   await page.getByRole("button", { name: /Continue where I left off/ }).waitFor();
   assert.equal(S.db.prepare("SELECT COUNT(*) AS c FROM prep_attempts WHERE user_id = ? AND grade = 3").get(userId).c, 1);
+  await ctx.close();
+});
+
+await test("D08: cancelling early finish keeps the saved mock answer and continues without a refresh", async () => {
+  const { ctx, page, userId } = await newLearner();
+  const { status, body } = await post(page, "/api/exams/1/start", { mode: "mock", seed: 111 });
+  assert.equal(status, 200);
+  const id = body.id;
+  await page.goto(`/exam/run/${id}`);
+  const items = S.app.prep.internalItems(userId, id);
+  await page.getByRole("button", { name: /Let's go/ }).click();
+  const { item, scope } = items[0];
+  await answerOnScreen(page, S, item, scope, reachableCanonical(S, item, scope));
+  await page.getByText("Answer saved", { exact: true }).waitFor();
+  await page.getByRole("button", { name: /Finish early/ }).click();
+  await page.getByText(`${items.length - 1} questions are not answered yet.`, { exact: false }).waitFor();
+  await page.getByRole("button", { name: "Keep going" }).click();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  assert.equal(await page.locator(".prep-player").getAttribute("data-step"), "2");
+  assert.equal(S.db.prepare("SELECT COUNT(*) AS n FROM prep_responses WHERE user_id = ? AND attempt_id = ?").get(userId, id).n, 1);
   await ctx.close();
 });
 
@@ -200,7 +226,7 @@ await test("results history: every attempt, the estimate by grade, and outcome-b
   assert.equal(await g2.getByText("Consistently secure").count(), 0, "no classification while the gate is off");
   assert.equal(await page.getByTestId("history").locator("li").count(), 2);
   await g2.getByText("Outcome by outcome").click();
-  await g2.getByText("Right both times").first().waitFor();
+  await g2.getByText("Strong on this sample").first().waitFor();
   await noOverflow(page, "results");
   await axe(page, "results history");
   await shot(page, "prep-results");

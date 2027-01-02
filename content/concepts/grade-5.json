@@ -534,6 +534,91 @@
       ],
       "status": "enrichment",
       "outcomeIds": []
+    },
+    {
+      "id": "c.terms.syllabus-g5-expression",
+      "grade": 5,
+      "domain": "terms",
+      "title": "Read Italian expression directions",
+      "summary": "Explain the markings in “Read Italian expression directions” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g5"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g5.12"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g5-sound",
+      "grade": 5,
+      "domain": "terms",
+      "title": "Read directions for time and sound",
+      "summary": "Explain the markings in “Read directions for time and sound” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g5"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g5.12"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g5-german",
+      "grade": 5,
+      "domain": "terms",
+      "title": "Read German directions",
+      "summary": "Explain the markings in “Read German directions” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g5"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g5.12"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g5-piano",
+      "grade": 5,
+      "domain": "terms",
+      "title": "Read piano signs and directions",
+      "summary": "Explain the markings in “Read piano signs and directions” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g5"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g5.12"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g5-written-ornaments",
+      "grade": 5,
+      "domain": "terms",
+      "title": "Recognise written-out ornaments",
+      "summary": "Explain the markings in “Recognise written-out ornaments” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g5"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g5.13"
+      ]
     }
   ]
 }

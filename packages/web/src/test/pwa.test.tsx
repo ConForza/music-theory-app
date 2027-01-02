@@ -9,7 +9,7 @@ import { api, type Me } from "../api/client";
 import { InstallGuide, InstallHint } from "../components/InstallApp";
 import { captureInstallPrompt, installMode, isStandalone, resetInstallStateForTests } from "../lib/install";
 import { syncThemeColor } from "../state/app";
-import { renderApp, startApi } from "./harness";
+import { fixtureAuth, renderApp, startApi } from "./harness";
 
 const PUBLIC = resolve(process.cwd(), "public");
 const realMatchMedia = window.matchMedia;
@@ -45,7 +45,7 @@ const me = (isGuest = false): Me =>
 describe("launching the app", () => {
   it("a signed-in learner goes straight to their path, with no welcome screen on the way", async () => {
     startApi();
-    await api.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
+    await fixtureAuth.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
     await api.patchProfile({ onboarded: true, experience: "new", selectedGrade: 1 });
     renderApp("/");
     expect(screen.queryByRole("link", { name: "Get started" })).toBeNull();
@@ -55,7 +55,7 @@ describe("launching the app", () => {
 
   it("offline at launch: says so with a retry, never shows the welcome or onboarding as if signed out, and creates nothing", async () => {
     const s = startApi();
-    await api.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
+    await fixtureAuth.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
     await api.patchProfile({ onboarded: true });
     const cookie = s.cookie();
     s.setOffline(true);
@@ -92,7 +92,7 @@ describe("launching the app", () => {
 
   it("returning to the app re-checks the sign-in: an ended session shows as signed out, being offline does not", async () => {
     const s = startApi();
-    await api.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
+    await fixtureAuth.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
     await api.patchProfile({ onboarded: true });
     renderApp("/settings");
     await screen.findByRole("heading", { name: "Settings" });
@@ -202,7 +202,7 @@ describe("installation guidance", () => {
   it("the Learn page never shows the hint before the first finished lesson", async () => {
     setUserAgent(IPHONE);
     startApi();
-    await api.register({ email: "new@example.com", password: "correct horse", displayName: "N" });
+    await fixtureAuth.register({ email: "new@example.com", password: "correct horse", displayName: "N" });
     await api.patchProfile({ onboarded: true });
     renderApp("/learn");
     await screen.findByRole("navigation", { name: "Other ways to learn" }, { timeout: 10000 });
@@ -276,7 +276,7 @@ describe("web app manifest and icons", () => {
 describe("review of the PWA PR: session reads and sign-out", () => {
   it("P2: an older foreground check answering late cannot bring back a learner a newer check found signed out", async () => {
     const s = startApi();
-    await api.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
+    await fixtureAuth.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
     await api.patchProfile({ onboarded: true });
     renderApp("/settings");
     await screen.findByRole("heading", { name: "Settings" });
@@ -297,7 +297,7 @@ describe("review of the PWA PR: session reads and sign-out", () => {
 
   it("P2: a sign-out blocked by the preview gate is not a sign-out; the learner stays signed in and returns with it pending", async () => {
     const s = startApi();
-    await api.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
+    await fixtureAuth.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
     await api.patchProfile({ onboarded: true });
     const inner = globalThis.fetch;
     globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -326,7 +326,7 @@ describe("review of the PWA PR: session reads and sign-out", () => {
 
   it("coming back from the preview sign-in with the sign-out pending says so and offers to finish it", async () => {
     startApi();
-    await api.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
+    await fixtureAuth.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
     await api.patchProfile({ onboarded: true });
     renderApp("/settings?pending=signout");
     expect(await screen.findByText(/You haven't been signed out yet/)).toBeInTheDocument();
@@ -336,7 +336,7 @@ describe("review of the PWA PR: session reads and sign-out", () => {
 
   it("'leave the preview' is offered only where there is a preview gate", async () => {
     startApi();
-    await api.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
+    await fixtureAuth.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
     await api.patchProfile({ onboarded: true });
     renderApp("/settings");
     await screen.findByRole("heading", { name: "Settings" });
@@ -346,56 +346,57 @@ describe("review of the PWA PR: session reads and sign-out", () => {
 });
 
 describe("re-review of the PWA PR: one sign-in change at a time, startup, combined sign-out", () => {
-  it("P1: a guest conversion whose reply is still in flight cannot undo a sign-out made meanwhile: the sign-out waits, then wins", async () => {
+  it("P1: a logout queued under a guest session cannot sign out a rotated session", async () => {
     const s = startApi();
-    await api.guest();
+    await fixtureAuth.guest();
     const held = s.hold(/POST \/api\/auth\/register/);
-    const converting = api.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
+    const converting = fixtureAuth.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
     await waitFor(() => expect(held.seen()).toBe(1)); // the server has converted the guest; its reply (and cookie) is in transit
-    const signingOut = api.logout();
+    const signingOut = fixtureAuth.logout().catch((e) => e);
     await new Promise((r) => setTimeout(r, 30));
     expect(s.calls).not.toContain("POST /api/auth/logout"); // not sent while the conversion's cookie is still on its way
     held.release();
     await converting;
-    await signingOut;
+    expect(await signingOut).toMatchObject({ code: "aborted" });
+    await fixtureAuth.logout();
     expect(s.cookie()).toBe("");
-    await expect(api.me()).rejects.toMatchObject({ status: 401 }); // signed out, not revived as the converted learner
+    await expect(fixtureAuth.me()).rejects.toMatchObject({ status: 401 }); // signed out, not revived as the converted learner
   });
 
-  it("P1: an automatic recovery sign-in still in flight cannot overwrite an explicit sign-in as someone else", async () => {
+  it("P1: a queued explicit sign-in cannot replace a session created by recovery", async () => {
     const s = startApi();
-    await api.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
-    await api.logout();
-    await api.register({ email: "bob@example.com", password: "correct horse", displayName: "Bob" });
-    await api.logout();
+    await fixtureAuth.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
+    await fixtureAuth.logout();
+    await fixtureAuth.register({ email: "bob@example.com", password: "correct horse", displayName: "Bob" });
+    await fixtureAuth.logout();
     const { authExclusive, rawAuth } = await import("../api/client");
     const held = s.hold(/POST \/api\/auth\/login/);
     const recovering = authExclusive(() => rawAuth.login({ email: "ada@example.com", password: "correct horse", onlyIfSignedOut: true }));
     await waitFor(() => expect(held.seen()).toBe(1));
-    const bob = api.login({ email: "bob@example.com", password: "correct horse" });
+    const bob = fixtureAuth.login({ email: "bob@example.com", password: "correct horse" }).catch((e) => e);
     await new Promise((r) => setTimeout(r, 30));
     expect(s.calls.filter((c) => c === "POST /api/auth/login")).toHaveLength(1); // Bob's sign-in waits for the recovery to land
     held.release();
     await recovering;
-    await bob;
-    expect((await api.me()).user.email).toBe("bob@example.com"); // the explicit, later sign-in is the one that holds
+    expect(await bob).toMatchObject({ code: "session_changed" });
+    expect((await fixtureAuth.me()).user.email).toBe("ada@example.com");
   });
 
   it("every sign-in change still completes on its own: guest, register, sign-in, sign-out and account deletion each resolve (no self-deadlock)", async () => {
     const s = startApi();
     const within = <T,>(p: Promise<T>) => Promise.race([p, new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timed out: the exclusive section never released")), 3000))]);
-    await within(api.guest());
-    await within(api.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" }));
-    await within(api.logout());
-    await within(api.login({ email: "ada@example.com", password: "correct horse" }));
-    await within(api.deleteAccount((await api.me()).user.id));
+    await within(fixtureAuth.guest());
+    await within(fixtureAuth.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" }));
+    await within(fixtureAuth.logout());
+    await within(fixtureAuth.login({ email: "ada@example.com", password: "correct horse" }));
+    await within(api.deleteAccount((await fixtureAuth.me()).user.id));
     expect(s.cookie()).toBe("");
-    await expect(api.login({ email: "ada@example.com", password: "correct horse" })).rejects.toMatchObject({ status: 401 });
+    await expect(fixtureAuth.login({ email: "ada@example.com", password: "correct horse" })).rejects.toMatchObject({ status: 401 });
   });
 
   it("P2: a reconnect while the first load is still in flight does not leave the app stuck on 'Opening'", async () => {
     const s = startApi();
-    await api.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
+    await fixtureAuth.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
     await api.patchProfile({ onboarded: true });
     const held = s.hold(/GET \/api\/me/);
     renderApp("/");
@@ -410,7 +411,7 @@ describe("re-review of the PWA PR: one sign-in change at a time, startup, combin
 
   it("P2: an interrupted 'sign out and leave the preview' comes back as that same combined action", async () => {
     startApi();
-    await api.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
+    await fixtureAuth.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
     await api.patchProfile({ onboarded: true });
     renderApp("/settings?pending=leave-preview");
     expect(await screen.findByText(/finish signing out and leaving the preview on this device/)).toBeInTheDocument();
@@ -420,11 +421,11 @@ describe("re-review of the PWA PR: one sign-in change at a time, startup, combin
 });
 
 describe("re-review 3 (P1): a queued account deletion can only delete the learner it was confirmed for", () => {
-  it("Ada confirms deletion while Bob signs in in another tab: nothing is deleted, the app says why and shows who is signed in", async () => {
+  it("Ada confirms deletion while Bob signs in in another tab: nothing is deleted and the old document clears its learner", async () => {
     const s = startApi();
-    await api.register({ email: "bob@example.com", password: "correct horse", displayName: "Bob" });
-    await api.logout();
-    await api.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
+    await fixtureAuth.register({ email: "bob@example.com", password: "correct horse", displayName: "Bob" });
+    await fixtureAuth.logout();
+    await fixtureAuth.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
     await api.patchProfile({ onboarded: true });
     renderApp("/settings");
     fireEvent.click(await screen.findByRole("button", { name: "Delete my data…" }));
@@ -433,18 +434,15 @@ describe("re-review 3 (P1): a queued account deletion can only delete the learne
     const { rawAuth } = await import("../api/client");
     await rawAuth.login({ email: "bob@example.com", password: "correct horse" });
     fireEvent.click(screen.getByRole("button", { name: "Yes, delete everything" }));
-    expect(await screen.findByText(/A different account is now signed in on this device, so nothing was deleted/)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /Learn music theory/ })).toBeInTheDocument();
     const users = (s.db.prepare("SELECT email FROM users ORDER BY email").all() as Array<{ email: string }>).map((u) => u.email);
     expect(users).toEqual(["ada@example.com", "bob@example.com"]); // nobody deleted
-    expect((await api.me()).user.email).toBe("bob@example.com"); // Bob still signed in
-    // The explanation stays until the learner asks to see who is signed in now.
-    fireEvent.click(screen.getByRole("button", { name: "Show who is signed in" }));
-    await waitFor(() => expect(screen.queryByText(/so nothing was deleted/)).toBeNull());
+    expect((await fixtureAuth.me()).user.email).toBe("bob@example.com"); // Bob still signed in
   });
 
   it("the normal case still deletes the signed-in learner", async () => {
     const s = startApi();
-    await api.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
+    await fixtureAuth.register({ email: "ada@example.com", password: "correct horse", displayName: "Ada" });
     await api.patchProfile({ onboarded: true });
     renderApp("/settings");
     fireEvent.click(await screen.findByRole("button", { name: "Delete my data…" }));

@@ -10,7 +10,7 @@ Source: [`docs/curriculum/OPEN_QUESTIONS.md`](../../curriculum/OPEN_QUESTIONS.md
 | Q2 | open | Owner supplies an authoritative list; teacher reviews | 16 | OPEN_QUESTIONS.md:10 |
 | Q3 | open | Teacher | 3 | OPEN_QUESTIONS.md:11 |
 | Q4 | open | Teacher | 0 | OPEN_QUESTIONS.md:12 |
-| Q5 | open | Teacher | 0 | OPEN_QUESTIONS.md:13 |
+| Q5 | open | Teacher | 1 | OPEN_QUESTIONS.md:13 |
 | Q6 | open | Teacher | 0 | OPEN_QUESTIONS.md:14 |
 | Q7 | open | Teacher | 0 | OPEN_QUESTIONS.md:15 |
 | Q8 | open | Teacher | 7 | OPEN_QUESTIONS.md:16 |

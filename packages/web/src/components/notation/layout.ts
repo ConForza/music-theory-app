@@ -238,7 +238,10 @@ export function layoutFragment(f: NotationFragment, opts: LayoutOptions = {}): S
       if (music.keyFifths(music.parseKey(f.key)) !== 0) x += 0.6;
     }
   }
-  if (f.timeSignature) {
+  if (f.referenceMark === "cut-time") {
+    fixed.glyphs.push({ x, y: y(4), ch: "\uE08B", cls: "n-glyph" });
+    x += WIDTH.timeSig + 0.9;
+  } else if (f.timeSignature) {
     const [t, b] = f.timeSignature.split("/");
     const digits = (s: string, pos: number) => {
       const w = s.length * 1.8;
@@ -271,7 +274,7 @@ export function layoutFragment(f: NotationFragment, opts: LayoutOptions = {}): S
       sx += s.width;
     }
     // Where the slots end; the bar-line goes here unless the drawn music reaches further (see after the voices).
-    const slotEnd = Math.max(sx, x + (opts.minWidth ?? 0)) + 0.4;
+    const slotEnd = Math.max(sx, x + Math.max(opts.minWidth ?? 0, f.referenceMark === "multiple-rest" ? 9 : 0)) + 0.4;
     let inkRight = x;
     // Whole-bar rests are centred once the bar's boundary is known (it may be widened for another stave).
     const wholeRests: Array<{ ev: LaidEvent; w: number }> = [];
@@ -585,6 +588,20 @@ export function layoutFragment(f: NotationFragment, opts: LayoutOptions = {}): S
       for (const g of ev.glyphs) g.x += d;
       for (const t of ev.texts) t.x += d;
     }
+    if (f.referenceMark === "multiple-rest") {
+      for (const { ev } of wholeRests) ev.glyphs = [];
+      const left = x + 1.5;
+      const right = barlineStart - 1.5;
+      fixed.lines.push({ x1: left, x2: right, y1: -2, y2: -2, w: 0.65, cls: "n-line" });
+      for (const xx of [left, right]) fixed.lines.push({ x1: xx, x2: xx, y1: -3, y2: -1, w: 0.18, cls: "n-line" });
+      fixed.texts.push({ x: (left + right) / 2, y: -5.3, text: "4", cls: "n-label", anchor: "middle" });
+      reach(-7);
+    }
+    if (f.referenceMark === "volta") {
+      fixed.paths.push({ d: `M${x},-5.8 V-8 H${barlineStart}${bi === 0 ? " V-5.8" : ""}`, cls: "n-bracket", w: 0.18 });
+      fixed.texts.push({ x: x + 0.45, y: -6, text: `${bi + 1}.`, cls: "n-label" });
+      reach(-8.5);
+    }
     // The anchor (main stroke) and the next bar's start follow the system's widest bar-line, so the staves of a score stay aligned.
     const ax = barlineStart + Math.max(BARLINE_LEAD[bl], sys?.lead ?? 0);
     const y1 = rhythm ? y(6) : y(8);
@@ -609,6 +626,43 @@ export function layoutFragment(f: NotationFragment, opts: LayoutOptions = {}): S
     x = ax + Math.max(BARLINE_TRAIL[bl], sys?.trail ?? 0);
   });
 
+  const first = events[0];
+  if (first && (f.referenceMark === "up-bow" || f.referenceMark === "down-bow")) {
+    fixed.glyphs.push({ x: first.x, y: -6.8, ch: f.referenceMark === "up-bow" ? "\uE612" : "\uE610", cls: "n-glyph" });
+    reach(-8.6);
+  }
+  if (first && f.referenceMark === "segno") {
+    fixed.glyphs.push({ x: events.at(-1)!.x, y: -6.3, ch: "\uE047", cls: "n-glyph" });
+    reach(-8.5);
+  }
+  if (first && f.referenceMark === "octave-up") {
+    const left = first.x + 3.3;
+    const right = events.at(-1)!.x + 2;
+    fixed.texts.push({ x: first.x, y: -7.2, text: "8va", cls: "n-tempo" });
+    for (let dash = left; dash < right; dash += 1.25) {
+      fixed.lines.push({ x1: dash, x2: Math.min(right, dash + 0.7), y1: -7.6, y2: -7.6, w: 0.16, cls: "n-line" });
+    }
+    fixed.lines.push({ x1: right, x2: right, y1: -7.6, y2: -6.8, w: 0.16, cls: "n-line" });
+    reach(-8.6);
+  }
+  if (first && f.referenceMark === "pedal") {
+    fixed.glyphs.push({ x: first.x, y: 3.2, ch: "\uE650", cls: "n-glyph" });
+    fixed.glyphs.push({ x: events.at(-1)!.x, y: 3.2, ch: "\uE655", cls: "n-glyph" });
+    reach(4.5);
+  }
+  if (first && f.referenceMark === "arpeggio") {
+    const left = first.x - 0.85;
+    const chord = voicesOf(f.measures[0]!)[0]?.[0];
+    if (chord?.kind === "chord") {
+      const centres = chord.notes.map(({ pitch }) => y(posOf(pitch)));
+      const start = Math.min(...centres) - 0.35;
+      const length = Math.max(...centres) - start + 0.35;
+      const waves = Math.ceil(length / 0.75);
+      const points = Array.from({ length: waves }, (_, i) =>
+        `q${i % 2 === 0 ? -0.5 : 0.5},${length / waves / 2} 0,${length / waves}`).join(" ");
+      fixed.paths.push({ d: `M${left},${start} ${points}`, cls: "n-bracket", w: 0.18 });
+    }
+  }
   // A tempo word (e.g. "Andante") is printed above the first bar, where a real score puts it.
   if (f.tempoText && !rhythm) {
     fixed.texts.push({ x: barX[0] ?? x, y: -7.2, text: f.tempoText, cls: "n-tempo", anchor: "start" });
@@ -743,7 +797,8 @@ export function playbackEvents(f: NotationFragment, bpm = 84, transposeSemitones
         else tieCarry.delete(vi);
       });
     });
-    barStart += bar ? secondsPer(bar) : longest;
+    // A pickup sounds immediately before the first downbeat. The missing time is not an implicit rest.
+    barStart += bar && bi !== 0 ? secondsPer(bar) : longest;
   });
   return out.sort((a, b) => a.at - b.at);
 }

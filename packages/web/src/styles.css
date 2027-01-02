@@ -179,7 +179,7 @@ input:focus-visible { outline-offset: 0; border-color: var(--focus); }
 @media (min-width: 860px) {
   .shell { height: auto; min-height: 100dvh; grid-template: auto / 15rem 1fr; }
   .main, .tabs { order: 0; }
-  .tabs { position: sticky; top: 0; height: 100dvh; inset: 0 auto auto 0; border-top: 0; border-right: 2px solid var(--line); padding: 1.25rem 0.9rem; }
+  .tabs { position: sticky; top: 0; height: 100dvh; inset: 0 auto auto 0; border-top: 0; border-right: 2px solid var(--line); padding: max(1.25rem, env(safe-area-inset-top)) 0.9rem max(1.25rem, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior-y: contain; }
   .tabs-brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 900; font-size: 1.05rem; color: var(--ink); text-decoration: none; margin-bottom: 1.5rem; line-height: 1.15; }
   .tabs ul { display: grid; grid-template-columns: 1fr; gap: 0.25rem; }
   .tab { display: flex; justify-items: start; gap: 0.9rem; font-size: 1rem; min-height: 54px; padding: 0 1rem; border-radius: 14px; }

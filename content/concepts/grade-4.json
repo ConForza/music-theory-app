@@ -480,6 +480,92 @@
       "outcomeIds": [
         "abrsm2020.g4.16"
       ]
+    },
+    {
+      "id": "c.terms.syllabus-g4-style",
+      "grade": 4,
+      "domain": "terms",
+      "title": "Read Italian style directions",
+      "summary": "Explain the markings in “Read Italian style directions” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g4"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g4.16"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g4-pace",
+      "grade": 4,
+      "domain": "terms",
+      "title": "Read pace, freedom and character",
+      "summary": "Explain the markings in “Read pace, freedom and character” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g4"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g4.16"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g4-french",
+      "grade": 4,
+      "domain": "terms",
+      "title": "Read French directions",
+      "summary": "Explain the markings in “Read French directions” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g4"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g4.16"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g4-strings",
+      "grade": 4,
+      "domain": "terms",
+      "title": "Read bowing and mute directions",
+      "summary": "Explain the markings in “Read bowing and mute directions” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g4"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g4.16",
+        "abrsm2020.g4.18"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g4-ornaments",
+      "grade": 4,
+      "domain": "terms",
+      "title": "Recognise ornament signs",
+      "summary": "Explain the markings in “Recognise ornament signs” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g4"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g4.17"
+      ]
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 # Learning path and prerequisite graph
 
-Five grade worlds · 27 units · 143 lessons · 6 optional enrichment nodes · 27 practice, 27 review, 27 unit-challenge and 5 grade-assessment nodes · 151 concepts.
+Five grade worlds · 27 units · 162 lessons · 5 optional enrichment nodes · 27 practice, 27 review, 27 unit-challenge and 5 grade-assessment nodes · 169 concepts.
 
 **Unlock rule:** a node unlocks when the nodes in *Unlocks after* are complete. When no list is authored, it unlocks after the previous required lesson, practice or review node. Unit challenges and grade assessments collect independent mastery evidence and never block the next lesson. Enrichment is optional, and no required node depends on it. The validator checks that every concept prerequisite is taught by a node that is guaranteed to be complete first.
 
@@ -231,7 +231,12 @@ Refinements to the provisional unit map: Book §11 (melodic minor) and the melod
 | `G2-U5-L07` | Lesson | More tempo and character words | Learn six more words of speed and character: allargando, grave, larghetto, giocoso, simile and vivo. | `c.terms.g2-character` (`c.terms.g2-more`) | g2.13 | `G2-U5-L06` | 6 |
 | `G2-U5-L08` | Lesson | Wedge, pointed accent and dots inside a slur | Recognise three more signs that show how to touch a note: the wedge, the pointed accent and dots inside a slur. | `c.terms.g2-touch` (`c.terms.g2-character`) | g2.13 | `G2-U5-L07` | 6 |
 | `G2-U5-L04` | Lesson | Looking closely at a melody (Grade 2) | Answer questions about an original melody using Grades 1–2 knowledge. | `c.context.melody-g2` (`c.context.melody-g1`, `c.terms.g2-words`, `c.terms.g2-signs`, `c.intervals.above-tonic-number-g2`, `c.metre.grouping-g2`) | g1.21 | `G2-U5-L08` | 8 |
-| `G2-U5-P1` | Practice | Practice: Intervals and expression | Mixed independent practice of everything in this unit. | — | g2.12, g2.13, g1.21 | `G2-U5-L04` | 6 |
+| `G2-U5-L20` | Lesson | Read Italian directions | Explain the markings in “Read Italian directions” and apply them in a musical part. | `c.terms.syllabus-g2-linking` (`c.terms.g2-signs`) | g2.13 | `G2-U5-L04` | 7 |
+| `G2-U5-L21` | Lesson | Speed and movement | Explain the markings in “Speed and movement” and apply them in a musical part. | `c.terms.syllabus-g2-tempo` (`c.terms.g2-signs`) | g2.13 | `G2-U5-L20` | 6 |
+| `G2-U5-L22` | Lesson | Read changes of pace | Explain the markings in “Read changes of pace” and apply them in a musical part. | `c.terms.syllabus-g2-amount` (`c.terms.g2-signs`) | g2.13 | `G2-U5-L21` | 8 |
+| `G2-U5-L23` | Lesson | Read signs for touch and volume | Explain the markings in “Read signs for touch and volume” and apply them in a musical part. | `c.terms.syllabus-g2-touch` (`c.terms.g2-signs`) | g2.13 | `G2-U5-L22` | 5 |
+| `G2-U5-L24` | Lesson | Follow repeats, rests and octave signs | Explain the markings in “Follow repeats, rests and octave signs” and apply them in a musical part. | `c.terms.syllabus-g2-score-signs` (`c.terms.g2-signs`) | g2.13 | `G2-U5-L23` | 5 |
+| `G2-U5-P1` | Practice | Practice: Intervals and expression | Mixed independent practice of everything in this unit. | — | g2.12, g2.13, g1.21 | `G2-U5-L24` | 6 |
 | `G2-U5-R1` | Review | Grade review | Cumulative spaced review of the whole grade before the unit challenge and grade assessment. | — | g2.01, g2.03, g2.04, g2.02, g2.05, g2.08, g2.10, g2.11, g2.07, g2.06, g2.09, g2.12, g2.13, g1.21 | `G2-U5-P1` | 6 |
 | `G2-U5-C` | Unit challenge | Unit challenge: Intervals and expression | Show independently, without hints, what you can do from this unit. | — | see `a.g2-u5` | `G2-U5-R1` | 8 |
 
@@ -259,16 +264,16 @@ Compound time, demisemiquavers, extended ledger lines, octave transposition, key
 
 ### G3-U2 — Very short notes
 
-*Demisemiquavers and upbeats.* Demisemiquavers and their rests; optional upbeat starts. Book sections: G3 §4, G3 §5.
+*Demisemiquavers and upbeats.* Demisemiquavers and their rests, and recognising upbeat openings. Book sections: G3 §4, G3 §5.
 
-Refinements to the provisional unit map: Book §5 (upbeat starts) is an optional enrichment node: useful for reading music, not an explicit current outcome.
+Refinements to the provisional unit map: ABRSM lists the upbeat opening in Grade 3. The lesson teaches recognition and counting.
 
 | Node | Type | Title | Objective | Concepts (prerequisites) | Outcomes | Unlocks after | Min |
 |---|---|---|---|---|---|---|---:|
 | `G3-U2-L01` | Lesson | Demisemiquavers and their rests | Recognise the demisemiquaver and its rest and relate them to longer values. | `c.rhythm.demisemiquavers` (`c.rhythm.values-short`, `c.rhythm.rests`) | g3.03 | `G3-U1-R1` | 5 |
 | `G3-U2-L02` | Lesson | Beaming very short notes | Beam demisemiquavers within beats and arrange their rests. | `c.rhythm.demisemiquaver-grouping` (`c.rhythm.demisemiquavers`, `c.metre.compound-grouping-rests`) | g3.03, g3.02 | `G3-U2-L01` | 6 |
-| `G3-U2-E1` | Enrichment (optional) | Upbeat starts | Optional: understand music that begins before the first bar-line. | `c.metre.anacrusis` (`c.metre.bar-completion`, `c.metre.compound-signatures`) | — | `G3-U2-L01` | 5 |
-| `G3-U2-P1` | Practice | Practice: Very short notes | Mixed independent practice of everything in this unit. | — | g3.03, g3.02 | `G3-U2-L02` | 6 |
+| `G3-U2-E1` | Lesson | Upbeat starts | Recognise an upbeat before the first downbeat and count a complementary ending. | `c.metre.anacrusis` (`c.metre.bar-completion`, `c.metre.compound-signatures`) | g3.02 | `G3-U2-L01` | 5 |
+| `G3-U2-P1` | Practice | Practice: Very short notes | Mixed independent practice of everything in this unit. | — | g3.03, g3.02 | `G3-U2-L02`, `G3-U2-E1` | 6 |
 | `G3-U2-R1` | Review | Review: earlier units | Spaced review of earlier units in this grade, mixed with the new unit. | — | g3.01, g3.02 | `G3-U2-P1` | 6 |
 | `G3-U2-C` | Unit challenge | Unit challenge: Very short notes | Show independently, without hints, what you can do from this unit. | — | see `a.g3-u2` | `G3-U2-R1` | 8 |
 
@@ -318,7 +323,10 @@ Refinements to the provisional unit map: Melodic minor (book Grade 2 §§9, 11) 
 | `G3-U5-L09` | Lesson | Style and character | Learn four words of style: marziale, scherzando, brio and ritmico. | `c.terms.g3-style` (`c.terms.g3-feelings`) | g3.12 | `G3-U5-L08` | 6 |
 | `G3-U5-L10` | Lesson | Always, suddenly and in order | Learn six more words: sempre, subito, prima, seconda, volta and ad libitum. | `c.terms.g3-order` (`c.terms.g3-style`) | g3.12 | `G3-U5-L09` | 6 |
 | `G3-U5-L04` | Lesson | Looking closely at a melody (Grade 3) | Answer questions about an original melody in compound time. | `c.context.melody-g3` (`c.context.melody-g2`, `c.terms.g3`, `c.intervals.quality-major-minor`, `c.metre.compound-grouping-notes`) | g1.21 | `G3-U5-L10` | 8 |
-| `G3-U5-P1` | Practice | Practice: Naming intervals exactly | Mixed independent practice of everything in this unit. | — | g3.11, g3.12, g1.21 | `G3-U5-L04` | 6 |
+| `G3-U5-L20` | Lesson | Read different musical characters | Explain the markings in “Read different musical characters” and apply them in a musical part. | `c.terms.syllabus-g3-character` (`c.terms.g3`) | g3.12 | `G3-U5-L04` | 7 |
+| `G3-U5-L21` | Lesson | Read strong and light directions | Explain the markings in “Read strong and light directions” and apply them in a musical part. | `c.terms.syllabus-g3-energy` (`c.terms.g3`) | g3.12 | `G3-U5-L20` | 8 |
+| `G3-U5-L22` | Lesson | Read modifiers and instructions | Explain the markings in “Read modifiers and instructions” and apply them in a musical part. | `c.terms.syllabus-g3-modifiers` (`c.terms.g3`) | g3.12 | `G3-U5-L21` | 8 |
+| `G3-U5-P1` | Practice | Practice: Naming intervals exactly | Mixed independent practice of everything in this unit. | — | g3.11, g3.12, g1.21 | `G3-U5-L22` | 6 |
 | `G3-U5-R1` | Review | Grade review | Cumulative spaced review of the whole grade before the unit challenge and grade assessment. | — | g3.01, g3.02, g3.03, g3.04, g3.05, g3.08, g3.06, g3.07, g3.09, g3.10, g3.11, g3.12, g1.21 | `G3-U5-P1` | 6 |
 | `G3-U5-C` | Unit challenge | Unit challenge: Naming intervals exactly | Show independently, without hints, what you can do from this unit. | — | see `a.g3-u5` | `G3-U5-R1` | 8 |
 
@@ -403,7 +411,12 @@ Refinements to the provisional unit map: Alto-clef key signatures move to G4-U3 
 | `G4-U5-L04` | Lesson | Grade 4 Italian terms | Understand the Grade 4 Italian terms. | `c.terms.g4` (`c.terms.g3`) | g4.16 | `G4-U5-L03` | 6 |
 | `G4-U5-L06` | Lesson | Two more Grade 4 words | Learn two more Grade 4 words: veloce and voce. | `c.terms.g4-more` (`c.terms.g4`) | g4.16 | `G4-U5-L04`, `G3-U5-L10` | 6 |
 | `G4-U5-L05` | Lesson | Looking closely at a passage (Grade 4) | Answer questions about an original passage: chords, intervals, ornaments and instruments. | `c.context.passage-g4` (`c.context.melody-g3`, `c.chords.identify-in-passage`, `c.ornaments.signs`, `c.instruments.techniques`, `c.terms.g4`, `c.intervals.augmented-diminished`) | g4.18, g1.21 | `G4-U5-L06` | 9 |
-| `G4-U5-P1` | Practice | Practice: Ornaments and the orchestra | Mixed independent practice of everything in this unit. | — | g4.17, g4.18, g4.16, g1.21 | `G4-U5-L05` | 6 |
+| `G4-U5-L20` | Lesson | Read Italian style directions | Explain the markings in “Read Italian style directions” and apply them in a musical part. | `c.terms.syllabus-g4-style` (`c.terms.g4`) | g4.16 | `G4-U5-L05` | 7 |
+| `G4-U5-L21` | Lesson | Read pace, freedom and character | Explain the markings in “Read pace, freedom and character” and apply them in a musical part. | `c.terms.syllabus-g4-pace` (`c.terms.g4`) | g4.16 | `G4-U5-L20` | 6 |
+| `G4-U5-L22` | Lesson | Read French directions | Explain the markings in “Read French directions” and apply them in a musical part. | `c.terms.syllabus-g4-french` (`c.terms.g4`) | g4.16 | `G4-U5-L21` | 5 |
+| `G4-U5-L23` | Lesson | Read bowing and mute directions | Explain the markings in “Read bowing and mute directions” and apply them in a musical part. | `c.terms.syllabus-g4-strings` (`c.terms.g4`) | g4.16, g4.18 | `G4-U5-L22` | 9 |
+| `G4-U5-L24` | Lesson | Recognise ornament signs | Explain the markings in “Recognise ornament signs” and apply them in a musical part. | `c.terms.syllabus-g4-ornaments` (`c.terms.g4`) | g4.17 | `G4-U5-L23` | 6 |
+| `G4-U5-P1` | Practice | Practice: Ornaments and the orchestra | Mixed independent practice of everything in this unit. | — | g4.17, g4.18, g4.16, g1.21 | `G4-U5-L24` | 6 |
 | `G4-U5-R1` | Review | Grade review | Cumulative spaced review of the whole grade before the unit challenge and grade assessment. | — | g4.02, g4.03, g4.01, g4.04, g4.08, g4.09, g4.05, g4.06, g4.07, g4.10, g4.11, g4.12, g4.13, g4.14, g4.15, g4.17, g4.18, g4.16, g1.21 | `G4-U5-P1` | 6 |
 | `G4-U5-C` | Unit challenge | Unit challenge: Ornaments and the orchestra | Show independently, without hints, what you can do from this unit. | — | see `a.g4-u5` | `G4-U5-R1` | 8 |
 
@@ -496,7 +509,12 @@ Refinements to the provisional unit map: Book §13 (SATB short/open score transc
 | `G5-U5-L06` | Lesson | Grade 5 terms | Understand the Grade 5 terms, including German directions. | `c.terms.g5` (`c.terms.g4`) | g5.12 | `G5-U5-L05` | 7 |
 | `G5-U5-L07` | Lesson | Exploring a score | Answer general musical observation questions about an original short score. | `c.context.score-g5` (`c.context.passage-g4`, `c.cadences.chord-choice`, `c.ornaments.replace-with-sign`, `c.instruments.extended`, `c.voices.types`, `c.terms.g5`, `c.transposition.instrument`, `c.intervals.compound`) | g5.16, g1.21 | `G5-U5-L06` | 10 |
 | `G5-U5-E1` | Enrichment (optional) | Voices in short and open score | Optional: see how four voice parts are laid out on two staves or four. | `c.voices.satb-scores` (`c.voices.types`, `c.clefs.four-clefs`) | — | `G5-U5-L03` | 6 |
-| `G5-U5-P1` | Practice | Practice: The score in context | Mixed independent practice of everything in this unit. | — | g5.13, g5.14, g5.15, g5.12, g5.16, g1.21 | `G5-U5-L07` | 6 |
+| `G5-U5-L20` | Lesson | Read Italian expression directions | Explain the markings in “Read Italian expression directions” and apply them in a musical part. | `c.terms.syllabus-g5-expression` (`c.terms.g5`) | g5.12 | `G5-U5-L07` | 6 |
+| `G5-U5-L21` | Lesson | Read directions for time and sound | Explain the markings in “Read directions for time and sound” and apply them in a musical part. | `c.terms.syllabus-g5-sound` (`c.terms.g5`) | g5.12 | `G5-U5-L20` | 8 |
+| `G5-U5-L22` | Lesson | Read German directions | Explain the markings in “Read German directions” and apply them in a musical part. | `c.terms.syllabus-g5-german` (`c.terms.g5`) | g5.12 | `G5-U5-L21` | 6 |
+| `G5-U5-L23` | Lesson | Read piano signs and directions | Explain the markings in “Read piano signs and directions” and apply them in a musical part. | `c.terms.syllabus-g5-piano` (`c.terms.g5`) | g5.12 | `G5-U5-L22` | 7 |
+| `G5-U5-L24` | Lesson | Recognise written-out ornaments | Explain the markings in “Recognise written-out ornaments” and apply them in a musical part. | `c.terms.syllabus-g5-written-ornaments` (`c.terms.g5`) | g5.13 | `G5-U5-L23` | 5 |
+| `G5-U5-P1` | Practice | Practice: The score in context | Mixed independent practice of everything in this unit. | — | g5.13, g5.14, g5.15, g5.12, g5.16, g1.21 | `G5-U5-L24` | 6 |
 | `G5-U5-R1` | Review | Grade review | Cumulative spaced review of the whole grade before the unit challenge and grade assessment. | — | g5.01, g5.02, g5.03, g5.04, g5.05, g5.07, g5.08, g5.06, g5.09, g5.11, g5.10, g5.13, g5.14, g5.15, g5.12, g5.16, g1.21 | `G5-U5-P1` | 6 |
 | `G5-U5-C` | Unit challenge | Unit challenge: The score in context | Show independently, without hints, what you can do from this unit. | — | see `a.g5-u5` | `G5-U5-R1` | 8 |
 

@@ -14,7 +14,7 @@ const course = realCourse();
 
 describe("what Grade 2 and 3 score-reading questions actually ask", () => {
   for (const g of [2, 3]) {
-    it(`Grade ${g}: only the three skills named in the label, in 2/4, 3/4 or 4/4 and major keys`, () => {
+    it(`Grade ${g}: only the three skills named in the label, with grade-specific metres`, () => {
       const own = [...course.ix.templates.values()].filter((t) => t.grade === g && SCORE_READING_TEMPLATE.test(t.id));
       expect(own.map((t) => t.id)).toEqual([`t.g${g}.melody`]);
       const prompts = new Set<string>();
@@ -26,15 +26,19 @@ describe("what Grade 2 and 3 score-reading questions actually ask", () => {
         modes.add(music.parseKey(i.music!.key!).mode);
         if (i.answer.kind === "composite") for (const p of i.answer.parts) prompts.add(p.prompt);
       }
-      expect([...prompts].sort()).toEqual(["How many crotchet beats are in each bar?", "Name the note marked x.", "The melody is in a major key. Which one?"]);
-      expect([...sigs].sort()).toEqual(["2/4", "3/4", "4/4"]);
+      expect(prompts).toContain("Name the note marked x.");
+      expect(prompts).toContain("The melody is in a major key. Which one?");
+      expect([...prompts].filter((p) => p.startsWith("How many")).every((p) => p.endsWith("beats are in each full bar?"))).toBe(true);
+      expect(sigs).toContain("3/8");
       expect([...modes]).toEqual(["major"]);
-      // the label says exactly that, and says what is not covered
-      const label = SCORE_READING_SKILLS[g]!;
-      expect(label).toMatch(/crotchet beats in 2\/4, 3\/4 or 4\/4/);
-      expect(label).toMatch(/naming a note/);
-      expect(label).toMatch(/major key/);
-      expect(label).toMatch(/do not yet ask about/);
+      if (g === 3) {
+        expect(sigs).toContain("6/8");
+        expect(SCORE_READING_SKILLS[g]).toMatch(/simple or compound time/);
+      } else {
+        expect(sigs).toContain("2/2");
+        expect(SCORE_READING_SKILLS[g]).toMatch(/including bars with triplets/);
+      }
+      expect(SCORE_READING_SKILLS[g]).toMatch(/name a marked note/);
     });
   }
   it("Grades 1, 4 and 5 carry no such label", () => {

@@ -14,7 +14,7 @@
  */
 export const RUBRIC_VERSION = 2;
 /** Version of how a practice exam / placement check is composed from the curriculum (which outcomes, how many questions, how templates rotate). */
-export const BLUEPRINT_VERSION = 1;
+export const BLUEPRINT_VERSION = 2;
 
 export interface PrepConfig {
   rubricVersion: number;
@@ -53,7 +53,7 @@ export interface PrepConfig {
     window: number;
     /** Qualifying attempts needed before "Consistently secure" can be shown. */
     minAttemptsForOnTrack: number;
-    /** An outcome with this share of its independent questions right is "Right both times" (needs at least two). */
+    /** An outcome with this share of its independent questions right is strong on the sample (needs at least two). */
     outcomeMasteredRatio: number;
   };
   revision: {
@@ -105,10 +105,20 @@ export function gatesFromEnv(env: Record<string, string | undefined> = process.e
  * generators (docs/architecture/REVISION_PLACEMENT_EXAMS.md, "Grade 2 and 3 score reading"), the result says plainly what the section covered.
  * `prep-score-reading.test.ts` fails if the generators stop matching this text, so the label cannot drift from the questions.
  */
-export const SCORE_READING_SKILLS: Record<number, string> = {
+const LEGACY_SCORE_READING_SKILLS: Record<number, string> = {
   2: "In Grade 2 these questions check three earlier skills on a short melody: counting crotchet beats in 2/4, 3/4 or 4/4, naming a note, and naming a major key from its key signature. They do not yet ask about 2/2, 3/2, 3/8, minor keys, intervals or terms, so they say little about those.",
   3: "In Grade 3 these questions check three earlier skills on a short melody: counting crotchet beats in 2/4, 3/4 or 4/4, naming a note, and naming a major key from its key signature. They do not yet ask about compound time, minor keys, intervals or terms, so they say little about those.",
 };
+
+export const SCORE_READING_SKILLS: Record<number, string> = {
+  2: "Read a short melody in simple time, including bars with triplets. Count the beats, name a marked note and identify a major key from its signature.",
+  3: "Read a short melody in simple or compound time. Count the beats, name a marked note and identify a major key from its signature.",
+};
+
+export function scoreReadingSkills(grade: number, version: number): string | null {
+  return (version < 2 ? LEGACY_SCORE_READING_SKILLS : SCORE_READING_SKILLS)[grade] ?? null;
+}
+
 export const READINESS_GATED_NOTE =
   "An estimate of readiness is not shown yet. It will appear once a teacher has reviewed how it is worked out and the practice questions. Your score, the topics to revise and your mock results below are unaffected, and every answer you give is kept.";
 export const READINESS_NOTE =

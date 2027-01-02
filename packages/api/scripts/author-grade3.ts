@@ -145,7 +145,9 @@ const merge = (list: Binding[]): Binding[] => {
   return [...out.values()];
 };
 const units = ["G3-U1", "G3-U2", "G3-U3", "G3-U4", "G3-U5"];
-const lessonsOf = (u: string) => nodes.filter((n) => n.unitId === u && n.type === "lesson");
+// The syllabus lessons have their own recall pool instead of joining these fixed unit sessions.
+const lessonsOf = (u: string) => nodes.filter((n) => n.unitId === u && n.type === "lesson" &&
+  !n.exercises.some(({ templateId }) => templateId.startsWith("t.g3.syllabus-")));
 const keepMelodies = (nodes.find((n) => n.id === "G3-U5-R1")!.exercises as Binding[]).filter((b) => b.templateId === "t.g1.melody" || b.templateId === "t.g2.melody");
 units.forEach((u, k) => {
   for (const n of nodes.filter((x) => x.unitId === u)) {

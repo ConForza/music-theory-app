@@ -1,0 +1,1162 @@
+{
+  "schemaVersion": 1,
+  "id": "lc.G2-U5-L24",
+  "lessonId": "G2-U5-L24",
+  "contentVersion": 1,
+  "locale": "en-GB",
+  "objective": {
+    "statement": "Explain the markings in “Follow repeats, rests and octave signs” and apply them in a musical part.",
+    "successCriteria": [
+      "I can recognise each marking as it is printed.",
+      "I can explain its meaning in my own words.",
+      "I can use the marking to decide what the player should do."
+    ]
+  },
+  "explanation": [
+    {
+      "kind": "text",
+      "text": "dal segno / D.S. means return to the segno sign. 8va means sound the marked notes an octave higher when printed above the stave. alla breve means count two minim beats in each bar."
+    },
+    {
+      "kind": "text",
+      "text": "multiple-bar rest means rest for the number of complete bars printed above the rest. volta brackets means use the numbered endings on the corresponding passes through the repeat."
+    },
+    {
+      "kind": "notation",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "The marking 8va and a dashed line span the notes above the stave.",
+        "referenceMark": "octave-up",
+        "octaveShift": 1
+      },
+      "caption": "8va means sound the marked notes an octave higher when printed above the stave."
+    },
+    {
+      "kind": "notation",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "2/2",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "minim",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "minim",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A C crossed by a vertical stroke appears where the time signature goes.",
+        "referenceMark": "cut-time"
+      },
+      "caption": "alla breve means count two minim beats in each bar."
+    },
+    {
+      "kind": "notation",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "rest",
+                "duration": {
+                  "value": "semibreve",
+                  "dots": 0
+                },
+                "wholeBar": true
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A thick horizontal line has a short vertical stroke at each end and the number 4 above it.",
+        "referenceMark": "multiple-rest"
+      },
+      "caption": "multiple-bar rest means rest for the number of complete bars printed above the rest."
+    },
+    {
+      "kind": "notation",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "semibreve",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "repeat-end"
+          },
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "semibreve",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A bracket labelled 1. spans a bar ending with repeat dots. The next bar has a bracket labelled 2.",
+        "referenceMark": "volta"
+      },
+      "caption": "volta brackets means use the numbered endings on the corresponding passes through the repeat."
+    },
+    {
+      "kind": "tip",
+      "text": "Read the whole marking, then say which action changes. Look at where the marking starts and stops in the part."
+    }
+  ],
+  "demonstration": {
+    "widget": "staff",
+    "music": {
+      "presentation": "stave",
+      "playback": "none",
+      "clef": "treble",
+      "timeSignature": "4/4",
+      "showKeySignature": false,
+      "measures": [
+        {
+          "events": [
+            {
+              "kind": "note",
+              "pitch": "A4",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            },
+            {
+              "kind": "note",
+              "pitch": "B4",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            },
+            {
+              "kind": "note",
+              "pitch": "C5",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            },
+            {
+              "kind": "note",
+              "pitch": "A4",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            }
+          ],
+          "barline": "final"
+        }
+      ],
+      "textAlternative": "The marking 8va and a dashed line span the notes above the stave.",
+      "referenceMark": "octave-up",
+      "octaveShift": 1
+    },
+    "steps": [
+      "Find the printed direction or sign.",
+      "8va means sound the marked notes an octave higher when printed above the stave.",
+      "Say what the player changes, and locate the notes affected."
+    ],
+    "audio": {
+      "playback": "none",
+      "optional": true
+    },
+    "textAlternative": "The marking 8va and a dashed line span the notes above the stave."
+  },
+  "guided": [
+    {
+      "id": "i.g2-u5-l24.guided-1-1",
+      "templateId": "t.g2.syllabus-score-signs",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "learning",
+      "prompt": "Apply the rule you just learned. The player sees “dal segno” in this part. What should they do?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "D5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "The direction “dal segno” is printed above the stave, and a slanted S with a diagonal line and two dots marks the return point.",
+        "tempoText": "dal segno",
+        "referenceMark": "segno"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "return to the segno sign"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "dal segno: return to the segno sign.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "dal segno: return to the segno sign."
+      }
+    },
+    {
+      "id": "i.g2-u5-l24.guided-2-1",
+      "templateId": "t.g2.syllabus-score-signs",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "learning",
+      "prompt": "Apply the rule you just learned. What does the marking in this part tell the player?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "D5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "The marking 8va and a dashed line span the notes above the stave.",
+        "referenceMark": "octave-up",
+        "octaveShift": 1
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "sound the marked notes an octave higher when printed above the stave"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Check where the mark appears and which notes or bars it applies to."
+      ],
+      "feedback": {
+        "correct": "8va: sound the marked notes an octave higher when printed above the stave.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "8va: sound the marked notes an octave higher when printed above the stave."
+      }
+    },
+    {
+      "id": "i.g2-u5-l24.guided-3-1",
+      "templateId": "t.g2.syllabus-score-signs",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "learning",
+      "prompt": "Apply the rule you just learned. What does the marking in this part tell the player?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "2/2",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "minim",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "minim",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A C crossed by a vertical stroke appears where the time signature goes.",
+        "referenceMark": "cut-time"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "count two minim beats in each bar"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Check where the mark appears and which notes or bars it applies to."
+      ],
+      "feedback": {
+        "correct": "alla breve: count two minim beats in each bar.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "alla breve: count two minim beats in each bar."
+      }
+    }
+  ],
+  "independent": [
+    {
+      "id": "i.g2-u5-l24.recall-1-1",
+      "templateId": "t.g2.syllabus-score-signs",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “dal segno” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "The direction “dal segno” is printed above the stave, and a slanted S with a diagonal line and two dots marks the return point.",
+        "tempoText": "dal segno",
+        "referenceMark": "segno"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "label": "return to the segno sign"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "dal segno: return to the segno sign.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "dal segno: return to the segno sign."
+      }
+    },
+    {
+      "id": "i.g2-u5-l24.recall-1-2",
+      "templateId": "t.g2.syllabus-score-signs",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “D.S.” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "The direction “D.S.” is printed above the stave, and a slanted S with a diagonal line and two dots marks the return point.",
+        "tempoText": "D.S.",
+        "referenceMark": "segno"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "return to the segno sign"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "D.S.: return to the segno sign.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "D.S.: return to the segno sign."
+      }
+    },
+    {
+      "id": "i.g2-u5-l24.recall-2-1",
+      "templateId": "t.g2.syllabus-score-signs",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "What does the marking in this part tell the player?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "The marking 8va and a dashed line span the notes above the stave.",
+        "referenceMark": "octave-up",
+        "octaveShift": 1
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "sound the marked notes an octave higher when printed above the stave"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Check where the mark appears and which notes or bars it applies to."
+      ],
+      "feedback": {
+        "correct": "8va: sound the marked notes an octave higher when printed above the stave.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "8va: sound the marked notes an octave higher when printed above the stave."
+      }
+    },
+    {
+      "id": "i.g2-u5-l24.recall-3-1",
+      "templateId": "t.g2.syllabus-score-signs",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "What does the marking in this part tell the player?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "2/2",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "minim",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "minim",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A C crossed by a vertical stroke appears where the time signature goes.",
+        "referenceMark": "cut-time"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "count two minim beats in each bar"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Check where the mark appears and which notes or bars it applies to."
+      ],
+      "feedback": {
+        "correct": "alla breve: count two minim beats in each bar.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "alla breve: count two minim beats in each bar."
+      }
+    },
+    {
+      "id": "i.g2-u5-l24.recall-4-1",
+      "templateId": "t.g2.syllabus-score-signs",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "What does the marking in this part tell the player?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "rest",
+                "duration": {
+                  "value": "semibreve",
+                  "dots": 0
+                },
+                "wholeBar": true
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A thick horizontal line has a short vertical stroke at each end and the number 4 above it.",
+        "referenceMark": "multiple-rest"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "rest for the number of complete bars printed above the rest"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Check where the mark appears and which notes or bars it applies to."
+      ],
+      "feedback": {
+        "correct": "multiple-bar rest: rest for the number of complete bars printed above the rest.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "multiple-bar rest: rest for the number of complete bars printed above the rest."
+      }
+    },
+    {
+      "id": "i.g2-u5-l24.recall-5-1",
+      "templateId": "t.g2.syllabus-score-signs",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "What does the marking in this part tell the player?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "semibreve",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "repeat-end"
+          },
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "semibreve",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A bracket labelled 1. spans a bar ending with repeat dots. The next bar has a bracket labelled 2.",
+        "referenceMark": "volta"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "label": "use the numbered endings on the corresponding passes through the repeat"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Check where the mark appears and which notes or bars it applies to."
+      ],
+      "feedback": {
+        "correct": "volta brackets: use the numbered endings on the corresponding passes through the repeat.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "volta brackets: use the numbered endings on the corresponding passes through the repeat."
+      }
+    }
+  ],
+  "recap": [
+    "Locate the complete marking, including any abbreviation.",
+    "Explain its effect before choosing an answer.",
+    "Use the same reading steps when the marking reappears in Review."
+  ],
+  "spacedReview": [
+    {
+      "templateId": "t.g2.syllabus-score-signs",
+      "afterDays": 1
+    },
+    {
+      "templateId": "t.g2.syllabus-score-signs-recall",
+      "afterDays": 4
+    },
+    {
+      "templateId": "t.g2.syllabus-score-signs",
+      "afterDays": 10
+    }
+  ],
+  "mastery": {
+    "conceptIds": [
+      "c.terms.syllabus-g2-score-signs"
+    ],
+    "countsAsEvidence": "independent-steps-only",
+    "completion": "Complete the independent questions to finish this lesson."
+  },
+  "provenance": {
+    "authoredBy": "Music Theory Path editorial work",
+    "originality": "original",
+    "bookSectionIds": [],
+    "outcomeIds": [
+      "abrsm2020.g2.13"
+    ],
+    "notes": "Original definitions, examples and retrieval questions for ABRSM Music Theory Qualification Specification (April 2023), printed pages 17–18. Individual entries await teacher approval."
+  }
+}

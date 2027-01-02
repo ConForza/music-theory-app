@@ -26,7 +26,7 @@ export function ExamHub() {
       <section aria-labelledby="exams-h" className="exam-hub">
         <p className="eyebrow">Practice examinations</p>
         <h2 id="exams-h" className="h1">Test yourself, grade by grade</h2>
-        <p className="lede-small">Examinations: test yourself across a whole grade. A full paper for each grade, made fresh every time from the whole syllabus. Use practice mode to learn from every question, or a mock examination to see what you can do on your own. These are our own practice assessments: not ABRSM papers, marks or results.</p>
+        <p className="lede-small">Try selected skills from each grade with fresh questions. Use practice mode for feedback or take a mock on your own. These papers sample the course and do not predict your ABRSM result.</p>
         <ul className="exam-grid">
           {data.grades.map((g) => (
             <li key={g.grade} className="card exam-card" data-grade={g.grade} data-testid={`exam-${g.grade}`}>
@@ -108,7 +108,7 @@ export function ExamSetup() {
       <header className="page-head">
         <p className="eyebrow">Practice examination</p>
         <h1>Grade {grade}</h1>
-        <p className="lede-small">{card.questions} questions covering all {card.outcomes} syllabus outcomes of this grade, plus questions that read several ideas from one piece of music. Every paper is different. {card.gradeAssessmentPassed ? "" : "You do not have to finish the grade first."}</p>
+        <p className="lede-small">{card.questions} questions sample {card.outcomes} outcomes and include score reading. Higher grades revisit selected skills from earlier grades. Each question earns one mark when all its parts are right. {card.gradeAssessmentPassed ? "" : "You do not have to finish the grade first."}</p>
       </header>
       <fieldset className="segmented">
         <legend>How would you like to take it?</legend>

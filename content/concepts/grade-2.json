@@ -518,6 +518,91 @@
       "outcomeIds": [
         "abrsm2020.g2.13"
       ]
+    },
+    {
+      "id": "c.terms.syllabus-g2-linking",
+      "grade": 2,
+      "domain": "terms",
+      "title": "Read Italian directions",
+      "summary": "Explain the markings in “Read Italian directions” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g2-signs"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g2-tempo",
+      "grade": 2,
+      "domain": "terms",
+      "title": "Speed and movement",
+      "summary": "Explain the markings in “Speed and movement” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g2-signs"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g2-amount",
+      "grade": 2,
+      "domain": "terms",
+      "title": "Read changes of pace",
+      "summary": "Explain the markings in “Read changes of pace” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g2-signs"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g2-touch",
+      "grade": 2,
+      "domain": "terms",
+      "title": "Read signs for touch and volume",
+      "summary": "Explain the markings in “Read signs for touch and volume” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g2-signs"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g2-score-signs",
+      "grade": 2,
+      "domain": "terms",
+      "title": "Follow repeats, rests and octave signs",
+      "summary": "Explain the markings in “Follow repeats, rests and octave signs” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g2-signs"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ]
     }
   ]
 }

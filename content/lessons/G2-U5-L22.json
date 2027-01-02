@@ -1,0 +1,1637 @@
+{
+  "schemaVersion": 1,
+  "id": "lc.G2-U5-L22",
+  "lessonId": "G2-U5-L22",
+  "contentVersion": 1,
+  "locale": "en-GB",
+  "objective": {
+    "statement": "Explain the markings in “Read changes of pace” and apply them in a musical part.",
+    "successCriteria": [
+      "I can recognise each marking as it is printed.",
+      "I can explain its meaning in my own words.",
+      "I can use the marking to decide what the player should do."
+    ]
+  },
+  "explanation": [
+    {
+      "kind": "text",
+      "text": "meno means less. meno mosso means with less movement, usually a little slower. molto means very or much. non troppo means not too much. più means more."
+    },
+    {
+      "kind": "text",
+      "text": "più mosso means with more movement, usually a little faster. poco means a little. poco a poco means little by little. ritenuto / riten. / rit. means hold back the speed. Rit. can abbreviate ritenuto or ritardando. Both involve holding the speed back, but context tells you whether a held-back tempo or a gradual slowing is intended."
+    },
+    {
+      "kind": "notation",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “meno” above the stave.",
+        "tempoText": "meno"
+      },
+      "caption": "meno means less."
+    },
+    {
+      "kind": "tip",
+      "text": "Read the whole marking, then say which action changes. Look at where the marking starts and stops in the part."
+    }
+  ],
+  "demonstration": {
+    "widget": "staff",
+    "music": {
+      "presentation": "stave",
+      "playback": "none",
+      "clef": "treble",
+      "timeSignature": "4/4",
+      "showKeySignature": false,
+      "measures": [
+        {
+          "events": [
+            {
+              "kind": "note",
+              "pitch": "A4",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            },
+            {
+              "kind": "note",
+              "pitch": "B4",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            },
+            {
+              "kind": "note",
+              "pitch": "C5",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            },
+            {
+              "kind": "note",
+              "pitch": "A4",
+              "duration": {
+                "value": "crotchet",
+                "dots": 0
+              }
+            }
+          ],
+          "barline": "final"
+        }
+      ],
+      "textAlternative": "A short part with the printed direction “meno” above the stave.",
+      "tempoText": "meno"
+    },
+    "steps": [
+      "Find the printed direction or sign.",
+      "meno means less.",
+      "Say what the player changes, and locate the notes affected."
+    ],
+    "audio": {
+      "playback": "none",
+      "optional": true
+    },
+    "textAlternative": "A short part with the printed direction “meno” above the stave."
+  },
+  "guided": [
+    {
+      "id": "i.g2-u5-l22.guided-1-1",
+      "templateId": "t.g2.syllabus-amount",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "learning",
+      "prompt": "Apply the rule you just learned. In “meno mosso”, what does “meno” mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "D5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “meno mosso” above the stave.",
+        "tempoText": "meno mosso"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "with"
+          },
+          {
+            "id": "other-2",
+            "label": "and"
+          },
+          {
+            "id": "other-3",
+            "label": "but"
+          },
+          {
+            "id": "correct",
+            "label": "less"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "meno: less.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "meno: less."
+      }
+    },
+    {
+      "id": "i.g2-u5-l22.guided-2-1",
+      "templateId": "t.g2.syllabus-amount",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "learning",
+      "prompt": "Apply the rule you just learned. The player sees “meno mosso” in this part. What should they do?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "D5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “meno mosso” above the stave.",
+        "tempoText": "meno mosso"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "with less movement, usually a little slower"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "meno mosso: with less movement, usually a little slower.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "meno mosso: with less movement, usually a little slower."
+      }
+    },
+    {
+      "id": "i.g2-u5-l22.guided-3-1",
+      "templateId": "t.g2.syllabus-amount",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "learning",
+      "prompt": "Apply the rule you just learned. The player sees “molto” in this part. What should they do?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "D5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “molto” above the stave.",
+        "tempoText": "molto"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "very or much"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "molto: very or much.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "molto: very or much."
+      }
+    }
+  ],
+  "independent": [
+    {
+      "id": "i.g2-u5-l22.recall-1-1",
+      "templateId": "t.g2.syllabus-amount",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "In “meno mosso”, what does “meno” mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “meno mosso” above the stave.",
+        "tempoText": "meno mosso"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "label": "less"
+          },
+          {
+            "id": "other-1",
+            "label": "with"
+          },
+          {
+            "id": "other-2",
+            "label": "and"
+          },
+          {
+            "id": "other-3",
+            "label": "but"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "meno: less.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "meno: less."
+      }
+    },
+    {
+      "id": "i.g2-u5-l22.recall-2-1",
+      "templateId": "t.g2.syllabus-amount",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “meno mosso” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “meno mosso” above the stave.",
+        "tempoText": "meno mosso"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "with less movement, usually a little slower"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "meno mosso: with less movement, usually a little slower.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "meno mosso: with less movement, usually a little slower."
+      }
+    },
+    {
+      "id": "i.g2-u5-l22.recall-3-1",
+      "templateId": "t.g2.syllabus-amount",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “molto” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “molto” above the stave.",
+        "tempoText": "molto"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "very or much"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "molto: very or much.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "molto: very or much."
+      }
+    },
+    {
+      "id": "i.g2-u5-l22.recall-4-1",
+      "templateId": "t.g2.syllabus-amount",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “non troppo” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “non troppo” above the stave.",
+        "tempoText": "non troppo"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "not too much"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "non troppo: not too much.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "non troppo: not too much."
+      }
+    },
+    {
+      "id": "i.g2-u5-l22.recall-5-1",
+      "templateId": "t.g2.syllabus-amount",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "In “più mosso”, what does “più” mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “più mosso” above the stave.",
+        "tempoText": "più mosso"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "label": "more"
+          },
+          {
+            "id": "other-1",
+            "label": "with"
+          },
+          {
+            "id": "other-2",
+            "label": "and"
+          },
+          {
+            "id": "other-3",
+            "label": "but"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "più: more.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "più: more."
+      }
+    },
+    {
+      "id": "i.g2-u5-l22.recall-6-1",
+      "templateId": "t.g2.syllabus-amount",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “più mosso” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “più mosso” above the stave.",
+        "tempoText": "più mosso"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "with more movement, usually a little faster"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "più mosso: with more movement, usually a little faster.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "più mosso: with more movement, usually a little faster."
+      }
+    },
+    {
+      "id": "i.g2-u5-l22.recall-7-1",
+      "templateId": "t.g2.syllabus-amount",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “poco” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “poco” above the stave.",
+        "tempoText": "poco"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "a little"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "poco: a little.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "poco: a little."
+      }
+    },
+    {
+      "id": "i.g2-u5-l22.recall-8-1",
+      "templateId": "t.g2.syllabus-amount",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “poco a poco” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “poco a poco” above the stave.",
+        "tempoText": "poco a poco"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "little by little"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "poco a poco: little by little.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "poco a poco: little by little."
+      }
+    },
+    {
+      "id": "i.g2-u5-l22.recall-9-1",
+      "templateId": "t.g2.syllabus-amount",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “ritenuto” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “ritenuto” above the stave.",
+        "tempoText": "ritenuto"
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "label": "hold back the speed"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "ritenuto: hold back the speed. Rit. can abbreviate ritenuto or ritardando. Both involve holding the speed back, but context tells you whether a held-back tempo or a gradual slowing is intended.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "ritenuto: hold back the speed. Rit. can abbreviate ritenuto or ritardando. Both involve holding the speed back, but context tells you whether a held-back tempo or a gradual slowing is intended."
+      }
+    },
+    {
+      "id": "i.g2-u5-l22.recall-9-2",
+      "templateId": "t.g2.syllabus-amount",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “riten.” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “riten.” above the stave.",
+        "tempoText": "riten."
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          },
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "hold back the speed"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "riten.: hold back the speed. Rit. can abbreviate ritenuto or ritardando. Both involve holding the speed back, but context tells you whether a held-back tempo or a gradual slowing is intended.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "riten.: hold back the speed. Rit. can abbreviate ritenuto or ritardando. Both involve holding the speed back, but context tells you whether a held-back tempo or a gradual slowing is intended."
+      }
+    },
+    {
+      "id": "i.g2-u5-l22.recall-9-3",
+      "templateId": "t.g2.syllabus-amount",
+      "templateVersion": 1,
+      "seed": null,
+      "evidence": "independent",
+      "prompt": "Read “rit.” in this part. What does it mean?",
+      "music": {
+        "presentation": "stave",
+        "playback": "none",
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "showKeySignature": false,
+        "measures": [
+          {
+            "events": [
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "B4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "C5",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "pitch": "A4",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              }
+            ],
+            "barline": "final"
+          }
+        ],
+        "textAlternative": "A short part with the printed direction “rit.” above the stave.",
+        "tempoText": "rit."
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "id": "other-2",
+            "label": "change to a different clef"
+          },
+          {
+            "id": "other-3",
+            "label": "transpose the whole part a tone lower"
+          },
+          {
+            "id": "correct",
+            "label": "hold back the speed"
+          },
+          {
+            "id": "other-1",
+            "label": "use a different fingering for the same notes"
+          }
+        ],
+        "correctOptionIds": [
+          "correct"
+        ],
+        "diagnoses": {
+          "other-1": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-2": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          },
+          "other-3": {
+            "category": "wrong-category",
+            "reason": "Look at the sign and where it appears, then decide which action it changes."
+          }
+        }
+      },
+      "hints": [
+        "Think about what the player would change when following the direction."
+      ],
+      "feedback": {
+        "correct": "rit.: hold back the speed. Rit. can abbreviate ritenuto or ritardando. Both involve holding the speed back, but context tells you whether a held-back tempo or a gradual slowing is intended.",
+        "mistakes": {
+          "wrong-category": "Look again at the type of marking and what it changes."
+        },
+        "fallback": "rit.: hold back the speed. Rit. can abbreviate ritenuto or ritardando. Both involve holding the speed back, but context tells you whether a held-back tempo or a gradual slowing is intended."
+      }
+    }
+  ],
+  "recap": [
+    "Locate the complete marking, including any abbreviation.",
+    "Explain its effect before choosing an answer.",
+    "Use the same reading steps when the marking reappears in Review."
+  ],
+  "spacedReview": [
+    {
+      "templateId": "t.g2.syllabus-amount",
+      "afterDays": 1
+    },
+    {
+      "templateId": "t.g2.syllabus-amount-recall",
+      "afterDays": 4
+    },
+    {
+      "templateId": "t.g2.syllabus-amount",
+      "afterDays": 10
+    }
+  ],
+  "mastery": {
+    "conceptIds": [
+      "c.terms.syllabus-g2-amount"
+    ],
+    "countsAsEvidence": "independent-steps-only",
+    "completion": "Complete the independent questions to finish this lesson."
+  },
+  "provenance": {
+    "authoredBy": "Music Theory Path editorial work",
+    "originality": "original",
+    "bookSectionIds": [],
+    "outcomeIds": [
+      "abrsm2020.g2.13"
+    ],
+    "notes": "Original definitions, examples and retrieval questions for ABRSM Music Theory Qualification Specification (April 2023), printed pages 17–18. Individual entries await teacher approval."
+  }
+}

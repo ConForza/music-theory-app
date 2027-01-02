@@ -51,7 +51,7 @@
       "kind": "unit_challenge",
       "grade": 3,
       "unitId": "G3-U2",
-      "version": 2,
+      "version": 3,
       "title": "Unit challenge: Demisemiquavers and upbeats",
       "hintsAllowed": false,
       "evidence": "independent",
@@ -83,7 +83,8 @@
             "t.g3.compound-rest-judge",
             "t.g3.compound-rest-write",
             "t.g3.demisemi-judge",
-            "t.g3.demisemi-regroup"
+            "t.g3.demisemi-regroup",
+            "t.g3.upbeat-facts"
           ],
           "itemCount": 3
         }
@@ -279,7 +280,7 @@
       "kind": "grade_assessment",
       "grade": 3,
       "unitId": null,
-      "version": 3,
+      "version": 4,
       "title": "Grade 3 practice assessment",
       "hintsAllowed": false,
       "evidence": "independent",
@@ -312,7 +313,8 @@
             "t.g3.compound-rest-judge",
             "t.g3.compound-rest-write",
             "t.g3.demisemi-judge",
-            "t.g3.demisemi-regroup"
+            "t.g3.demisemi-regroup",
+            "t.g3.upbeat-facts"
           ],
           "itemCount": 2
         },

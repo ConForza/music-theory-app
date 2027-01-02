@@ -2631,7 +2631,7 @@
       ],
       "optional": false,
       "estimatedMinutes": 6,
-      "contentVersion": 1,
+      "contentVersion": 2,
       "contentStatus": "draft",
       "bookSectionIds": [
         "fs.g4.s08"
@@ -2703,7 +2703,7 @@
       ],
       "optional": false,
       "estimatedMinutes": 8,
-      "contentVersion": 1,
+      "contentVersion": 2,
       "contentStatus": "draft",
       "bookSectionIds": [
         "fs.g4.s12"
@@ -4384,7 +4384,7 @@
       ],
       "optional": false,
       "estimatedMinutes": 7,
-      "contentVersion": 1,
+      "contentVersion": 2,
       "contentStatus": "draft",
       "bookSectionIds": [
         "fs.g4.s11"
@@ -6031,7 +6031,7 @@
       ],
       "optional": false,
       "estimatedMinutes": 6,
-      "contentVersion": 1,
+      "contentVersion": 2,
       "contentStatus": "draft",
       "bookSectionIds": [
         "fs.g4.s15"
@@ -6185,6 +6185,187 @@
         "fs.g4.s15"
       ],
       "contentRef": "lessons/G4-U5-L05.json"
+    },
+    {
+      "id": "G4-U5-L20",
+      "unitId": "G4-U5",
+      "type": "lesson",
+      "title": "Read Italian style directions",
+      "objective": "Explain the markings in “Read Italian style directions” and apply them in a musical part.",
+      "conceptIds": [
+        "c.terms.syllabus-g4-style"
+      ],
+      "outcomeIds": [
+        "abrsm2020.g4.16"
+      ],
+      "reviewOutcomeIds": [],
+      "exercises": [
+        {
+          "templateId": "t.g4.syllabus-style",
+          "conceptIds": [
+            "c.terms.syllabus-g4-style"
+          ],
+          "scope": {}
+        },
+        {
+          "templateId": "t.g4.syllabus-style-recall",
+          "conceptIds": [
+            "c.terms.syllabus-g4-style"
+          ],
+          "scope": {}
+        }
+      ],
+      "optional": false,
+      "estimatedMinutes": 7,
+      "contentVersion": 1,
+      "contentStatus": "draft",
+      "contentRef": "lessons/G4-U5-L20.json",
+      "bookSectionIds": []
+    },
+    {
+      "id": "G4-U5-L21",
+      "unitId": "G4-U5",
+      "type": "lesson",
+      "title": "Read pace, freedom and character",
+      "objective": "Explain the markings in “Read pace, freedom and character” and apply them in a musical part.",
+      "conceptIds": [
+        "c.terms.syllabus-g4-pace"
+      ],
+      "outcomeIds": [
+        "abrsm2020.g4.16"
+      ],
+      "reviewOutcomeIds": [],
+      "exercises": [
+        {
+          "templateId": "t.g4.syllabus-pace",
+          "conceptIds": [
+            "c.terms.syllabus-g4-pace"
+          ],
+          "scope": {}
+        },
+        {
+          "templateId": "t.g4.syllabus-pace-recall",
+          "conceptIds": [
+            "c.terms.syllabus-g4-pace"
+          ],
+          "scope": {}
+        }
+      ],
+      "optional": false,
+      "estimatedMinutes": 6,
+      "contentVersion": 1,
+      "contentStatus": "draft",
+      "contentRef": "lessons/G4-U5-L21.json",
+      "bookSectionIds": []
+    },
+    {
+      "id": "G4-U5-L22",
+      "unitId": "G4-U5",
+      "type": "lesson",
+      "title": "Read French directions",
+      "objective": "Explain the markings in “Read French directions” and apply them in a musical part.",
+      "conceptIds": [
+        "c.terms.syllabus-g4-french"
+      ],
+      "outcomeIds": [
+        "abrsm2020.g4.16"
+      ],
+      "reviewOutcomeIds": [],
+      "exercises": [
+        {
+          "templateId": "t.g4.syllabus-french",
+          "conceptIds": [
+            "c.terms.syllabus-g4-french"
+          ],
+          "scope": {}
+        },
+        {
+          "templateId": "t.g4.syllabus-french-recall",
+          "conceptIds": [
+            "c.terms.syllabus-g4-french"
+          ],
+          "scope": {}
+        }
+      ],
+      "optional": false,
+      "estimatedMinutes": 5,
+      "contentVersion": 1,
+      "contentStatus": "draft",
+      "contentRef": "lessons/G4-U5-L22.json",
+      "bookSectionIds": []
+    },
+    {
+      "id": "G4-U5-L23",
+      "unitId": "G4-U5",
+      "type": "lesson",
+      "title": "Read bowing and mute directions",
+      "objective": "Explain the markings in “Read bowing and mute directions” and apply them in a musical part.",
+      "conceptIds": [
+        "c.terms.syllabus-g4-strings"
+      ],
+      "outcomeIds": [
+        "abrsm2020.g4.16",
+        "abrsm2020.g4.18"
+      ],
+      "reviewOutcomeIds": [],
+      "exercises": [
+        {
+          "templateId": "t.g4.syllabus-strings",
+          "conceptIds": [
+            "c.terms.syllabus-g4-strings"
+          ],
+          "scope": {}
+        },
+        {
+          "templateId": "t.g4.syllabus-strings-recall",
+          "conceptIds": [
+            "c.terms.syllabus-g4-strings"
+          ],
+          "scope": {}
+        }
+      ],
+      "optional": false,
+      "estimatedMinutes": 9,
+      "contentVersion": 1,
+      "contentStatus": "draft",
+      "contentRef": "lessons/G4-U5-L23.json",
+      "bookSectionIds": []
+    },
+    {
+      "id": "G4-U5-L24",
+      "unitId": "G4-U5",
+      "type": "lesson",
+      "title": "Recognise ornament signs",
+      "objective": "Explain the markings in “Recognise ornament signs” and apply them in a musical part.",
+      "conceptIds": [
+        "c.terms.syllabus-g4-ornaments"
+      ],
+      "outcomeIds": [
+        "abrsm2020.g4.17"
+      ],
+      "reviewOutcomeIds": [],
+      "exercises": [
+        {
+          "templateId": "t.g4.syllabus-ornaments",
+          "conceptIds": [
+            "c.terms.syllabus-g4-ornaments"
+          ],
+          "scope": {}
+        },
+        {
+          "templateId": "t.g4.syllabus-ornaments-recall",
+          "conceptIds": [
+            "c.terms.syllabus-g4-ornaments"
+          ],
+          "scope": {}
+        }
+      ],
+      "optional": false,
+      "estimatedMinutes": 6,
+      "contentVersion": 1,
+      "contentStatus": "draft",
+      "contentRef": "lessons/G4-U5-L24.json",
+      "bookSectionIds": []
     },
     {
       "id": "G4-U5-P1",

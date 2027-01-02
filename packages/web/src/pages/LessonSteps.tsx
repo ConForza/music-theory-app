@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { api, ApiFailure, type AnswerResponse, type AttemptResult, type CompletionSummary, type LearnerItem, type LearnerLesson } from "../api/client";
+import { ApiFailure, type AnswerResponse, type AttemptResult, type CompletionSummary, type LearnerItem, type LearnerLesson } from "../api/client";
 import { Icon } from "../components/Icon";
 import { RewardPanel } from "../components/Engagement";
 import { Keyboard } from "../components/Keyboard";
@@ -51,7 +51,7 @@ export function Teach({ lesson, onNext }: { lesson: LearnerLesson; onNext: () =>
           {lesson.explanation.map((b, i) =>
             b.kind === "notation" ? (
               <figure key={i} className="teach-notation">
-                <MusicView fragment={b.music} />
+                <MusicView fragment={b.music} concertPitchOffset={b.concertPitchOffset} />
                 <figcaption>{b.caption}</figcaption>
               </figure>
             ) : (
@@ -69,7 +69,7 @@ export function Teach({ lesson, onNext }: { lesson: LearnerLesson; onNext: () =>
 }
 
 /** Notation (or a keyboard picture) with optional sound: tap a note to hear it, or play the whole example in time. */
-export function MusicView({ fragment, marks, size, labels = "names" }: { fragment: NotationFragment; marks?: Array<{ index: number; ok: boolean }>; size?: "normal" | "compact" | "large"; labels?: "names" | "positions" | "neutral" }) {
+export function MusicView({ fragment, marks, size, labels = "names", concertPitchOffset }: { fragment: NotationFragment; concertPitchOffset?: number; marks?: Array<{ index: number; ok: boolean }>; size?: "normal" | "compact" | "large"; labels?: "names" | "positions" | "neutral" }) {
   const [lit, setLit] = useState<string[]>([]);
   useEffect(() => () => stopAll(), []);
   if (fragment.presentation === "keyboard") {
@@ -84,17 +84,24 @@ export function MusicView({ fragment, marks, size, labels = "names" }: { fragmen
       </figure>
     );
   }
-  const play = () => playTimed(playbackEvents(fragment), (id) => setLit(id ? [id] : []));
+  if (fragment.playback === "none") return <Notation fragment={fragment} marks={marks} size={size} labels={labels} />;
+  const play = (offset: number) => playTimed(playbackEvents(fragment, 84, offset), (id) => setLit(id ? [id] : []));
   return (
     <div className="music-view">
       <Notation fragment={fragment} highlight={lit} marks={marks} size={size} labels={labels} onActivate={(ev) => { stopAll(); ev.pitches.forEach((p) => playPitch(p, 0.9, 0, 12 * (fragment.octaveShift ?? 0))); setLit([ev.id]); window.setTimeout(() => setLit([]), 600); }} />
-      <button type="button" className="btn btn-ghost btn-small listen" onClick={play}><Icon name="speaker" size={18} /> Listen</button>
+      <div className="row">
+        <button type="button" className="btn btn-ghost btn-small listen" onClick={() => play(0)}><Icon name="speaker" size={18} /> {concertPitchOffset === undefined ? "Listen" : "Listen to written pitches"}</button>
+        {concertPitchOffset !== undefined && <button type="button" className="btn btn-ghost btn-small listen" onClick={() => play(concertPitchOffset)}>
+          <Icon name="speaker" size={18} /> Listen to concert pitches
+        </button>}
+      </div>
     </div>
   );
 }
 
 export function Demo({ lesson, onNext }: { lesson: LearnerLesson; onNext: () => void }) {
   const d = lesson.demonstration;
+  const hasAudio = d.audio?.playback !== "none";
   const [lit, setLit] = useState<string[]>([]);
   const timers = useRef<number[]>([]);
   const notes = pitchesOf(d.music);
@@ -122,11 +129,11 @@ export function Demo({ lesson, onNext }: { lesson: LearnerLesson; onNext: () => 
 
   return (
     <>
-      <Step title="See it, hear it" eyebrow="Try it">
-        <p className="lede-small">Tap the notes or the keys. Sound is optional: everything is described in words too.</p>
-        {d.widget !== "keyboard" && <Notation fragment={d.music} highlight={lit} onActivate={(ev) => ev.pitches.forEach((p) => play(p, 12 * (d.music.octaveShift ?? 0)))} />}
+      <Step title={hasAudio ? "See it, hear it" : "Read the example"} eyebrow="Try it">
+        {hasAudio && <p className="lede-small">Tap the notes or the keys. Sound is optional: everything is described in words too.</p>}
+        {d.widget !== "keyboard" && <Notation fragment={d.music} highlight={lit} onActivate={hasAudio ? (ev) => ev.pitches.forEach((p) => play(p, 12 * (d.music.octaveShift ?? 0))) : undefined} />}
         {showKeys && <Keyboard from={from} to={to} highlight={lit.length ? lit : notes.slice(0, 1)} onPlay={play} />}
-        <button type="button" className="btn btn-ghost" onClick={playAll}><Icon name="speaker" size={20} /> Play all the notes</button>
+        {hasAudio && <button type="button" className="btn btn-ghost" onClick={playAll}><Icon name="speaker" size={20} /> Play all the notes</button>}
         <ol className="demo-steps">{d.steps.map((s) => <li key={s}>{s}</li>)}</ol>
         <details className="muted"><summary>Describe this in words</summary><p>{d.textAlternative}</p></details>
       </Step>
@@ -147,7 +154,6 @@ export interface QuestionApi {
 }
 
 export function Question({
-  nodeId,
   item,
   index,
   total,
@@ -159,13 +165,12 @@ export function Question({
   final: finalProp = false,
   blind = false,
 }: {
-  nodeId: string;
   item: LearnerItem;
   index: number;
   total: number;
   onCorrect: () => void;
-  /** Where answers go (defaults to the lesson attempts API). */
-  source?: QuestionApi;
+  /** The session that issued this question owns its answers and hints. */
+  source: QuestionApi;
   eyebrow?: string;
   continueLabel?: string;
   /** An extra way forward after a wrong answer (review: go to the similar question). Retrying is always still offered. */
@@ -176,7 +181,7 @@ export function Question({
   blind?: boolean;
 }) {
   const final = finalProp || blind;
-  const send: QuestionApi = source ?? { attempt: (id, itemId, r) => api.attempt(nodeId, id, itemId, r), hint: (itemId, level) => api.hint(nodeId, itemId, level) };
+  const send = source;
   const [response, setResponse] = useState<AnswerResponse | null>(null);
   const [result, setResult] = useState<AttemptResult | null>(null);
   const [hints, setHints] = useState<string[]>([]);

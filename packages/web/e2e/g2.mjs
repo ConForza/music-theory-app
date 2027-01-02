@@ -52,7 +52,7 @@ await test("learner arriving from Grade 1: Grade 2 opens at its first lesson, la
   assert.equal(await page.locator('[data-node="G2-U1-L01"]').getAttribute("data-status"), "available");
   assert.equal(await page.locator('[data-node="G2-U1-L02"]').getAttribute("data-status"), "locked");
   assert.equal(await page.locator('[data-node="G2-U3-L01"]').getAttribute("data-status"), "locked");
-  assert.equal(await page.locator("[data-node]").count(), 45, "all 45 Grade 2 nodes are on the path");
+  assert.equal(await page.locator("[data-node]").count(), 50, "all 50 Grade 2 nodes are on the path");
   await noOverflow(page, "grade 2 path");
   await axe(page, "grade 2 path");
   await shot(page, "g2-01-path");
@@ -148,7 +148,8 @@ for (const [lesson, label] of [["G2-U2-L03", "rests in a four-beat bar"], ["G2-U
 for (const unit of ["G2-U2", "G2-U3", "G2-U4", "G2-U5"]) {
   await test(`practice in the browser: ${unit}`, async () => {
     const { ctx, page, userId } = await grade2Learner(profiles.desktop);
-    await finishViaApi(S, page, userId, `${unit}-L0${unit === "G2-U4" ? 5 : unit === "G2-U5" ? 4 : unit === "G2-U3" ? 4 : 6}`);
+    const practice = S.course.ix.nodeById.get(`${unit}-P1`);
+    for (const prerequisite of practice.resolvedUnlockAfter) await finishViaApi(S, page, userId, prerequisite);
     await playNodeInBrowser(page, S, userId, `${unit}-P1`);
     await page.getByRole("heading", { name: "Practice complete" }).waitFor();
     await noOverflow(page, `${unit} practice done`);
@@ -208,14 +209,14 @@ await test("complete progression to the Grade 2 assessment: below the pass mark 
   await shot(page, "g2-12-assessment-passed");
   const prog = await get(page, "/api/progress");
   assert.equal(prog.nodes["G2-A"].state, "completed");
-  assert.equal(prog.grades.find((g) => g.grade === 2).completedNodes, 44);
+  assert.equal(prog.grades.find((g) => g.grade === 2).completedNodes, g2.requiredNodes);
   assert.equal((await get(page, "/api/achievements")).achievements.find((b) => b.id === "g2.grade-complete").earned, true);
   // the preview is optional: still not completed, playable now, and it changes nothing about the grade
   assert.notEqual(prog.nodes["G2-U4-E1"].state, "completed");
   await playLessonInBrowser(page, S, "G2-U4-E1");
   await page.getByRole("heading", { name: "Lesson complete!" }).waitFor();
   await shot(page, "g2-13-optional-preview-complete");
-  assert.equal((await get(page, "/api/progress")).grades.find((g) => g.grade === 2).requiredNodes, 44);
+  assert.equal((await get(page, "/api/progress")).grades.find((g) => g.grade === 2).requiredNodes, 49);
   await page.goto("/progress");
   await page.getByRole("heading", { level: 1 }).waitFor();
   await noOverflow(page, "progress");

@@ -56,7 +56,12 @@ export const gradePitchSpelling: Grader<AnswerOf<"pitch">> = (c, a, r) => {
   if (a.relation !== "same") {
     if (a.letter && got.step !== a.letter && sameSound(got, ref, a.octaveSensitive)) return wrong("same-spelling-given", `${name(got)} does sound the same, but the question asks for a note written with the letter ${a.letter}.`);
     if (sameSpelling(got, ref, false)) return wrong("same-spelling-given", `${name(got)} is spelt the same way as the note shown. Use a different letter name.`);
-    return wrong("not-same-pitch", `${name(got)} does not sound the same as ${name(ref)}: they are ${Math.abs(mod12(chromaticNumber({ ...got, octave: 4 }) - chromaticNumber({ ...ref, octave: 4 })))} semitone(s) apart.`);
+    const offset = mod12(chromaticNumber({ ...got, octave: 4 }) - chromaticNumber({ ...ref, octave: 4 }));
+    const exact = a.octaveSensitive && got.octave !== undefined && ref.octave !== undefined;
+    const distance = exact
+      ? Math.abs(chromaticNumber({ ...got, octave: got.octave! }) - chromaticNumber({ ...ref, octave: ref.octave! }))
+      : Math.min(offset, 12 - offset);
+    return wrong("not-same-pitch", `${name(got)} does not sound the same as ${name(ref)}: the ${exact ? "notes" : "pitch classes"} are ${distance} semitone${distance === 1 ? "" : "s"} apart.`);
   }
   if (got.step === ref.step && got.alter !== ref.alter) return wrong("accidental-ignored", `The letter ${got.step} is right, but the note is not ${name({ step: got.step, alter: got.alter })}.`);
   if (got.step === ref.step && a.octaveSensitive) return wrong(null, `The letter name is right, but that ${got.step} is in a different octave.`);

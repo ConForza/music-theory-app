@@ -1535,7 +1535,7 @@
         "Everything asked has been taught at the node that uses the template."
       ],
       "hints": [
-        "The harmonic minor raises the 7th note."
+        "Think of the tonic and compare the notes or intervals the question asks about."
       ],
       "extraMistakeCategories": [],
       "difficulty": 3,
@@ -2241,6 +2241,386 @@
         "reviewRequirements": [
           "Qualified music teacher reviews a seeded sample of at least 20 generated items.",
           "Golden answer fixtures pass in the engine."
+        ],
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "t.g2.syllabus-linking",
+      "version": 1,
+      "familyId": "fam.choice",
+      "grade": 2,
+      "mode": "apply-in-context",
+      "teachingAndReviewOnly": true,
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ],
+      "conceptIds": [
+        "c.terms.syllabus-g2-linking"
+      ],
+      "promptPattern": "Read a printed marking or recognise the written-out ornament.",
+      "scope": {},
+      "acceptance": {
+        "spellingSensitive": false,
+        "octaveSensitive": false,
+        "enharmonicPolicy": "not-applicable",
+        "multipleValidAnswers": false,
+        "alternativesNote": "Equivalent spellings and meanings are shown together."
+      },
+      "ambiguityChecks": [
+        "Each alternative gives a different instruction. Where usage varies, the question uses a printed context or a meaning that covers the accepted usages."
+      ],
+      "hints": [
+        "Read the complete marking and notice which notes it refers to."
+      ],
+      "extraMistakeCategories": [],
+      "difficulty": 2,
+      "qa": {
+        "status": "draft",
+        "reviewRequirements": [
+          "A music teacher reviews the signs, meanings and acceptable equivalent glosses."
+        ],
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "t.g2.syllabus-linking-recall",
+      "version": 1,
+      "familyId": "fam.choice",
+      "grade": 2,
+      "mode": "apply-in-context",
+      "teachingAndReviewOnly": true,
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ],
+      "conceptIds": [
+        "c.terms.syllabus-g2-linking"
+      ],
+      "promptPattern": "Recall a marking from its meaning or a written-out ornament from its name.",
+      "scope": {},
+      "acceptance": {
+        "spellingSensitive": false,
+        "octaveSensitive": false,
+        "enharmonicPolicy": "not-applicable",
+        "multipleValidAnswers": false,
+        "alternativesNote": "Equivalent spellings and meanings are shown together."
+      },
+      "ambiguityChecks": [
+        "Each alternative gives a different instruction. Where usage varies, the question uses a printed context or a meaning that covers the accepted usages."
+      ],
+      "hints": [
+        "Read the complete marking and notice which notes it refers to."
+      ],
+      "extraMistakeCategories": [],
+      "difficulty": 2,
+      "qa": {
+        "status": "draft",
+        "reviewRequirements": [
+          "A music teacher reviews the signs, meanings and acceptable equivalent glosses."
+        ],
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "t.g2.syllabus-tempo",
+      "version": 1,
+      "familyId": "fam.choice",
+      "grade": 2,
+      "mode": "apply-in-context",
+      "teachingAndReviewOnly": true,
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ],
+      "conceptIds": [
+        "c.terms.syllabus-g2-tempo"
+      ],
+      "promptPattern": "Read a printed marking or recognise the written-out ornament.",
+      "scope": {},
+      "acceptance": {
+        "spellingSensitive": false,
+        "octaveSensitive": false,
+        "enharmonicPolicy": "not-applicable",
+        "multipleValidAnswers": false,
+        "alternativesNote": "Equivalent spellings and meanings are shown together."
+      },
+      "ambiguityChecks": [
+        "Each alternative gives a different instruction. Where usage varies, the question uses a printed context or a meaning that covers the accepted usages."
+      ],
+      "hints": [
+        "Read the complete marking and notice which notes it refers to."
+      ],
+      "extraMistakeCategories": [],
+      "difficulty": 2,
+      "qa": {
+        "status": "draft",
+        "reviewRequirements": [
+          "A music teacher reviews the signs, meanings and acceptable equivalent glosses."
+        ],
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "t.g2.syllabus-tempo-recall",
+      "version": 1,
+      "familyId": "fam.choice",
+      "grade": 2,
+      "mode": "apply-in-context",
+      "teachingAndReviewOnly": true,
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ],
+      "conceptIds": [
+        "c.terms.syllabus-g2-tempo"
+      ],
+      "promptPattern": "Recall a marking from its meaning or a written-out ornament from its name.",
+      "scope": {},
+      "acceptance": {
+        "spellingSensitive": false,
+        "octaveSensitive": false,
+        "enharmonicPolicy": "not-applicable",
+        "multipleValidAnswers": false,
+        "alternativesNote": "Equivalent spellings and meanings are shown together."
+      },
+      "ambiguityChecks": [
+        "Each alternative gives a different instruction. Where usage varies, the question uses a printed context or a meaning that covers the accepted usages."
+      ],
+      "hints": [
+        "Read the complete marking and notice which notes it refers to."
+      ],
+      "extraMistakeCategories": [],
+      "difficulty": 2,
+      "qa": {
+        "status": "draft",
+        "reviewRequirements": [
+          "A music teacher reviews the signs, meanings and acceptable equivalent glosses."
+        ],
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "t.g2.syllabus-amount",
+      "version": 1,
+      "familyId": "fam.choice",
+      "grade": 2,
+      "mode": "apply-in-context",
+      "teachingAndReviewOnly": true,
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ],
+      "conceptIds": [
+        "c.terms.syllabus-g2-amount"
+      ],
+      "promptPattern": "Read a printed marking or recognise the written-out ornament.",
+      "scope": {},
+      "acceptance": {
+        "spellingSensitive": false,
+        "octaveSensitive": false,
+        "enharmonicPolicy": "not-applicable",
+        "multipleValidAnswers": false,
+        "alternativesNote": "Equivalent spellings and meanings are shown together."
+      },
+      "ambiguityChecks": [
+        "Each alternative gives a different instruction. Where usage varies, the question uses a printed context or a meaning that covers the accepted usages."
+      ],
+      "hints": [
+        "Read the complete marking and notice which notes it refers to."
+      ],
+      "extraMistakeCategories": [],
+      "difficulty": 2,
+      "qa": {
+        "status": "draft",
+        "reviewRequirements": [
+          "A music teacher reviews the signs, meanings and acceptable equivalent glosses."
+        ],
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "t.g2.syllabus-amount-recall",
+      "version": 1,
+      "familyId": "fam.choice",
+      "grade": 2,
+      "mode": "apply-in-context",
+      "teachingAndReviewOnly": true,
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ],
+      "conceptIds": [
+        "c.terms.syllabus-g2-amount"
+      ],
+      "promptPattern": "Recall a marking from its meaning or a written-out ornament from its name.",
+      "scope": {},
+      "acceptance": {
+        "spellingSensitive": false,
+        "octaveSensitive": false,
+        "enharmonicPolicy": "not-applicable",
+        "multipleValidAnswers": false,
+        "alternativesNote": "Equivalent spellings and meanings are shown together."
+      },
+      "ambiguityChecks": [
+        "Each alternative gives a different instruction. Where usage varies, the question uses a printed context or a meaning that covers the accepted usages."
+      ],
+      "hints": [
+        "Read the complete marking and notice which notes it refers to."
+      ],
+      "extraMistakeCategories": [],
+      "difficulty": 2,
+      "qa": {
+        "status": "draft",
+        "reviewRequirements": [
+          "A music teacher reviews the signs, meanings and acceptable equivalent glosses."
+        ],
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "t.g2.syllabus-touch",
+      "version": 1,
+      "familyId": "fam.choice",
+      "grade": 2,
+      "mode": "apply-in-context",
+      "teachingAndReviewOnly": true,
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ],
+      "conceptIds": [
+        "c.terms.syllabus-g2-touch"
+      ],
+      "promptPattern": "Read a printed marking or recognise the written-out ornament.",
+      "scope": {},
+      "acceptance": {
+        "spellingSensitive": false,
+        "octaveSensitive": false,
+        "enharmonicPolicy": "not-applicable",
+        "multipleValidAnswers": false,
+        "alternativesNote": "Equivalent spellings and meanings are shown together."
+      },
+      "ambiguityChecks": [
+        "Each alternative gives a different instruction. Where usage varies, the question uses a printed context or a meaning that covers the accepted usages."
+      ],
+      "hints": [
+        "Read the complete marking and notice which notes it refers to."
+      ],
+      "extraMistakeCategories": [],
+      "difficulty": 2,
+      "qa": {
+        "status": "draft",
+        "reviewRequirements": [
+          "A music teacher reviews the signs, meanings and acceptable equivalent glosses."
+        ],
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "t.g2.syllabus-touch-recall",
+      "version": 1,
+      "familyId": "fam.choice",
+      "grade": 2,
+      "mode": "apply-in-context",
+      "teachingAndReviewOnly": true,
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ],
+      "conceptIds": [
+        "c.terms.syllabus-g2-touch"
+      ],
+      "promptPattern": "Recall a marking from its meaning or a written-out ornament from its name.",
+      "scope": {},
+      "acceptance": {
+        "spellingSensitive": false,
+        "octaveSensitive": false,
+        "enharmonicPolicy": "not-applicable",
+        "multipleValidAnswers": false,
+        "alternativesNote": "Equivalent spellings and meanings are shown together."
+      },
+      "ambiguityChecks": [
+        "Each alternative gives a different instruction. Where usage varies, the question uses a printed context or a meaning that covers the accepted usages."
+      ],
+      "hints": [
+        "Read the complete marking and notice which notes it refers to."
+      ],
+      "extraMistakeCategories": [],
+      "difficulty": 2,
+      "qa": {
+        "status": "draft",
+        "reviewRequirements": [
+          "A music teacher reviews the signs, meanings and acceptable equivalent glosses."
+        ],
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "t.g2.syllabus-score-signs",
+      "version": 1,
+      "familyId": "fam.choice",
+      "grade": 2,
+      "mode": "apply-in-context",
+      "teachingAndReviewOnly": true,
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ],
+      "conceptIds": [
+        "c.terms.syllabus-g2-score-signs"
+      ],
+      "promptPattern": "Read a printed marking or recognise the written-out ornament.",
+      "scope": {},
+      "acceptance": {
+        "spellingSensitive": false,
+        "octaveSensitive": false,
+        "enharmonicPolicy": "not-applicable",
+        "multipleValidAnswers": false,
+        "alternativesNote": "Equivalent spellings and meanings are shown together."
+      },
+      "ambiguityChecks": [
+        "Each alternative gives a different instruction. Where usage varies, the question uses a printed context or a meaning that covers the accepted usages."
+      ],
+      "hints": [
+        "Read the complete marking and notice which notes it refers to."
+      ],
+      "extraMistakeCategories": [],
+      "difficulty": 2,
+      "qa": {
+        "status": "draft",
+        "reviewRequirements": [
+          "A music teacher reviews the signs, meanings and acceptable equivalent glosses."
+        ],
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "t.g2.syllabus-score-signs-recall",
+      "version": 1,
+      "familyId": "fam.choice",
+      "grade": 2,
+      "mode": "apply-in-context",
+      "teachingAndReviewOnly": true,
+      "outcomeIds": [
+        "abrsm2020.g2.13"
+      ],
+      "conceptIds": [
+        "c.terms.syllabus-g2-score-signs"
+      ],
+      "promptPattern": "Recall a marking from its meaning or a written-out ornament from its name.",
+      "scope": {},
+      "acceptance": {
+        "spellingSensitive": false,
+        "octaveSensitive": false,
+        "enharmonicPolicy": "not-applicable",
+        "multipleValidAnswers": false,
+        "alternativesNote": "Equivalent spellings and meanings are shown together."
+      },
+      "ambiguityChecks": [
+        "Each alternative gives a different instruction. Where usage varies, the question uses a printed context or a meaning that covers the accepted usages."
+      ],
+      "hints": [
+        "Read the complete marking and notice which notes it refers to."
+      ],
+      "extraMistakeCategories": [],
+      "difficulty": 2,
+      "qa": {
+        "status": "draft",
+        "reviewRequirements": [
+          "A music teacher reviews the signs, meanings and acceptable equivalent glosses."
         ],
         "reviewedBy": null
       }

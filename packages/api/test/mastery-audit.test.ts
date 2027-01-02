@@ -59,25 +59,24 @@ describe("Grade 3 mastery capacity (Brief 07; thresholds unchanged)", () => {
   });
 
   it(`gives every required Grade 3 concept at least ${MIN_DISTINCT} distinct questions across at least two question types`, () => {
-    // The optional upbeat enrichment has fixed questions only: it never counts towards Grade 3 mastery or assessment.
+    // The upbeat currently has one generator and a required authored lesson.
     expect(shortfalls(rows3, CAPACITY_ALLOWLIST)).toEqual([]);
     for (const r of rows3.filter((x) => x.conceptId !== "c.metre.anacrusis")) {
       expect(Object.values(r.templates).filter((n) => n >= 3).length, r.conceptId).toBeGreaterThanOrEqual(2);
     }
   });
 
-  it("gives the optional upbeat concept no generated evidence at all", () => {
-    expect(rows3.find((r) => r.conceptId === "c.metre.anacrusis")!.distinct).toBe(0);
+  it("can generate assessable questions about the upbeat", () => {
+    expect(rows3.find((r) => r.conceptId === "c.metre.anacrusis")!.distinct).toBeGreaterThan(0);
   });
 });
 
 describe("Grade 4 mastery capacity (Brief 08; thresholds unchanged)", () => {
   const rows4 = auditCapacity(course, app.nodes, 4);
 
-  it("covers every Grade 4 concept (all 26), and every Grade 4 outcome has at least one audited concept", () => {
+  it("covers every Grade 4 concept and every Grade 4 outcome", () => {
     const concepts = [...course.ix.concepts.values()].filter((c) => c.grade === 4);
-    expect(rows4.length).toBe(26);
-    expect(rows4.length).toBe(concepts.length);
+    expect(rows4.map((row) => row.conceptId).sort()).toEqual(concepts.map((concept) => concept.id).sort());
     const outcomes = new Set(concepts.flatMap((c) => c.outcomeIds));
     for (let k = 1; k <= 18; k++) expect(outcomes.has(`abrsm2020.g4.${String(k).padStart(2, "0")}`), `g4.${k}`).toBe(true);
   });

@@ -144,8 +144,10 @@
       "rulesetIds": [
         "rules.duration.rational"
       ],
-      "status": "supporting",
-      "outcomeIds": []
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g3.02"
+      ]
     },
     {
       "id": "c.pitch.ledger-extended",
@@ -468,6 +470,57 @@
       "summary": "The Grade 3 terms and signs of the lesson “Always, suddenly and in order”.",
       "prerequisiteIds": [
         "c.terms.g3-style"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g3.12"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g3-character",
+      "grade": 3,
+      "domain": "terms",
+      "title": "Read different musical characters",
+      "summary": "Explain the markings in “Read different musical characters” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g3"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g3.12"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g3-energy",
+      "grade": 3,
+      "domain": "terms",
+      "title": "Read strong and light directions",
+      "summary": "Explain the markings in “Read strong and light directions” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g3"
+      ],
+      "rulesetIds": [
+        "rules.vocabulary.terms"
+      ],
+      "status": "core",
+      "outcomeIds": [
+        "abrsm2020.g3.12"
+      ]
+    },
+    {
+      "id": "c.terms.syllabus-g3-modifiers",
+      "grade": 3,
+      "domain": "terms",
+      "title": "Read modifiers and instructions",
+      "summary": "Explain the markings in “Read modifiers and instructions” and apply them in a musical part.",
+      "prerequisiteIds": [
+        "c.terms.g3"
       ],
       "rulesetIds": [
         "rules.vocabulary.terms"

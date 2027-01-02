@@ -48,19 +48,26 @@ const lessonText = (id: string): string => {
 };
 const wholeWord = (w: string) => new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}])`, "u");
 
-describe("nothing that existed before has changed (question identities, lessons, progression)", () => {
-  it("every earlier lesson file is byte-for-byte the file it was", () => {
+const REVISED_LESSONS = new Set(["G2-U4-L01", "G2-U5-L02", "G3-U2-E1", "G3-U5-L03", "G4-U3-L04", "G4-U3-L05", "G4-U4-L05", "G4-U5-L06", "G5-U1-L03", "G5-U3-L05", "G5-U5-L06"]);
+const REVISED_TEMPLATES = new Set(["t.g2.minor-facts", "t.g3.upbeat-facts", "t.g5.division-write"]);
+
+describe("history apart from the documented release corrections is unchanged (question identities, lessons, progression)", () => {
+  it("every unrevised earlier lesson file is byte-for-byte the file it was", () => {
     const now = new Map(readdirSync(join(root, "lessons")).map((f) => [f.slice(0, -5), sha(readFileSync(join(root, "lessons", f)))]));
-    for (const [id, h] of Object.entries(before.lessons!)) if (!PR14_REWORDED.includes(id) && !PR18_CORRECTED_SAMPLES.includes(id) && !WORDING_AUDIT.includes(id)) expect(now.get(id), `lesson ${id}`).toBe(h);
-    expect([...now.keys()].filter((k) => !(k in before.lessons!)).sort()).toEqual([...NEW, ...PR14_LESSONS].sort());
+    for (const [id, h] of Object.entries(before.lessons!)) if (!REVISED_LESSONS.has(id) && !PR14_REWORDED.includes(id) && !PR18_CORRECTED_SAMPLES.includes(id) && !WORDING_AUDIT.includes(id)) expect(now.get(id), `lesson ${id}`).toBe(h);
+    expect([...now.keys()].filter((k) => !(k in before.lessons!)).sort()).toEqual([...NEW, ...PR14_LESSONS, ...music.SYLLABUS_TERM_LESSONS.map(music.syllabusNodeId)].sort());
   });
 
   it("every earlier template, concept and concept boundary is unchanged, and the only new ones are this work's", () => {
     const templates = new Map(course.ix.templates);
-    for (const [id, h] of Object.entries(before.templates!)) expect(hash(templates.get(id)), `template ${id}`).toBe(h);
-    expect([...templates.keys()].filter((k) => !(k in before.templates!)).sort()).toEqual([...music.BOOK_TEMPLATE_IDS, ...PR14_TEMPLATES].sort());
-    for (const [id, h] of Object.entries(before.concepts!)) expect(hash(course.ix.concepts.get(id)), `concept ${id}`).toBe(h);
-    expect([...course.ix.concepts.keys()].filter((k) => !(k in before.concepts!)).sort()).toEqual([...music.BOOK_LESSONS.map((l) => l.conceptId), ...PR14_CONCEPTS].sort());
+    for (const [id, h] of Object.entries(before.templates!)) if (!REVISED_TEMPLATES.has(id)) expect(hash(templates.get(id)), `template ${id}`).toBe(h);
+    expect([...templates.keys()].filter((k) => !(k in before.templates!)).sort()).toEqual([...music.BOOK_TEMPLATE_IDS, ...PR14_TEMPLATES, ...music.SYLLABUS_TERM_LESSONS.flatMap((lesson) => [music.syllabusTemplateId(lesson), music.syllabusRecallTemplateId(lesson)])].sort());
+    for (const [id, h] of Object.entries(before.concepts!)) {
+      const current = course.ix.concepts.get(id);
+      const older = id === "c.metre.anacrusis" ? { ...current, status: "supporting", outcomeIds: [] } : current;
+      expect(hash(older), `concept ${id}`).toBe(h);
+    }
+    expect([...course.ix.concepts.keys()].filter((k) => !(k in before.concepts!)).sort()).toEqual([...music.BOOK_LESSONS.map((l) => l.conceptId), ...PR14_CONCEPTS, ...music.SYLLABUS_TERM_LESSONS.map(music.syllabusConceptId)].sort());
     const rc = readJson("policy/review-constraints.json").constraints as Array<{ conceptId: string }>;
     for (const [id, h] of Object.entries(before.constraints!)) expect(hash(rc.find((c) => c.conceptId === id)), `constraint ${id}`).toBe(h);
   });
@@ -78,7 +85,10 @@ describe("nothing that existed before has changed (question identities, lessons,
         continue;
       }
       if (!TOUCHED.includes(id)) {
-        expect(hash(raw), `node ${id}`).toBe(h);
+        const original = { ...raw, contentVersion: raw.contentVersion - Number(REVISED_LESSONS.has(id)) };
+        if (id === "G3-U2-E1") Object.assign(original, { type: "enrichment", optional: true, objective: "Optional: understand music that begins before the first bar-line." });
+        if (id === "G3-U2-P1") delete (original as Record<string, unknown>).unlockAfter;
+        expect(hash(original), `node ${id}`).toBe(h);
         continue;
       }
       // a touched node keeps its identity and gains only the new templates and the next version
@@ -90,7 +100,7 @@ describe("nothing that existed before has changed (question identities, lessons,
   });
 
   it("changed no earlier blueprint section: the item counts and outcomes are the same, so every pass mark and exact ratio is the same; only template lists grew", () => {
-    const VERSIONS: Record<string, number> = { "a.g2": 3, "a.g2-u5": 3, "a.g3": 3, "a.g3-u5": 3, "a.g4": 2, "a.g4-u5": 2, "a.g5": 2, "a.g5-u3": 2 };
+    const VERSIONS: Record<string, number> = { "a.g2": 3, "a.g2-u5": 3, "a.g3": 4, "a.g3-u2": 3, "a.g3-u5": 3, "a.g4": 2, "a.g4-u5": 2, "a.g5": 2, "a.g5-u3": 2 };
     for (const a of course.ix.assessments.values()) {
       expect(a.version, a.id).toBe(VERSIONS[a.id] ?? (before.blueprintVersions as Record<string, number>)[a.id]);
       for (const s of a.sections) {
@@ -100,7 +110,7 @@ describe("nothing that existed before has changed (question identities, lessons,
         expect(hash(rest), key).toBe(before.assessments![key]);
         const was = (before.sectionTemplates as Record<string, string[]>)[key]!;
         expect(templateIds.slice(0, was.length), key).toEqual(was);
-        for (const extra of templateIds.slice(was.length)) expect([...music.BOOK_TEMPLATE_IDS, ...PR14_TEMPLATES, "t.g5.voice-groups"], key).toContain(extra);
+        for (const extra of templateIds.slice(was.length)) expect([...music.BOOK_TEMPLATE_IDS, ...PR14_TEMPLATES, "t.g5.voice-groups", "t.g3.upbeat-facts"], key).toContain(extra);
       }
     }
     const total = (id: string) => course.ix.assessments.get(id)!.sections.reduce((n, s) => n + s.itemCount, 0);
@@ -122,7 +132,13 @@ describe("nothing that existed before has changed (question identities, lessons,
       } else expect(now[k], k).toBe(v);
     }
     expect(revised).toBeGreaterThanOrEqual(3);
-    expect(Object.keys(now).filter((k) => !(k in was)).every((k) => /book-|G[234]-U5-L(0[5-9]|10)\||interval-key|rewrite-metre|G5-U3-L07\||G5-U1-E1\|/.test(k))).toBe(true);
+    const syllabusBindings = new Set(music.SYLLABUS_TERM_LESSONS.flatMap((lesson) => [
+      `${music.syllabusNodeId(lesson)}|${music.syllabusTemplateId(lesson)}`,
+      `template|${music.syllabusTemplateId(lesson)}`,
+      `${music.syllabusNodeId(lesson)}|${music.syllabusRecallTemplateId(lesson)}`,
+      `template|${music.syllabusRecallTemplateId(lesson)}`,
+    ]));
+    expect(Object.keys(now).filter((k) => !(k in was)).every((k) => syllabusBindings.has(k) || /book-|G[234]-U5-L(0[5-9]|10)\||interval-key|rewrite-metre|G5-U3-L07\||G5-U1-E1\|/.test(k))).toBe(true);
   }, 400_000);
 
   it("a learner who had finished everything before keeps every completion, and finds only the new lessons waiting", async () => {
@@ -167,7 +183,7 @@ describe("the new lessons teach before they ask", () => {
     expect(lessons).toHaveLength(11);
     for (const { l, raw } of lessons) {
       const lesson = course.lesson(l.node)!;
-      expect(lesson.objective.successCriteria.length, l.node).toBe(3);
+      expect(lesson.objective.successCriteria.length, l.node).toBe(l.node === "G4-U5-L06" ? 4 : 3);
       expect(lesson.explanation.length, l.node).toBeGreaterThanOrEqual(4);
       expect(lesson.explanation.some((b) => b.kind === "notation"), `${l.node} shows notation`).toBe(true);
       expect(lesson.demonstration.steps.length, l.node).toBeGreaterThanOrEqual(3);
@@ -182,7 +198,8 @@ describe("the new lessons teach before they ask", () => {
 
   it("asks about every term of the lesson at least once in an independent step, and never about another lesson's term", () => {
     for (const { l, raw } of lessons) {
-      const targets = raw.independent.map((i) => (i.answer as { correctOptionIds: string[] }).correctOptionIds[0]!);
+      const bookQuestions = raw.independent.filter((i) => !i.id.includes(".syllabus-term-"));
+      const targets = bookQuestions.map((i) => (i.answer as { correctOptionIds: string[] }).correctOptionIds[0]!);
       for (const id of l.termIds) expect(targets, `${l.node} never asks ${id}`).toContain(id);
       for (const t of [...targets, ...raw.guided.map((i) => (i.answer as { correctOptionIds: string[] }).correctOptionIds[0]!)]) expect(l.termIds, l.node).toContain(t);
     }
@@ -204,7 +221,7 @@ describe("the new lessons teach before they ask", () => {
   it("shows only taught words in the options of every lesson question", () => {
     const old = new Map([...music.TERMS, ...music.TERMS_G4].map((t) => [t.id, t as { firstGrade?: number }]));
     for (const { l, i, raw } of lessons) {
-      for (const it of [...raw.guided, ...raw.independent]) {
+      for (const it of [...raw.guided, ...raw.independent].filter((i) => !i.id.includes(".syllabus-term-"))) {
         for (const o of (it.answer as { options: Array<{ id: string }> }).options) {
           const at = music.BOOK_LESSONS.findIndex((x) => x.termIds.includes(o.id));
           if (at >= 0) expect(at, `${l.node}: ${o.id} in “${it.prompt}”`).toBeLessThanOrEqual(i);
@@ -287,6 +304,10 @@ describe("a learner only meets a new word after completing the lessons that teac
       const userId = me.body.user.id as string;
       completeRowsFor(db, userId, "G2-U5-L04", (n) => NEW.has(n.id));
       for (const l of music.BOOK_LESSONS.filter((x) => x.grade === 2)) expect((await playLesson(c, course, l.node)).status, l.node).toBe(200);
+      for (const lesson of music.SYLLABUS_TERM_LESSONS.filter((x) => x.grade === 2)) {
+        const id = music.syllabusNodeId(lesson);
+        expect((await playLesson(c, course, id)).status, id).toBe(200);
+      }
       for (const node of ["G2-U5-P1", "G2-U5-R1"]) {
         expect((await c.post(`/api/nodes/${node}/start`)).status, node).toBe(200);
         const all = app.nodes.internalItems(userId, node);
@@ -402,13 +423,13 @@ describe("a returning learner is only shown words from lessons they have complet
     for (let k = 0; k < 6; k++) {
       // the odd historical state: Grade 3's new lessons completed, Grade 2's not
       const a = await register_(10 + k);
-      completeRows(a.db, a.userId, "G3-U5-L04", (id) => g2.has(id) || (NEW.has(id) && !g3.has(id)) || id === "G3-U5-P1");
+      completeRows(a.db, a.userId, "G3-U5-P1", (id) => g2.has(id) || NEW.has(id) || id === "G3-U5-P1");
       for (const id of g3) a.db.prepare(`INSERT OR REPLACE INTO lesson_progress (user_id,node_id,run,run_open,phase,content_version,curriculum_version,started_at,updated_at,completed_at,completed_content_version) VALUES (?,?,1,0,'questions',1,?,?,?,?,1)`).run(a.userId, id, course.version, "2026-01-01", "2026-01-01", "2026-01-01");
       expect((await a.c.post("/api/nodes/G3-U5-P1/start")).status).toBe(200);
       expect(bookOf(a.app.nodes.internalItems(a.userId, "G3-U5-P1")), `legacy-${k}`).toEqual([]);
       // both grades completed
       const b = await register_(20 + k);
-      completeRows(b.db, b.userId, "G3-U5-L04", (id) => id === "G3-U5-P1");
+      completeRows(b.db, b.userId, "G3-U5-P1", (id) => id === "G3-U5-P1");
       expect((await b.c.post("/api/nodes/G3-U5-P1/start")).status).toBe(200);
       const items = bookOf(b.app.nodes.internalItems(b.userId, "G3-U5-P1"));
       seen += items.length;

@@ -39,7 +39,7 @@ describe("committed curriculum", () => {
     expect(s("fs.g2.s11").classification).toBe("core_other_grade");
     expect(s("fs.g2.s11").taughtAtGrade).toBe(3);
     expect(s("fs.g2.s09").parts.some((p) => p.classification === "core_other_grade" && p.taughtAtGrade === 3)).toBe(true);
-    expect(s("fs.g3.s05").classification).toBe("supporting");
+    expect(s("fs.g3.s05").classification).toBe("core_this_grade");
     expect(s("fs.g5.s10").classification).toBe("supporting");
     expect(s("fs.g5.s13").classification).toBe("supporting");
     expect(s("fs.g5.s13").parts.some((p) => p.classification === "no_current_match")).toBe(true);

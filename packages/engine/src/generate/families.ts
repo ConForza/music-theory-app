@@ -426,7 +426,7 @@ const chromatic: Gen = (c) => {
     const notes = music.chromaticFrom(start, direction);
     if (!fits(clef, notes, max)) continue;
     return {
-      prompt: `Write a chromatic scale ${direction} from ${nameOf(start)}, one octave, in the ${clef} clef. Use every letter name at least once and no more than twice.`,
+      prompt: `Write a chromatic scale ${direction} from ${nameOf(start)}, one octave, in the ${clef} clef. In the first twelve notes, use every letter name at least once and no more than twice. The final note returns to the starting spelling an octave away.`,
       answer: { kind: "pitch-sequence", clef, accepted: [notes.map(F)], derivation: { rule: "chromatic", start: F(start), direction } },
       hints: ["Move by a semitone each time. Between two letters a tone apart, add one note with the same letter as one of them plus an accidental."],
     };
@@ -962,17 +962,42 @@ const scoreObservation: Gen = (c) => {
   const keyText = c.rng.pick(keysOf(c).filter((k) => k.endsWith("major")));
   if (!keyText) return null;
   const key = parseKey(keyText);
-  const ts = c.rng.pick((c.scope.timeSignatures ?? ["4/4"]).filter((t) => music.classifyTimeSignature(t).metre === "simple" && music.parseTimeSignature(t).bottom === 4));
+  const contextual = c.template.id === "t.g2.melody" || c.template.id === "t.g3.melody";
+  const allowed = (c.scope.timeSignatures ?? ["4/4"]).filter((t) => contextual
+    ? ["2/4", "3/4", "4/4", "3/8", "2/2", "6/8", "9/8", "12/8"].includes(t)
+    : music.classifyTimeSignature(t).metre === "simple" && music.parseTimeSignature(t).bottom === 4);
+  const ts = c.rng.pick(allowed);
   if (!ts) return null;
   const clef = clefOf(c);
-  const beats = music.parseTimeSignature(ts).top;
-  const tune = melodyIn(c, key, clef, beats * 2);
+  const metre = music.classifyTimeSignature(ts);
+  const { top, bottom } = music.parseTimeSignature(ts);
+  const compound = metre.metre === "compound";
+  const beats = compound ? top / 3 : top;
+  const triplet = c.template.id === "t.g2.melody" && bottom === 4 && (c.scope.tuplets ?? []).includes("triplet");
+  const beatValue = compound || bottom === 4 ? "crotchet" : bottom === 8 ? "quaver" : "minim";
+  const split = compound || triplet;
+  const tune = melodyIn(c, key, clef, beats * 2 + (split ? 2 : 0));
   if (!tune) return null;
-  const labelAt = c.rng.int(1, tune.length - 1);
-  const measures: Measure[] = [0, 1].map((b) => ({ events: tune.slice(b * beats, b * beats + beats).map((p, i) => note(p, "crotchet", b * beats + i === labelAt ? { label: "x" } : {})) }));
+  const labelAt = c.rng.int(split ? 3 : 1, tune.length - 1);
+  let at = 0;
+  const measures: Measure[] = [0, 1].map((bar) => {
+    const events: NotationEvent[] = [];
+    if (split && bar === 0) {
+      const quavers = tune.slice(at, at + 3).map((p, i) => note(p, "quaver", { beam: i === 0 ? "begin" : i === 2 ? "end" : "continue" })) as Array<Extract<NotationEvent, { kind: "note" }>>;
+      if (triplet) events.push({ kind: "tuplet", actual: 3, normal: 2, events: quavers });
+      else events.push(...quavers);
+      at += 3;
+    }
+    for (let beat = split && bar === 0 ? 1 : 0; beat < beats; beat++) {
+      const event = note(tune[at]!, beatValue, at === labelAt ? { label: "x" } : {});
+      events.push(compound && event.kind === "note" ? { ...event, duration: { ...event.duration, dots: 1 } } : event);
+      at++;
+    }
+    return { events };
+  });
   measures[1]!.barline = "final";
   const f = frag(clef, measures, `A two-bar melody in the ${clef} clef with a key signature, time signature ${ts}. The notes are ${tune.map(nameOf).join(", ")}; the note marked x is the ${ORD(labelAt + 1)} note.`, { key: keyText, timeSignature: ts });
-  const q = frag(clef, measures, `A two-bar melody in the ${clef} clef with a key signature of ${music.keySignature(key).count === 0 ? "no sharps or flats" : `${music.keySignature(key).count} ${music.keySignature(key).type}`}, time signature ${ts}. The notes sit: ${tune.map((p) => describePosition(staffPosition(clef, p))).join(", ")}; the note marked x is the ${ORD(labelAt + 1)} note.`, { key: keyText, timeSignature: ts });
+  const q = frag(clef, measures, `A two-bar melody in the ${clef} clef with a key signature of ${music.keySignature(key).count === 0 ? "no sharps or flats" : `${music.keySignature(key).count} ${music.keySignature(key).type}`}, time signature ${ts}.${triplet ? " The first beat is a group of three triplet quavers." : compound ? " The first beat is three quavers and the remaining beats are dotted crotchets." : ""} The notes sit: ${tune.map((p) => describePosition(staffPosition(clef, p))).join(", ")}; the note marked x is the ${ORD(labelAt + 1)} note.`, { key: keyText, timeSignature: ts });
   f.questionAlternative = q.textAlternative;
   const marked = tune[labelAt]!;
   return {
@@ -981,7 +1006,7 @@ const scoreObservation: Gen = (c) => {
     answer: {
       kind: "composite",
       parts: [
-        { id: "beats", prompt: "How many crotchet beats are in each bar?", answer: { kind: "choice", options: [2, 3, 4].map((x) => ({ id: String(x), label: String(x) })), correctOptionIds: [String(beats)] } },
+        { id: "beats", prompt: contextual ? `How many ${compound ? "dotted crotchet" : beatValue} beats are in each full bar?` : "How many crotchet beats are in each bar?", answer: { kind: "choice", options: [2, 3, 4].map((x) => ({ id: String(x), label: String(x) })), correctOptionIds: [String(beats)] } },
         { id: "marked", prompt: "Name the note marked x.", answer: { kind: "pitch", reference: F(marked), relation: "same", accepted: [F(marked)], octaveSensitive: false, spellingSensitive: true } },
         { id: "key", prompt: "The melody is in a major key. Which one?", answer: { kind: "key-signature", task: "name-key", clef, accepted: [keyText] } },
       ],

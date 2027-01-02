@@ -71,8 +71,8 @@ export const SIGNS: Array<{ id: string; label: string; text: string; glyph: stri
   { id: "x", label: "double sharp", text: "x", glyph: G.doubleSharp, sr: "double sharp" },
 ];
 
-export function SignPicker({ value, onChange, double, disabled, name, legend = "Accidental", allowNone = false }: { value: string | null; onChange: (s: string) => void; double: boolean; disabled: boolean; name: string; legend?: string; allowNone?: boolean }) {
-  const opts = [...(allowNone ? [{ id: "none", label: "none", text: "", glyph: "", sr: "no accidental sign written" }] : []), ...SIGNS.filter((s) => double || (s.id !== "bb" && s.id !== "x"))];
+export function SignPicker({ value, onChange, double, disabled, name, legend = "Accidental", allowNone = false, signature = false }: { value: string | null; onChange: (s: string) => void; double: boolean; disabled: boolean; name: string; legend?: string; allowNone?: boolean; signature?: boolean }) {
+  const opts = [...(allowNone ? [{ id: "none", label: "none", text: "", glyph: "", sr: "no accidental sign written" }] : []), ...SIGNS.filter((s) => signature ? s.id === "#" || s.id === "b" : double || (s.id !== "bb" && s.id !== "x"))];
   return (
     <fieldset className="options signs" disabled={disabled}>
       <legend className="hint-line">{legend}</legend>

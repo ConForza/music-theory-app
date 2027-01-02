@@ -91,19 +91,25 @@ client sends, which would make `MTP_TRUST_PROXY_HOPS=1` right. That contract is 
 2. Railway → Variables:
    * `MTP_PRIVACY_OPERATOR` = how parents know you, e.g. `Jane Smith Piano Studio`
    * `MTP_PRIVACY_CONTACT` = the email parents write to about their child's data
+   * `MTP_PRIVACY_HOSTING` = verified hosting provider and storage region
+   * `MTP_PRIVACY_HOSTING_DETAILS` = verified processor, recipients and applicable transfer information, including any independent backup storage and its retention
+   * `MTP_PRIVACY_LAWFUL_BASIS` = your approved basis for each use described in the notice
    * `MTP_PRIVACY_NOTICE_APPROVED` = `<today's date>/<revision>`, e.g. `2026-12-02/1a2b3c4d`. Setting the operator and contact changes the revision: deploy once with them set, read the page again, then approve the revision it shows.
 3. Class codes, in Railway → the running deployment → **Console**: `cd packages/api && npm run preview:invite -- --class piano-2027`. Append the printed entry to `MTP_PREVIEW_ACCESS` (comma-separated). One code per class, or per family if you want to revoke families separately.
 4. `MTP_AUDIENCE=students` and `MTP_SECURE_COOKIES=1`; deploy. If it refuses, the log lists every missing setting; nothing was opened or changed. The log shows `Preview access gate ON: N class code(s) for students.` and the deploy summary says `student release with an approved privacy notice`.
 5. On your phone: class code, make an account, a lesson, Settings → Change password, Settings → Your data (privacy link), sign out.
 
-## 6. If something goes wrong: restoring
+## 6. Recovering a damaged database
 
-Only for corruption or a bad release, never to undo an ordinary deploy. It discards everything learners did after the backup.
-1. Console: `ls /data/backups` and choose the file (`mtp-daily-…` or `mtp-premigration-…`).
-2. Stop writes, including account deletions. Recover the latest independently retained erasure ledger, verify that it contains every erasure through the write stop and covers the selected backup, and place it at `MTP_ERASURE_LOG` (default `erasures.log` beside the database). If the ledger is lost, stale or uncertain, **do not restore or serve that backup**. An empty file is valid only when the owner established that no applicable erasures occurred. Never substitute a ledger rolled back alongside a volume.
-3. Obtain SHA-256 digests of the exact backup and ledger files (e.g. `sha256sum <backup> <ledger>`). Set `MTP_RESTORE_FROM=<file name>` and `MTP_RESTORE_COVERAGE=<write-stop UTC timestamp with milliseconds>/<backup digest>/<ledger digest>`. The timestamp must be no more than one hour old. Deploy, check `RESTORED …` in the log, then remove both variables. With a consumed restore marker the operation will not run twice.
-4. Every sign-in session and every restored learner password is revoked. Before giving access back, confirm each family via a known contact, use the existing password-reset procedure, and confirm preserved progress in isolated staging. Do not restore into the path of a serving student app; stage the snapshot through this procedure.
-5. Tell families what was restored and what progress may have been lost.
+Use an isolated staging service with class access closed and a separate writable volume. Recovery from a snapshot rolls back learning recorded after that snapshot.
+
+1. Pause invitations and stop the app and every account operator action, including deletions. Record the UTC write-stop time, exact deployed SHA and schema version. Retain the failed volume.
+2. Keep the damaged SQLite database and its `-wal`, `-shm` and `-journal` sidecars together, offline. Copy the file set for diagnosis. Leave the originals in place and avoid opening them for writes. If the startup restore reports “Automatic prerestore backup failed”, it has refused to replace its target. Preserve that safeguard.
+3. Copy a verified snapshot to the isolated volume's backup directory. Use `npm run db:backup -w @mtp/api -- verify <copy.sqlite>`. Copy in the independently current erasure ledger, covering the selected snapshot through write stop. Stop if that coverage cannot be established. An empty ledger is valid only when the owner has confirmed there were no applicable erasures.
+4. Choose a new `MTP_DB` path on the isolated volume. Verify that neither the destination file nor any SQLite sidecar exists. This lets startup restore to a fresh target while preserving the original file set. Set `MTP_BACKUP_DIR` to the isolated directory containing the snapshot and `MTP_ERASURE_LOG` to the separate current ledger. Use an isolated copy of the backup directory for each rehearsal so a consumed marker from an earlier restore cannot mask it.
+5. Calculate SHA-256 digests of the exact snapshot and ledger files using `sha256sum <snapshot> <ledger>`. Set `MTP_RESTORE_FROM=<snapshot file name>` and `MTP_RESTORE_COVERAGE=<write-stop UTC ISO timestamp with milliseconds>/<snapshot digest>/<ledger digest>`. The timestamp must be at most one hour old. Use candidate code with compatible migrations. Start in staging and confirm `RESTORED …` in the logs.
+6. Verify SQLite integrity and foreign keys, schema version, expected learner and progress counts, preserved erasures and invalidated sessions and passwords. Restart once with the same restore inputs and confirm the consumed restore is skipped. Remove both restore variables, restart normally and check that the restored data stays in place. Record the measured loss window and time to recover.
+7. For cutover, obtain approval for the verified code and data pair with writes still stopped. Recheck erasure coverage before serving any recovered copy. Restore family access through the known-contact password reset procedure, then tell families what was recovered and what learning may need repeating.
 
 ## 7. Looking after it
 

@@ -36,7 +36,7 @@ export interface LearnerLesson {
   contentVersion: number;
   objective: LessonContent["objective"];
   explanation: LessonContent["explanation"];
-  demonstration: Pick<LessonContent["demonstration"], "widget" | "music" | "steps" | "textAlternative">;
+  demonstration: Pick<LessonContent["demonstration"], "widget" | "music" | "steps" | "textAlternative" | "audio">;
   items: LearnerItem[];
   recap: string[];
 }
@@ -167,6 +167,7 @@ export function loadCourse(root?: string): Course {
         widget: l.demonstration.widget,
         music: l.demonstration.music,
         steps: l.demonstration.steps,
+        audio: l.demonstration.audio,
         textAlternative: l.demonstration.textAlternative,
       },
       items,

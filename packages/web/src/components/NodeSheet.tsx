@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router";
 import type { CourseData } from "../state/app";
 import { describeNode, lockReason, missingSteps } from "../lib/pathView";
@@ -10,26 +11,37 @@ export function NodeSheet({ data, nodeId, onClose }: { data: CourseData; nodeId:
   const p = data.progress.nodes[nodeId];
   const v = describeNode(node, p);
   const ref = useRef<HTMLDivElement>(null);
-  const opener = useRef<Element | null>(null);
 
   useEffect(() => {
-    opener.current = document.activeElement;
-    ref.current?.focus();
+    const dialog = ref.current;
+    if (!dialog) return;
+    const opener = document.activeElement;
+    // The sheet is portalled beside the app so the background can be inert without hiding the dialog.
+    const app = document.getElementById("root");
+    const wasInert = app?.inert;
+    if (app) app.inert = true;
+    const controls = () => [...dialog.querySelectorAll<HTMLElement>("a[href],button:not([disabled])")];
+    (controls()[0] ?? dialog).focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "Tab" && ref.current) {
-        const f = [...ref.current.querySelectorAll<HTMLElement>("a[href],button:not([disabled])")];
-        if (!f.length) return;
-        const first = f[0]!;
-        const last = f[f.length - 1]!;
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      }
+      if (e.key !== "Tab") return;
+      const focusable = controls();
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (!first || !last || active === dialog || !dialog.contains(active) || active === (e.shiftKey ? first : last)) {
+        e.preventDefault();
+        (e.shiftKey ? last ?? dialog : first ?? dialog).focus();
       }
     };
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("keydown", onKey);
-      if (opener.current instanceof HTMLElement) opener.current.focus();
+      if (app) app.inert = wasInert ?? false;
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
     };
   }, [onClose]);
 
@@ -44,7 +56,7 @@ export function NodeSheet({ data, nodeId, onClose }: { data: CourseData; nodeId:
     : v.status === "review_available" ? "This lesson has been improved since you finished it. A quick refresher keeps it fresh."
     : "";
 
-  return (
+  return createPortal(
     <div className="sheet-backdrop" onClick={onClose}>
       <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabIndex={-1} ref={ref} onClick={(e) => e.stopPropagation()}>
         <div className="sheet-head">
@@ -67,6 +79,7 @@ export function NodeSheet({ data, nodeId, onClose }: { data: CourseData; nodeId:
           <button type="button" className="btn btn-quiet" onClick={onClose}>{v.openable ? "Not now" : "Got it"}</button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

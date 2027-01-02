@@ -31,6 +31,8 @@ export interface BlueprintSection {
   templateIds: string[];
   itemCount: number;
   combined: boolean;
+  /** A cumulative question uses the earlier grade's exact taught scope. */
+  scopeGrade?: number;
 }
 export interface ExamBlueprint {
   grade: number;
@@ -55,7 +57,7 @@ export function gradeOutcomes(course: Course, grade: number): SyllabusOutcome[] 
 export function outcomeTemplates(course: Course, grade: number, outcomeId: string, generatable: Set<string>): string[] {
   const out: string[] = [];
   const add = (t: string) => {
-    if (generatable.has(t) && !out.includes(t)) out.push(t);
+    if (generatable.has(t) && !course.ix.templates.get(t)?.teachingAndReviewOnly && !out.includes(t)) out.push(t);
   };
   const a = course.ix.assessments.get(`a.g${grade}`);
   for (const s of a?.sections ?? []) if (s.outcomeIds.includes(outcomeId)) s.templateIds.forEach(add);
@@ -68,10 +70,13 @@ export function outcomeTemplates(course: Course, grade: number, outcomeId: strin
 export function examBlueprint(course: Course, grade: number, cfg: PrepConfig, generatable: Set<string>): ExamBlueprint {
   const sections: BlueprintSection[] = [];
   const uncovered: string[] = [];
+  const gradeAssessment = course.ix.assessments.get(`a.g${grade}`);
   for (const o of gradeOutcomes(course, grade)) {
     const templateIds = outcomeTemplates(course, grade, o.id, generatable);
     if (!templateIds.length) uncovered.push(o.id);
-    sections.push({ id: `o:${o.id}`, outcomeId: o.id, statement: o.statement, domain: o.domain, templateIds, itemCount: cfg.exam.itemsPerOutcome, combined: false });
+    const authoredWeight = gradeAssessment?.sections.find((s) => s.outcomeIds.length === 1 && s.outcomeIds[0] === o.id)?.itemCount ?? 0;
+    const itemCount = grade === 1 ? cfg.exam.itemsPerOutcome : Math.max(cfg.exam.itemsPerOutcome, authoredWeight);
+    sections.push({ id: `o:${o.id}`, outcomeId: o.id, statement: o.statement, domain: o.domain, templateIds, itemCount, combined: false });
   }
   const reading = [...course.ix.templates.values()].filter((t) => t.grade <= grade && SCORE_READING_TEMPLATE.test(t.id) && generatable.has(t.id)).map((t) => t.id);
   // Favour the grade's own score-reading templates: the exam is about this grade's music.
@@ -80,6 +85,18 @@ export function examBlueprint(course: Course, grade: number, cfg: PrepConfig, ge
   if (cfg.exam.scoreReadingItems > 0) {
     sections.push({ id: "score-reading", outcomeId: null, statement: "Reading music in context: questions that combine several ideas in one piece of notation.", domain: "context", templateIds: pool, itemCount: cfg.exam.scoreReadingItems, combined: true });
     if (!pool.length) uncovered.push("score-reading");
+  }
+  for (let earlier = 1; earlier < grade; earlier++) {
+    // Use the existing authored cumulative scope for this grade where it names earlier outcomes.
+    const authored = new Set(gradeAssessment?.sections.flatMap((s) => s.outcomeIds) ?? []);
+    const candidates = probeOutcomes(course, earlier, 3, generatable);
+    const o = candidates.find((candidate) => authored.has(candidate.id)) ?? candidates[0];
+    if (!o) continue;
+    sections.push({
+      id: `o:${o.id}`, outcomeId: o.id, statement: `Earlier learning, Grade ${earlier}: ${o.statement}`,
+      domain: o.domain, templateIds: outcomeTemplates(course, earlier, o.id, generatable),
+      itemCount: 1, combined: false, scopeGrade: earlier,
+    });
   }
   return { grade, version: cfg.blueprintVersion, sections, totalItems: sections.reduce((n, s) => n + s.itemCount, 0), uncovered };
 }
@@ -92,7 +109,9 @@ export function examBlueprint(course: Course, grade: number, cfg: PrepConfig, ge
  * that Grade 3 to 5 all rest on is a good one.
  */
 export function outcomeImportance(course: Course): Map<string, number> {
-  const concepts = [...course.ix.concepts.values()];
+  // The added terminology recall lessons are deliberately outside placement selection.
+  const recallConcepts = new Set([...course.ix.templates.values()].filter((t) => t.teachingAndReviewOnly).flatMap((t) => t.conceptIds));
+  const concepts = [...course.ix.concepts.values()].filter((concept) => !recallConcepts.has(concept.id));
   const dependents = new Map<string, Concept[]>();
   for (const c of concepts) for (const p of c.prerequisiteIds) dependents.set(p, [...(dependents.get(p) ?? []), c]);
   const downstream = (id: string): Set<string> => {
@@ -197,7 +216,7 @@ export function recommendPlacement(results: StageResult[], cfg: PrepConfig): Pla
 // ---- results and readiness ----------------------------------------------------------------------------------------------
 
 export type OutcomeLevel = "mastered" | "developing" | "needs_review" | "not_assessed";
-export const LEVEL_LABEL: Record<OutcomeLevel, string> = { mastered: "Right both times", developing: "Developing", needs_review: "Needs review", not_assessed: "Not yet assessed" };
+export const LEVEL_LABEL: Record<OutcomeLevel, string> = { mastered: "Strong on this sample", developing: "Developing", needs_review: "Needs review", not_assessed: "Not yet assessed" };
 
 /**
  * One outcome in one attempt. Only INDEPENDENT answers (mock mode, no hints, a question not previously seen with help) count: a

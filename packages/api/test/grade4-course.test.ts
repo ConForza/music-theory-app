@@ -35,15 +35,15 @@ async function learner() {
 }
 
 describe("the whole of Grade 4 is playable", () => {
-  it("has a real learner experience for all 42 nodes", () => {
-    expect(G4).toHaveLength(42);
+  it("has a real learner experience for all 47 nodes", () => {
+    expect(G4).toHaveLength(47);
     expect(G4.filter((n) => !course.isPlayable(n.id)).map((n) => n.id)).toEqual([]);
     expect(G4.filter((n) => n.contentStatus === "planned")).toEqual([]);
     const count = (t: string) => G4.filter((n) => n.type === t).length;
-    expect([count("lesson"), count("practice"), count("review"), count("unit_challenge"), count("grade_assessment")]).toEqual([26, 5, 5, 5, 1]);
+    expect([count("lesson"), count("practice"), count("review"), count("unit_challenge"), count("grade_assessment")]).toEqual([31, 5, 5, 5, 1]);
     expect(G4.filter((n) => n.type === "lesson").every((n) => course.lesson(n.id))).toBe(true);
     expect(G4.filter((n) => SESSION.includes(n.type)).every((n) => course.sessionKind(n.id))).toBe(true);
-    // nothing is optional: all 42 are required
+    // nothing is optional: all 47 are required
     expect(G4.filter((n) => n.optional)).toEqual([]);
   });
 
@@ -68,8 +68,8 @@ describe("the whole of Grade 4 is playable", () => {
     for (const n of G4.filter((x) => x.type === "unit_challenge")) await ensureDone(c, app, userId, n.id);
     const prog = (await c.get("/api/progress")).body;
     const g4 = prog.grades.find((g: { grade: number }) => g.grade === 4);
-    expect(g4.requiredNodes).toBe(42);
-    expect(g4.completedNodes).toBe(42);
+    expect(g4.requiredNodes).toBe(47);
+    expect(g4.completedNodes).toBe(47);
     const results = (await c.get("/api/results")).body.results as Array<{ nodeId: string; passed: boolean }>;
     expect(results.filter((r) => r.nodeId === "G4-A" && r.passed)).toHaveLength(1);
     expect(results.filter((r) => /^G4-U\d-C$/.test(r.nodeId) && r.passed)).toHaveLength(5);
@@ -490,7 +490,7 @@ describe("Grade 4 lessons teach without repeating themselves", () => {
   });
 
   it("every lesson has the full structure (objective, explanation, demonstration, 3 guided, 6 independent, recap, review) and the course has builders, not only choices", () => {
-    for (const n of G4.filter((x) => x.type === "lesson")) {
+    for (const n of G4.filter((x) => x.type === "lesson" && !x.exercises.some(({ templateId }) => templateId.startsWith("t.g4.syllabus-")))) {
       const l = course.lesson(n.id)!;
       expect(l.objective.statement.length, n.id).toBeGreaterThan(20);
       expect(l.objective.successCriteria.length, n.id).toBeGreaterThanOrEqual(3);
@@ -498,7 +498,7 @@ describe("Grade 4 lessons teach without repeating themselves", () => {
       expect(l.explanation.some((b) => b.kind === "notation"), `${n.id} shows notation`).toBe(true);
       expect(l.demonstration.steps.length, n.id).toBeGreaterThanOrEqual(3);
       expect(l.items.filter((i) => i.section === "guided").length, n.id).toBe(3);
-      expect(l.items.filter((i) => i.section === "independent").length, n.id).toBe(6);
+      expect(l.items.filter((i) => i.section === "independent").length, n.id).toBe(n.id === "G4-U5-L06" ? 12 : 6);
       expect(l.recap.length, n.id).toBe(3);
       const raw = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), `../../../content/lessons/${n.id}.json`), "utf8")) as { spacedReview: unknown[]; provenance: { notes: string; bookSectionIds: string[] } };
       expect(raw.spacedReview.length, n.id).toBe(3);
@@ -527,6 +527,21 @@ describe("Grade 4 lessons teach without repeating themselves", () => {
     }
     expect(bad).toEqual([]);
   });
+});
+
+it("prints every letter on a sounding stave of the frozen Grade 4 chord passages", () => {
+  const items = course.authoredItems("G4-U4-L05");
+  expect(items).toHaveLength(9);
+  for (const item of items) {
+    const score = item.score!;
+    for (const [index, _measure] of score.staves[0]!.music.measures.entries()) {
+      const letter = "ABCD"[index]!;
+      const events = score.staves.flatMap((staff) => staff.music.measures[index]!.events!);
+      expect(events.flatMap((event) => "label" in event && event.label ? [event.label] : []), item.id).toEqual([letter]);
+      expect(events.find((event) => "label" in event && event.label === letter)?.kind).not.toBe("rest");
+      expect(score.textAlternative, item.id).toMatch(new RegExp(`(?:note|chord) marked ${letter}\\b`));
+    }
+  }
 });
 
 describe("Grade 4 authoring is idempotent", () => {

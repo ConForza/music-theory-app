@@ -4,7 +4,7 @@
 
 Reference: Eric Taylor, *First Steps in Music Theory: Grades 1 to 5* (ABRSM Publishing, first published 1999). Headings and **printed** page numbers were checked against the contents pages of the user-supplied scan; the scan page is two printed pages per image. This table is a citation index for authors and teachers. It contains no text, examples or exercises from the book, and none may be copied into the app.
 
-Section classifications — Core at this grade: **71** · Core at another grade: **1** · Supporting / enrichment: **3** · No direct current-syllabus match: **0**. Sections with parts treated differently: **8**.
+Section classifications — Core at this grade: **72** · Core at another grade: **1** · Supporting / enrichment: **2** · No direct current-syllabus match: **0**. Sections with parts treated differently: **8**.
 
 
 ## Grade 1
@@ -58,7 +58,7 @@ Section classifications — Core at this grade: **71** · Core at another grade:
 | 2 | The Grouping of Notes in 6/8, 9/8 and 12/8 | 55 | 35 | Core at this grade | G3 | G3-U1 | `c.metre.compound-grouping-notes` | g3.02 | Matches G3 item 1 (grouping). |
 | 3 | The Grouping of Rests in 6/8, 9/8 and 12/8 | 57 | 36 | Core at this grade | G3 | G3-U1 | `c.metre.compound-grouping-rests` | g3.02 | Matches G3 item 1 (grouping of rests). Both accepted forms of a silent dotted beat are accepted. |
 | 4 | Demisemiquaver Notes and Rests | 61 | 38 | Core at this grade | G3 | G3-U2 | `c.rhythm.demisemiquavers`, `c.rhythm.demisemiquaver-grouping` | g3.03 | Matches G3 item 1. |
-| 5 | Upbeat Starts | 62 | 39 | Supporting / enrichment | G3 | G3-U2 | `c.metre.anacrusis` | — | No explicit 2020 outcome. Useful for reading real melodies; taught as an optional enrichment node and never a compulsory assessment domain.<br>• *Using an upbeat in a composed four-bar rhythm* → No direct current-syllabus match: Rhythm composition is not in the 2020 outline. |
+| 5 | Upbeat Starts | 62 | 39 | Core at this grade | G3 | G3-U2 | `c.metre.anacrusis` | g3.02 | The ABRSM qualification specification includes upbeat openings in Grade 3. This lesson teaches recognition and counting.<br>• *Using an upbeat in a composed four-bar rhythm* → No direct current-syllabus match: Rhythm composition is not in the 2020 outline. |
 | 6 | Ledger Lines and Octave Signs | 65 | 40 | Core at this grade | G3 | G3-U3 | `c.pitch.ledger-extended`, `c.pitch.octave-signs` | g3.04 | Matches G3 item 2 (beyond two ledger lines).<br>• *Octave signs (8va/8vb)* → Supporting / enrichment (G3): A convention related to item 2 and to terms and signs; not a separately stated outcome. |
 | 7 | Octave Transposition | 66 | 41 | Core at this grade | G3 | G3-U3 | `c.transposition.octave-treble-bass` | g3.05 | Matches G3 item 2 (octave transposition treble ↔ bass). |
 | 8 | The Major Scales of E and A Flat | 68 | 42 | Core at this grade | G3 | G3-U4 | `c.scales.major-e-ab` | g3.06 | Matches G3 item 3. |

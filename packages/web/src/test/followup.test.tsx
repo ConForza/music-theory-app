@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { api, ApiFailure, type Overview } from "../api/client";
 import { AppProvider, useApp } from "../state/app";
-import { completeSampleLesson, renderApp, startApi } from "./harness";
+import { fixtureAuth, completeSampleLesson, renderApp, startApi } from "./harness";
 
 beforeEach(() => {
   window.scrollTo = () => undefined;
@@ -24,10 +24,10 @@ const nodeStatus = () => document.querySelector(`[data-node="${LESSON}"]`)?.getA
 
 /** An onboarded account, created through the API. `withLesson` also completes the sample lesson. */
 async function makeAccount(h: ReturnType<typeof startApi>, who: typeof ADA, withLesson: boolean) {
-  await api.register(who);
+  await fixtureAuth.register(who);
   await api.patchProfile({ experience: "new", selectedGrade: 1, onboarded: true });
   if (withLesson) await completeSampleLesson(h.course);
-  await api.logout();
+  await fixtureAuth.logout();
 }
 const creds = (w: typeof ADA) => ({ email: w.email, password: w.password });
 async function signIn(user: User, who: typeof ADA) {
@@ -106,12 +106,12 @@ describe("P1: a slow progress reply never reaches another learner", () => {
     const probe = mountProbe();
     await waitFor(() => expect(probe.text()).toBe("nobody|signed-out"));
     const first = h.hold(/GET \/api\/progress/);
-    await act(async () => probe.app().setMe(await api.login(creds(ADA)))); // A: progress held (#1)
+    await act(async () => probe.app().setMe(await fixtureAuth.login(creds(ADA)))); // A: progress held (#1)
     await waitFor(() => expect(first.seen()).toBe(1));
     const second = h.hold(/GET \/api\/progress/);
-    await act(async () => probe.app().setMe(await api.login(creds(BEN)))); // B: progress held (#2)
+    await act(async () => probe.app().setMe(await fixtureAuth.login(creds(BEN)))); // B: progress held (#2)
     await waitFor(() => expect(second.seen()).toBe(1));
-    await act(async () => probe.app().setMe(await api.login(creds(ADA)))); // A again, answered promptly
+    await act(async () => probe.app().setMe(await fixtureAuth.login(creds(ADA)))); // A again, answered promptly
     await waitFor(() => expect(probe.text()).toBe("Ada|1"));
     first.release();
     await flush();
@@ -119,7 +119,7 @@ describe("P1: a slow progress reply never reaches another learner", () => {
     second.release(); // B's reply (0 lessons) lands last, which would be visible if it were applied
     await flush();
     expect(probe.text()).toBe("Ada|1");
-    await act(async () => probe.app().setMe(await api.login(creds(BEN))));
+    await act(async () => probe.app().setMe(await fixtureAuth.login(creds(BEN))));
     await waitFor(() => expect(probe.text()).toBe("Ben|0"));
   });
 
@@ -130,10 +130,10 @@ describe("P1: a slow progress reply never reaches another learner", () => {
     const probe = mountProbe();
     await waitFor(() => expect(probe.text()).toBe("nobody|signed-out"));
     h.stall(/GET \/api\/progress/);
-    await act(async () => probe.app().setMe(await api.login(creds(ADA))));
+    await act(async () => probe.app().setMe(await fixtureAuth.login(creds(ADA))));
     await waitFor(() => expect(probe.text()).toBe("Ada|loading"));
     h.unstall();
-    await act(async () => probe.app().setMe(await api.login(creds(BEN))));
+    await act(async () => probe.app().setMe(await fixtureAuth.login(creds(BEN))));
     await waitFor(() => expect(probe.text()).toBe("Ben|0"));
     await flush();
     expect(probe.text()).toBe("Ben|0"); // the cancelled request did not surface as an error
@@ -145,7 +145,7 @@ describe("P1: a slow progress reply never reaches another learner", () => {
     await makeAccount(h, BEN, false);
     const probe = mountProbe();
     await waitFor(() => expect(probe.text()).toBe("nobody|signed-out"));
-    await act(async () => probe.app().setMe(await api.login(creds(ADA))));
+    await act(async () => probe.app().setMe(await fixtureAuth.login(creds(ADA))));
     await waitFor(() => expect(probe.text()).toBe("Ada|1"));
     h.failNext(/GET \/api\/progress/, 1);
     await act(async () => probe.app().refreshProgress());
@@ -158,7 +158,7 @@ describe("P1: a slow progress reply never reaches another learner", () => {
     const h = startApi();
     await makeAccount(h, ADA, false);
     const probe = mountProbe();
-    await act(async () => probe.app().setMe(await api.login(creds(ADA))));
+    await act(async () => probe.app().setMe(await fixtureAuth.login(creds(ADA))));
     await waitFor(() => expect(probe.text()).toBe("Ada|0"));
     const older = h.hold(/GET \/api\/progress/);
     act(() => void probe.app().refreshProgress()); // answered with 0 lessons, delivery delayed
@@ -175,11 +175,11 @@ describe("P1: a slow progress reply never reaches another learner", () => {
     const h = startApi();
     await makeAccount(h, ADA, false);
     await makeAccount(h, BEN, false);
-    await api.login(creds(ADA)); // the browser still holds A's cookie when the page opens
+    await fixtureAuth.login(creds(ADA)); // the browser still holds A's cookie when the page opens
     const late = h.hold(/GET \/api\/me/);
     const probe = mountProbe();
     await waitFor(() => expect(late.seen()).toBe(1)); // the initial "who am I?" (answer: A) is on the wire
-    await act(async () => probe.app().setMe(await api.login(creds(BEN)))); // meanwhile the learner signs in as B
+    await act(async () => probe.app().setMe(await fixtureAuth.login(creds(BEN)))); // meanwhile the learner signs in as B
     await waitFor(() => expect(probe.text()).toBe("Ben|0"));
     late.release();
     await flush();
@@ -188,7 +188,8 @@ describe("P1: a slow progress reply never reaches another learner", () => {
 });
 
 describe("P1b: an operation begun for one learner is never sent, or retried, as another", () => {
-  const firstItem = (h: ReturnType<typeof startApi>) => h.course.lesson(LESSON)!.items[0]!.id;
+  const lesson = (h: ReturnType<typeof startApi>) => h.course.lesson(LESSON)!;
+  const firstItem = (h: ReturnType<typeof startApi>) => lesson(h).items[0]!.id;
   const G = { kind: "pitch-letter", letter: "G" } as const;
 
   /** B has an open run and no answers; A has an open run. The browser is left signed in as nobody. */
@@ -196,13 +197,13 @@ describe("P1b: an operation begun for one learner is never sent, or retried, as 
     await makeAccount(h, ADA, false);
     await makeAccount(h, BEN, false);
     for (const who of [ADA, BEN]) {
-      await api.login(creds(who));
+      await fixtureAuth.login(creds(who));
       await api.start(LESSON);
-      await api.logout();
+      await fixtureAuth.logout();
     }
   }
   const bState = async () => {
-    await api.login(creds(BEN));
+    await fixtureAuth.login(creds(BEN));
     const exp = (await api.exportData()) as { attempts: unknown[]; lessonProgress: unknown[] };
     const prog = await api.progress();
     return { attempts: exp.attempts, lessonProgress: exp.lessonProgress, completed: prog.totals.lessonsCompleted };
@@ -224,18 +225,21 @@ describe("P1b: an operation begun for one learner is never sent, or retried, as 
       return () => app;
     })();
     await waitFor(() => expect(screen.getByTestId("who")).toHaveTextContent("nobody"));
-    await act(async () => probe().setMe(await api.login(creds(ADA))));
+    await act(async () => probe().setMe(await fixtureAuth.login(creds(ADA))));
     const before = await (async () => {
       const exp = (await api.exportData()) as { attempts: unknown[] };
       return exp.attempts.length;
     })();
     breakIt(h);
-    const sent = api.attempt(LESSON, crypto.randomUUID(), firstItem(h), G); // fails once; a retry is now waiting out its backoff
+    const sent = api.attempt(LESSON, crypto.randomUUID(), firstItem(h), G, { run: 1, contentVersion: lesson(h).contentVersion }); // fails once; a retry is now waiting out its backoff
     const outcome = sent.then(() => "sent", (e: ApiFailure) => e.code);
     await waitFor(() => expect(h.calls.filter((c) => /POST .*\/attempts/.test(c))).toHaveLength(1));
     // the learner changes (A leaves, B signs in) while that retry is pending, as with SPA navigation
-    await act(async () => probe().setMe(null));
-    await act(async () => probe().setMe(await api.login(creds(BEN))));
+    await act(async () => {
+      await fixtureAuth.logout();
+      probe().setMe(null);
+    });
+    await act(async () => probe().setMe(await fixtureAuth.login(creds(BEN))));
     await act(async () => void (await new Promise((r) => setTimeout(r, 1500)))); // longer than the retry backoff
     expect(await outcome).toBe("aborted");
     expect(h.calls.filter((c) => /POST .*\/attempts/.test(c))).toHaveLength(1); // never re-dispatched
@@ -248,11 +252,11 @@ describe("P1b: an operation begun for one learner is never sent, or retried, as 
   it("the same learner's genuine retry still recovers, with the same answer id (no double count)", async () => {
     const h = startApi();
     await makeAccount(h, ADA, false);
-    await api.login(creds(ADA));
-    await api.start(LESSON);
+    await fixtureAuth.login(creds(ADA));
+    const run = await api.start(LESSON);
     h.loseNext(/POST .*\/attempts/, 1); // committed, reply lost
     const id = crypto.randomUUID();
-    const r = await api.attempt(LESSON, id, firstItem(h), G);
+    const r = await api.attempt(LESSON, id, firstItem(h), G, run);
     expect(r.correct).toBe(true);
     expect(((await api.exportData()) as { attempts: unknown[] }).attempts).toHaveLength(1);
   });
@@ -261,7 +265,7 @@ describe("P1b: an operation begun for one learner is never sent, or retried, as 
     const h = startApi();
     await makeAccount(h, ADA, false);
     await makeAccount(h, BEN, false);
-    await api.login(creds(ADA));
+    await fixtureAuth.login(creds(ADA));
     let app!: ReturnType<typeof useApp>;
     function Expose() {
       app = useApp();
@@ -291,7 +295,7 @@ describe("P1b: an operation begun for one learner is never sent, or retried, as 
       </MemoryRouter>,
     );
     await waitFor(() => expect(slow.seen()).toBe(1)); // A is opening the lesson; its reply is delayed
-    await act(async () => app.setMe(await api.login(creds(BEN)))); // B signs in meanwhile
+    await act(async () => app.setMe(await fixtureAuth.login(creds(BEN)))); // B signs in meanwhile
     await waitFor(() => expect(h.calls.filter((c) => /POST .*\/start$/.test(c)).length).toBeGreaterThanOrEqual(1));
     const startsBefore = h.calls.filter((c) => /POST .*\/start$/.test(c)).length;
     slow.release(); // A's lesson reply arrives now
@@ -327,7 +331,7 @@ describe("P2: registration recovery", () => {
     await user.click(screen.getByRole("button", { name: "Try again" }));
     await screen.findByRole("region", { name: /Treble clef: notes on the lines/ });
     expect(registers(h)).toBe(1);
-    expect((await api.me()).profile).toMatchObject({ onboarded: true, experience: "new" });
+    expect((await fixtureAuth.me()).profile).toMatchObject({ onboarded: true, experience: "new" });
   });
 
   it("reply to a guest upgrade is lost: the form checks the session and carries on instead of failing", async () => {
@@ -362,7 +366,7 @@ describe("P2: registration recovery", () => {
     expect(alert).not.toHaveTextContent(/failed|wasn't created|not created/i);
     await user.click(screen.getByRole("button", { name: "Create account" }));
     await screen.findByRole("region", { name: /Treble clef: notes on the lines/ });
-    expect((await api.me()).user).toMatchObject({ email: ADA.email, isGuest: false });
+    expect((await fixtureAuth.me()).user).toMatchObject({ email: ADA.email, isGuest: false });
   });
 
   it("reply lost AND the follow-up session check fails: a later retry still recovers instead of being stranded", async () => {
@@ -377,7 +381,7 @@ describe("P2: registration recovery", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(/couldn't confirm/i);
     await user.click(screen.getByRole("button", { name: "Create account" })); // server says email_taken; the form re-checks, then signs in
     await screen.findByRole("region", { name: /Treble clef: notes on the lines/ });
-    expect((await api.me()).user).toMatchObject({ email: ADA.email, isGuest: false });
+    expect((await fixtureAuth.me()).user).toMatchObject({ email: ADA.email, isGuest: false });
   });
 
   it("network down while creating: nothing is created, a later retry succeeds once", async () => {
@@ -393,7 +397,7 @@ describe("P2: registration recovery", () => {
     await user.click(screen.getByRole("button", { name: "Create account" }));
     await screen.findByRole("region", { name: /Treble clef: notes on the lines/ });
     expect(registers(h)).toBe(2);
-    expect((await api.me()).user.email).toBe(ADA.email);
+    expect((await fixtureAuth.me()).user.email).toBe(ADA.email);
   });
 
   it("someone else's email is still refused plainly, and the guest keeps their own session", async () => {
@@ -478,7 +482,7 @@ describe("P3/P4: choosing a grade or a start never navigates before it is saved"
     fixIt(h);
     await user.click(screen.getByRole("button", { name: "Try again" }));
     await waitFor(() => expect(screen.queryByRole("heading", { name: "Choose a grade" })).toBeNull());
-    expect((await api.me()).profile.selectedGrade).toBe(3);
+    expect((await fixtureAuth.me()).profile.selectedGrade).toBe(3);
   });
 
   it("a slow save shows progress, ignores a second tap, and navigates only once confirmed", async () => {
@@ -497,7 +501,7 @@ describe("P3/P4: choosing a grade or a start never navigates before it is saved"
     slow.release();
     await waitFor(() => expect(screen.queryByRole("heading", { name: "Choose a grade" })).toBeNull());
     expect(patches(h)).toBe(before + 1);
-    expect((await api.me()).profile.selectedGrade).toBe(3);
+    expect((await fixtureAuth.me()).profile.selectedGrade).toBe(3);
   });
 
   it("a save that never answers times out into the same recoverable error", async () => {
@@ -518,26 +522,37 @@ describe("P3/P4: choosing a grade or a start never navigates before it is saved"
   });
 
   describe("onboarding for someone already signed in (\"New to music theory\" and the grade picker)", () => {
-    async function signedInNotOnboarded(user: User, h: ReturnType<typeof startApi>) {
-      await api.guest(); // a session exists but onboarding was never finished
+    const onboardingPatches = (h: ReturnType<typeof startApi>) => h.profilePatches.filter((p) => p.onboarded === true);
+    async function signedInNotOnboarded() {
+      await fixtureAuth.guest();
+      await api.patchProfile({ timezone: Intl.DateTimeFormat().resolvedOptions().timeZone });
       renderApp("/");
       await screen.findByRole("heading", { name: "How much music theory do you know?" });
-      void user;
-      void h;
     }
+
+    it("synchronises the device zone independently of onboarding", async () => {
+      const h = startApi();
+      const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const differentZone = deviceZone === "Europe/London" ? "UTC" : "Europe/London";
+      await fixtureAuth.guest();
+      await api.patchProfile({ timezone: differentZone });
+      renderApp("/");
+      await waitFor(() => expect(h.profilePatches).toContainEqual({ timezone: deviceZone }));
+      expect(onboardingPatches(h)).toEqual([]);
+    });
     it("'New to music theory': failure is reported with a retry, no unhandled rejection, and one save per attempt", async () => {
       const h = startApi();
       const unhandled = vi.fn();
       process.on("unhandledRejection", unhandled);
       const user = userEvent.setup();
-      await signedInNotOnboarded(user, h);
+      await signedInNotOnboarded();
       h.failNext(/PATCH \/api\/me\/profile/, 1);
       await user.click(screen.getByRole("button", { name: /New to music theory/ }));
       expect(await screen.findByRole("alert")).toHaveTextContent(/wasn't saved/i);
       expect(screen.getByRole("heading", { name: "How much music theory do you know?" })).toBeInTheDocument();
       await user.click(screen.getByRole("button", { name: "Try again" }));
       await screen.findByRole("region", { name: /Treble clef: notes on the lines/ });
-      expect(patches(h)).toBe(2);
+      expect(onboardingPatches(h)).toHaveLength(2);
       await flush();
       process.off("unhandledRejection", unhandled);
       expect(unhandled).not.toHaveBeenCalled();
@@ -546,7 +561,7 @@ describe("P3/P4: choosing a grade or a start never navigates before it is saved"
     it("double taps while saving make one request", async () => {
       const h = startApi();
       const user = userEvent.setup();
-      await signedInNotOnboarded(user, h);
+      await signedInNotOnboarded();
       const slow = h.hold(/PATCH \/api\/me\/profile/);
       const btn = screen.getByRole("button", { name: /New to music theory/ });
       await user.click(btn);
@@ -554,13 +569,13 @@ describe("P3/P4: choosing a grade or a start never navigates before it is saved"
       await user.click(btn);
       slow.release();
       await screen.findByRole("region", { name: /Treble clef: notes on the lines/ });
-      expect(patches(h)).toBe(1);
+      expect(onboardingPatches(h)).toHaveLength(1);
     });
 
     it("the grade picker keeps the chosen answers while the save is retried", async () => {
       const h = startApi();
       const user = userEvent.setup();
-      await signedInNotOnboarded(user, h);
+      await signedInNotOnboarded();
       await user.click(screen.getByRole("button", { name: /I already know some theory/ }));
       h.setOffline(true);
       await user.click(await screen.findByRole("button", { name: /^Grade 4:/ }));
@@ -569,7 +584,7 @@ describe("P3/P4: choosing a grade or a start never navigates before it is saved"
       h.setOffline(false);
       await user.click(screen.getByRole("button", { name: "Try again" }));
       await waitFor(() => expect(screen.queryByRole("heading", { name: "Where would you like to begin?" })).toBeNull());
-      expect((await api.me()).profile).toMatchObject({ selectedGrade: 4, experience: "some", onboarded: true });
+      expect((await fixtureAuth.me()).profile).toMatchObject({ selectedGrade: 4, experience: "some", onboarded: true });
     });
   });
 });
@@ -599,13 +614,13 @@ describe("P5: settings never show an unsaved value as saved", () => {
     expect(within(screen.getByRole("group", { name: "Appearance" })).getByLabelText("Match my device")).toBeChecked();
     expect(document.documentElement.dataset.theme).toBeUndefined();
     expect(screen.queryByText("Saved.")).toBeNull();
-    expect((await api.me()).profile.settings.theme).toBe("system");
+    expect((await fixtureAuth.me()).profile.settings.theme).toBe("system");
     await user.click(screen.getByRole("button", { name: "Try again" }));
     await waitFor(() => expect(screen.getByLabelText("Dark")).toBeChecked());
     expect(document.documentElement.dataset.theme).toBe("dark");
     expect(await screen.findByText("Saved.")).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
-    expect((await api.me()).profile.settings.theme).toBe("dark");
+    expect((await fixtureAuth.me()).profile.settings.theme).toBe("dark");
   });
 
   it("offline changes revert, and a refresh agrees with the server", async () => {
@@ -650,7 +665,7 @@ describe("P5: settings never show an unsaved value as saved", () => {
     slow.release();
     await screen.findByText("Saved.");
     expect(screen.getByLabelText("Dark")).toBeChecked();
-    expect((await api.me()).profile.settings.theme).toBe("dark");
+    expect((await fixtureAuth.me()).profile.settings.theme).toBe("dark");
     expect(h.calls.filter((c) => c === "PATCH /api/me/profile")).toHaveLength(before + 3);
   });
 
@@ -667,9 +682,9 @@ describe("P5: settings never show an unsaved value as saved", () => {
     await user.click(screen.getByRole("button", { name: "Save nickname" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(/nickname wasn't saved/i);
     expect((screen.getByLabelText("Nickname") as HTMLInputElement).value).toBe(before);
-    expect((await api.me()).user.displayName).toBe(before);
+    expect((await fixtureAuth.me()).user.displayName).toBe(before);
     await user.click(screen.getByRole("button", { name: "Try again" }));
-    await waitFor(async () => expect((await api.me()).user.displayName).toBe("Grace"));
+    await waitFor(async () => expect((await fixtureAuth.me()).user.displayName).toBe("Grace"));
     expect((screen.getByLabelText("Nickname") as HTMLInputElement).value).toBe("Grace");
     expect(screen.queryByRole("alert")).toBeNull();
   });
@@ -691,11 +706,11 @@ describe("P5: settings never show an unsaved value as saved", () => {
     await user.click(screen.getByRole("button", { name: "Save nickname" })); // queued behind N1
     slow.release();
     expect(await screen.findByRole("alert")).toHaveTextContent(/nickname wasn't saved/i);
-    const server = (await api.me()).user.displayName;
+    const server = (await fixtureAuth.me()).user.displayName;
     expect(server).toBe("Nia");
     expect(field().value).toBe(server); // not the original nickname, which is older than what the server holds
     await user.click(screen.getByRole("button", { name: "Try again" }));
-    await waitFor(async () => expect((await api.me()).user.displayName).toBe("Nora"));
+    await waitFor(async () => expect((await fixtureAuth.me()).user.displayName).toBe("Nora"));
     expect(field().value).toBe("Nora");
     expect(screen.queryByRole("alert")).toBeNull();
   });
@@ -731,7 +746,7 @@ describe("P5: settings never show an unsaved value as saved", () => {
     expect(screen.getByLabelText("Dark")).not.toBeChecked();
     expect(document.documentElement.dataset.motion).toBe("reduce");
     expect(document.documentElement.dataset.theme).toBeUndefined();
-    const s = (await api.me()).profile.settings;
+    const s = (await fixtureAuth.me()).profile.settings;
     expect(s).toMatchObject({ theme: "system", motion: "reduce" });
   });
 
@@ -755,7 +770,7 @@ describe("P5: settings never show an unsaved value as saved", () => {
     expect(h.calls.filter((c) => c === "PATCH /api/me/profile")).toHaveLength(before + 1); // the queued save was never sent
     await signIn(user, BEN);
     await waitFor(() => expect(nodeStatus()).toBeDefined());
-    expect((await api.me()).profile.settings).toMatchObject({ theme: "system", motion: "system" }); // B untouched
+    expect((await fixtureAuth.me()).profile.settings).toMatchObject({ theme: "system", motion: "system" }); // B untouched
   });
 });
 

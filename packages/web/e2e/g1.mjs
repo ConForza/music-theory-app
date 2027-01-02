@@ -6,7 +6,7 @@
 // Run: npm run build && node --import tsx e2e/g1.mjs   (SHOTS=dir saves screenshots)
 import assert from "node:assert/strict";
 import { chromium, devices } from "playwright";
-import { answerOnScreen, axe, finishViaApi, get, guest, noOverflow, playLessonInBrowser, playNodeInBrowser, playReviewInBrowser, post, serve, shot } from "./g1lib.mjs";
+import { apiCall, answerOnScreen, axe, finishViaApi, get, guest, noOverflow, playLessonInBrowser, playNodeInBrowser, playReviewInBrowser, post, serve, shot } from "./g1lib.mjs";
 import { checkEveryPaletteSymbol, paletteInkOutside } from "./palette.mjs";
 import { canonicalResponse, inputFor } from "@mtp/engine";
 import { music } from "@mtp/curriculum";
@@ -285,7 +285,7 @@ await test("preferences: dark mode, reduced motion, 200% text at 320px, and soun
     if (A) window.AudioContext = function (...a) { window.__ac++; return new A(...a); };
   });
   await post(page, "/api/me/profile", {}).catch(() => {});
-  await page.evaluate(() => fetch("/api/me/profile", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ settings: { sound: false } }) }));
+  await apiCall(page, "PATCH", "/api/me/profile", { settings: { sound: false } });
   await playLessonInBrowser(page, S, "G1-U1-L01", { afterDemo: async (p) => { await p.getByRole("button", { name: /Play all/ }).click(); } });
   assert.equal(await page.evaluate(() => window.__ac), 0, "no audio is created when sound is off");
   await ctx.close();

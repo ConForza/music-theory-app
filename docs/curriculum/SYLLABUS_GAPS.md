@@ -62,7 +62,7 @@ Classification vocabulary required by Brief 01: **core at this grade**, **core a
 | ↳ part | Melodic minor form | Core at another grade | G3 | Taught in G3-U4-L01; optional non-assessed preview in G2-U4-E1. |
 | ↳ part | Choosing either form in Grade 2 | No direct current-syllabus match | not taught | Outdated exam option; Grade 2 progress and assessment require harmonic minor only. |
 | G2 §11 (p. 45) | The Melodic Scales of A, E and D Minor | Core at another grade | G3 | Deferred: core at Grade 3 under the 2020 outline. Grade 2 must not require it. |
-| G3 §5 (p. 62) | Upbeat Starts | Supporting / enrichment | G3 | No explicit 2020 outcome. Useful for reading real melodies; taught as an optional enrichment node and never a compulsory assessment domain. |
+| G3 §5 (p. 62) | Upbeat Starts | Core at this grade | G3 | The ABRSM qualification specification includes upbeat openings in Grade 3. This lesson teaches recognition and counting. |
 | ↳ part | Using an upbeat in a composed four-bar rhythm | No direct current-syllabus match | not taught | Rhythm composition is not in the 2020 outline. |
 | G3 §6 (p. 65) | Ledger Lines and Octave Signs | Core at this grade | G3 | Matches G3 item 2 (beyond two ledger lines). |
 | ↳ part | Octave signs (8va/8vb) | Supporting / enrichment | G3 | A convention related to item 2 and to terms and signs; not a separately stated outcome. |

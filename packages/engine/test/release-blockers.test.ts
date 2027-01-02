@@ -128,9 +128,16 @@ describe("history is protected: a question minted before a fix is refused as sta
     return hashString(JSON.stringify(canonical({ rev: 1, template: t, scope, vocab: { terms: music.TERMS, instruments: music.INSTRUMENTS, voices: music.VOICES }, ...(t.grade === 4 ? { vocab4: music.VOCAB_G4 } : {}), ...(t.grade === 5 ? { vocab5: music.VOCAB_G5 } : {}) }))).toString(16).padStart(8, "0");
   };
   it("only the three corrected templates have a new fingerprint", () => {
-    expect(Object.keys(TEMPLATE_REVISIONS).sort()).toEqual(["t.g1.middle-c-find", "t.g5.score-melody", "t.g5.term-use"]);
+    expect(TEMPLATE_REVISIONS).toMatchObject({
+      "t.g1.middle-c-find": 2,
+      "t.g4.chord-in-passage": 2,
+      "t.g4.chord-passage-pick": 2,
+      "t.g4.degree-name": 2,
+      "t.g5.score-melody": 2,
+      "t.g5.term-use": 2,
+    });
     for (const t of ix.templates.values()) {
-      if (music.isBookTemplate(t.id)) continue;
+      if (music.isBookTemplate(t.id) || t.id.startsWith(`t.g${t.grade}.syllabus-`)) continue;
       const scope = templateScope(ix, t);
       if (TEMPLATE_REVISIONS[t.id]) expect(generationFingerprint(t, scope), t.id).not.toBe(legacy(t, scope));
       else expect(generationFingerprint(t, scope), t.id).toBe(legacy(t, scope));
